@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>裕德游泳隊 新北市115年度游泳基層人才培訓分齡賽 賽程與對手查詢（版面二）</title>
+<meta name="description" content="裕德高中與裕德泳隊在新北市115年度游泳基層人才培訓分齡賽的場次、組別、水道與報名成績，可選隊名並依日期、性別、姓名篩選，也能查某場次全部對手的成績，並下載 PDF 或圖片。">
+<style>
+:root{
+  --blue:#1769e0; --blue-d:#0f4fb0; --teal:#00a99a; --teal-d:#067a6f;
+  --coral:#ff6b57; --sun:#ffc83d; --ink:#14213d; --muted:#5b6b82;
+  --bg:#f1f7ff; --line:#dbe6f5;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.55 "PingFang TC","Microsoft JhengHei","Noto Sans TC","Heiti TC",system-ui,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+
+/* 頁首 */
+.masthead{position:relative;color:#fff;overflow:hidden;
+  background:radial-gradient(circle at 85% 20%,#2fd3c1 0,#0000 38%),linear-gradient(135deg,#1769e0 0%,#0a8fb8 55%,#00a99a 100%);
+  padding:30px 0 70px}
+.masthead .wrap{position:relative;z-index:2}
+.masthead h1{margin:0;display:flex;align-items:center;gap:12px;font-size:clamp(28px,5.4vw,46px);line-height:1.15;font-weight:800;letter-spacing:.02em}
+.masthead h1 .logo{width:clamp(40px,7vw,58px);height:clamp(40px,7vw,58px);flex:none}
+.masthead .meet{margin:10px 0 0;font-size:clamp(15px,2.4vw,18px);color:#e4f4ff}
+.masthead .sum{margin:6px 0 0;font-size:14px;color:#c4e6f7}
+.art{position:absolute;right:-10px;bottom:20px;width:min(46vw,420px);opacity:.9;z-index:1;pointer-events:none}
+.wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:56px;z-index:3;display:block}
+
+/* 分頁籤 */
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:-22px 0 0;position:relative;z-index:5}
+.tabs button{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border:0;border-radius:999px;
+  background:#fff;color:var(--blue-d);font:inherit;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 4px 14px rgba(23,105,224,.14)}
+.tabs button .n{font-size:12px;font-weight:600;color:var(--muted)}
+.tabs button[aria-selected="true"]{background:linear-gradient(135deg,var(--blue),var(--teal));color:#fff}
+.tabs button[aria-selected="true"] .n{color:#d9f6ff}
+
+/* 篩選面板 */
+.filters{padding:14px 0 6px}
+@media(min-width:721px){.filters{position:sticky;top:0;z-index:20;background:linear-gradient(var(--bg) 78%,#f1f7ff00)}}
+.panel{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-end;background:#fff;border-radius:20px;padding:16px 18px;box-shadow:0 6px 22px rgba(23,105,224,.10)}
+.grp .t{display:flex;align-items:center;gap:6px;margin:0 0 6px;font-size:13px;font-weight:800;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:#fff;color:var(--ink);
+  padding:7px 12px;border-radius:999px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.chip .ic{width:16px;height:16px;color:var(--blue)}
+.chip em{font-style:normal;font-size:12px;font-weight:700;color:var(--muted);background:#eef3fb;border-radius:999px;padding:0 7px}
+.chip:hover:not([aria-pressed="true"]){border-color:var(--blue)}
+.chip[aria-pressed="true"]{background:linear-gradient(135deg,var(--blue),var(--teal));border-color:transparent;color:#fff}
+.chip[aria-pressed="true"] .ic{color:#fff}
+.chip[aria-pressed="true"] em{background:rgba(255,255,255,.25);color:#fff}
+.namebox{position:relative}
+.namebox>.ic{position:absolute;left:12px;top:12px;color:var(--muted);pointer-events:none}
+.namebox input{width:220px;height:42px;border:1.5px solid var(--line);border-radius:12px;padding:0 36px 0 38px;font:inherit;font-size:16px;color:var(--ink);background:#fff}
+.namebox input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+.namebox .x{position:absolute;right:5px;top:5px;width:32px;height:32px;border:0;border-radius:8px;background:transparent;color:var(--muted);font-size:20px;line-height:1;cursor:pointer}
+.namebox .x[hidden]{display:none}
+.actions{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;gap:6px;height:42px;padding:0 16px;border-radius:12px;border:1.5px solid var(--blue);background:#fff;color:var(--blue-d);font:inherit;font-size:15px;font-weight:800;cursor:pointer}
+.btn.pri{background:var(--coral);border-color:var(--coral);color:#fff}
+.btn.quiet{border-color:var(--line);color:var(--muted);font-weight:700}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.btn:active,.chip:active,.tabs button:active{transform:translateY(1px)}
+
+/* 場次查詢：選取列 */
+.evpick .num{display:flex;align-items:center;gap:6px}
+.evpick .num button{width:38px;height:42px;display:grid;place-items:center;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--blue-d);cursor:pointer}
+.evpick .num input{width:76px;height:42px;text-align:center;border:1.5px solid var(--line);border-radius:12px;font:inherit;font-size:18px;font-weight:800;color:var(--ink)}
+.evpick select{height:42px;width:100%;min-width:220px;max-width:460px;border:1.5px solid var(--line);border-radius:12px;padding:0 10px;font:inherit;font-size:15px;color:var(--ink);background:#fff}
+.evsummary{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:18px 0 6px;padding:14px 16px;background:#fff;border-radius:18px;box-shadow:0 4px 14px rgba(23,105,224,.07)}
+.evsummary .tag{display:inline-flex;align-items:center;gap:5px;font-size:14px;font-weight:700;background:#eef3fb;border-radius:999px;padding:3px 11px}
+.evsummary .tag.strong{background:var(--ink);color:#fff}
+.evsummary .tot{font-size:14px;color:var(--muted)}
+.mine{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:700;color:var(--muted);cursor:pointer;margin:6px 0 0}
+.mine input{width:17px;height:17px;accent-color:var(--coral)}
+
+main.wrap{padding-top:16px;padding-bottom:44px}
+.bar{display:flex;align-items:center;gap:14px;min-height:34px;font-size:15px;color:var(--muted)}
+.bar b{color:var(--ink)}
+.linkbtn{border:0;background:none;padding:4px 2px;font:inherit;font-size:15px;font-weight:800;color:var(--blue);text-decoration:underline;cursor:pointer}
+
+/* 日期標題 */
+.day{margin:22px 0 0}
+.day h2{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:0 0 12px}
+.day h2>.ic{width:30px;height:30px;padding:5px;border-radius:10px;background:var(--blue);color:#fff}
+.day .dd{font-size:30px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.day .wd{font-size:16px;font-weight:800;color:var(--teal-d)}
+.day .note{font-size:13px;color:var(--muted)}
+.day .n{margin-left:auto;font-size:13px;font-weight:700;color:var(--blue-d);background:#e4f0ff;border-radius:999px;padding:2px 12px}
+
+/* 卡片 */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
+.card{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;background:#fff;border-radius:18px;padding:14px;border:2px solid transparent;box-shadow:0 4px 14px rgba(23,105,224,.07)}
+.card.hs{border-color:#ffd3cb}
+.card.sw{border-color:#b6ebe3}
+.card.cancel{opacity:.6}
+.card.cancel .nm{text-decoration:line-through}
+.ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;color:#fff;flex:none}
+.ico .ic{width:30px;height:30px;stroke-width:1.7}
+.k-free{background:#1769e0}.k-back{background:#7a5af8}.k-breast{background:#00a99a}
+.k-fly{background:#ff8a3d}.k-medley{background:#e0457b}.k-relay{background:#14213d}
+.l1 b{font-size:17px;line-height:1.3}
+.l2{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:3px;font-size:13px;color:var(--muted)}
+.l2 .heat{font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.l3{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
+.l3 .ic{width:16px;height:16px;color:var(--muted)}
+.nm{font-size:17px;font-weight:800}
+.bib{font-size:12px;font-weight:600;color:var(--muted)}
+.side{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.go{display:inline-flex;align-items:center;gap:1px;border:0;background:#eef3fb;color:var(--blue-d);border-radius:999px;padding:3px 8px 3px 11px;font:inherit;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}
+.go .ic{width:14px;height:14px}
+.lanebox{text-align:center;line-height:1}
+svg.lane{width:44px;height:44px;display:block}
+svg.lane circle{fill:var(--ink);stroke:var(--sun);stroke-width:3}
+svg.lane text{fill:#fff;font-size:21px;font-weight:800;font-family:inherit}
+.cap{font-size:11px;color:var(--muted)}
+.tm{display:inline-flex;align-items:center;gap:4px;font-weight:800;font-variant-numeric:tabular-nums}
+.tm .ic{width:15px;height:15px;color:var(--muted)}
+.tm.odd,.t.odd{color:#9aa8bb;font-weight:600}
+
+.sx{display:inline-block;padding:0 9px;border-radius:999px;font-size:12px;font-weight:800;line-height:1.7}
+.sx.m{background:#e3edfc;color:#1a4fb0}.sx.f{background:#fde6ee;color:#b01f55}
+.tmchip{display:inline-block;padding:0 9px;border-radius:999px;font-size:12px;font-weight:800;line-height:1.7;white-space:nowrap}
+.tmchip.hs{background:#ffe6e1;color:#b3341f}.tmchip.sw{background:#d5f5f0;color:#056b60}
+.badge{display:inline-block;margin-left:6px;padding:0 8px;border-radius:6px;font-size:12px;font-weight:800;background:#fde2e2;color:#a31b1b;vertical-align:middle;white-space:nowrap}
+.badge.merge{background:#e6e8ff;color:#2a3a9a}
+
+/* 泳池水道視圖 */
+.pool{margin:14px 0 0;background:#fff;border-radius:18px;box-shadow:0 4px 14px rgba(23,105,224,.08);overflow:hidden}
+.pool h3{display:flex;align-items:center;gap:8px;margin:0;padding:10px 16px;background:linear-gradient(90deg,#dcebff,#d8f7f2);color:var(--blue-d);font-size:16px}
+.pool h3 .ic{width:22px;height:22px}
+.pool h3 small{margin-left:auto;font-size:13px;font-weight:700;color:var(--muted)}
+.lane-row{display:grid;grid-template-columns:52px 1fr auto;grid-template-areas:"n w t" "n m t";column-gap:12px;row-gap:5px;align-items:center;padding:10px 16px;border-bottom:3px dotted #c4daf7}
+.lane-row:last-child{border-bottom:0}
+.lane-row.self-hs{background:#fff1ee}
+.lane-row.self-sw{background:#e6f9f6}
+.lane-row.cancel{opacity:.55}
+.lnum{grid-area:n;line-height:0}
+.who{grid-area:w;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.who b{font-size:17px}
+.meter{grid-area:m;height:6px;background:#e7effb;border-radius:999px;overflow:hidden}
+.meter i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--blue),var(--teal))}
+.lane-row.self-hs .meter i{background:linear-gradient(90deg,var(--coral),var(--sun))}
+.lane-row.self-sw .meter i{background:linear-gradient(90deg,var(--teal),#6fe3d3)}
+.t{grid-area:t;font-weight:800;font-size:17px;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+
+.empty{display:grid;justify-items:center;gap:6px;margin:30px 0;padding:34px 20px;text-align:center;background:#fff;border:2px dashed var(--line);border-radius:18px;color:var(--muted)}
+.empty .ic{width:34px;height:34px;color:var(--blue)}
+.empty b{font-size:18px;color:var(--ink)}
+.foot{margin-top:34px;font-size:13px;color:var(--muted)}
+.foot p{margin:4px 0}
+
+@media(max-width:720px){
+  .wrap{padding:0 14px}
+  .masthead{padding:22px 0 64px}
+  .art{opacity:.35;width:70vw}
+  .panel{padding:14px}
+  .grp{width:100%}
+  .namebox input{width:100%}
+  .actions{margin-left:0;width:100%}
+  .actions .btn{flex:1;justify-content:center}
+  .evpick select{max-width:none}
+  .card{grid-template-columns:44px 1fr auto;gap:10px;padding:12px}
+  .ico{width:44px;height:44px}
+}
+
+/* ── 輸出用畫面（固定寬度，不受手機版面影響）── */
+.ex-stage{position:absolute;top:0;left:0;width:1000px;z-index:1}
+.ex{width:1000px;background:#fff;color:#12283a;font:15px/1.5 "PingFang TC","Microsoft JhengHei","Noto Sans TC","Heiti TC",sans-serif}
+.ex-head{background:#0f4fb0;color:#fff;padding:26px 30px 20px}
+.ex-t{font-size:32px;font-weight:800;letter-spacing:.03em}
+.ex-s{margin-top:4px;font-size:17px;color:#d8f7f2}
+.ex-f{margin-top:8px;font-size:14px;color:#bfe0ff}
+.ex-rope{height:10px;background:repeating-linear-gradient(90deg,#1769e0 0 14px,#00a99a 14px 28px,#ffc83d 28px 42px)}
+.ex-tb{width:100%;border-collapse:collapse;table-layout:fixed}
+.ex-tb th{background:#e4f0ff;color:#0f4fb0;font-size:14px;font-weight:700;text-align:left;padding:9px 10px}
+.ex-tb td{padding:8px 10px;border-top:1px solid #e3eef0;font-size:15px;vertical-align:middle;word-break:break-all}
+.ex-tb tr.day td{background:#0f4fb0;color:#fff;font-size:16px;font-weight:800;padding:9px 12px;border-top:0}
+.ex-tb tr.day td span{font-weight:500;font-size:13px;color:#bfe0ff;margin-left:10px}
+.ex-tb tr.hd td{background:#d8f7f2;color:#0f4fb0;font-size:14px;font-weight:800;padding:7px 12px;border-top:0}
+.ex-tb tr.z td{background:#f6fafb}
+.ex-tb tr.self td{background:#fff1ee}
+.ex-tb .c-no{font-weight:800;color:#556d7e}
+.ex-tb .c-it{font-weight:800}
+.ex-tb .c-ln{font-weight:800;font-size:16px}
+.ex-tb .c-nm{font-weight:800}
+.ex-tb .c-nm span{display:block;font-weight:500;font-size:12px;color:#556d7e}
+.ex-tb .c-tm{font-weight:700;text-align:right;padding-right:16px}
+.ex-tb .odd{color:#8fa0ad;font-weight:500}
+.ex-tb .m{color:#1a4fb0;font-weight:700}
+.ex-tb .f{color:#b01f55;font-weight:700}
+.ex-note{padding:14px 30px 20px;font-size:12px;color:#556d7e;border-top:1px solid #e3eef0}
+
+.ex-tb tr.self-hs td{background:#fff1ee}
+.ex-tb tr.self-sw td{background:#e6f9f6}
+.ex-tb tr.cancel td{color:#999}
+.ex-tb .bd{font-size:11px;font-weight:800;color:#a31b1b;margin-left:4px}
+
+/* ── 圖片專用：手機直式版面 ── */
+.mx{width:430px;background:#fff;color:#12283a;font:15px/1.45 "PingFang TC","Microsoft JhengHei","Noto Sans TC","Heiti TC",sans-serif}
+.mx-head{background:#0f4fb0;color:#fff;padding:22px 20px 16px}
+.mx-t{font-size:24px;font-weight:800;letter-spacing:.02em}
+.mx-s{margin-top:3px;font-size:14px;opacity:.88}
+.mx-f{margin-top:8px;font-size:13px;opacity:.78}
+.mx-bar{height:8px;background:#ffc83d}
+.mx-day{padding:12px 20px 7px;background:#e4f0ff;font-weight:800;font-size:19px;color:#0f4fb0}
+.mx-day span{margin-left:8px;font-size:15px}
+.mx-day small{margin-left:10px;font-size:12px;font-weight:600;opacity:.75}
+.mx-card{padding:11px 20px 12px;border-bottom:1px solid #e6edf3}
+.mx-card.hs,.mx-lr.self-hs{background:#fff1ee}
+.mx-card.sw,.mx-lr.self-sw{background:#e6f9f6}
+.mx-card.cancel,.mx-lr.cancel{opacity:.55}
+.mx-r1{display:flex;justify-content:space-between;align-items:center}
+.mx-item{font-size:17px;font-weight:800}
+.mx-lane{font-size:13px;font-weight:800;color:#fff;background:#0f4fb0;border-radius:999px;padding:1px 11px;white-space:nowrap}
+.mx-r2{margin-top:2px;font-size:13px;color:#556d7e}
+.mx-r3{display:flex;justify-content:space-between;align-items:baseline;margin-top:5px}
+.mx-nm{font-size:17px;font-weight:800}
+.mx-nm small{margin-left:4px;font-size:12px;font-weight:500;color:#556d7e}
+.mx-team{margin-left:8px;font-size:12px;font-weight:700;color:#3c5568;background:rgba(0,0,0,.07);border-radius:999px;padding:0 8px;white-space:nowrap}
+.mx-time{font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mx-time.odd{color:#9aa8bb;font-weight:500}
+.mx-heat{padding:8px 20px;background:#e4f0ff;font-weight:800;font-size:15px;color:#0f4fb0}
+.mx-lr{display:flex;align-items:center;padding:9px 20px;border-bottom:1px solid #e6edf3}
+.mx-ln{flex:none;width:36px;height:36px;margin-right:12px;border-radius:50%;background:#0f4fb0;color:#fff;font-weight:800;font-size:17px;line-height:30px;text-align:center;border:3px solid #ffc83d}
+.mx-who{flex:1;min-width:0}
+.mx-who b{font-size:17px}
+.mx-who small{font-size:12px;color:#556d7e}
+.mx-bd{margin-left:6px;font-size:11px;font-weight:800;color:#a31b1b;background:#fde2e2;border-radius:5px;padding:0 6px}
+.mx-note{padding:12px 20px 18px;font-size:11px;color:#6b7f8f;border-top:1px solid #e6edf3}
+#busy{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:rgba(15,79,176,.94);color:#fff;font-size:18px;font-weight:700;text-align:center;padding:20px}
+#busy[hidden]{display:none}
+#busy small{display:block;margin-top:8px;font-size:14px;font-weight:500;color:#cfe6ff}
+@media print{
+  .filters,.tabs,.wave,.art,#busy,#stage,.actions,.linkbtn,.go{display:none!important}
+  body{background:#fff}
+  .masthead{background:#fff;color:#000;padding:0 0 8px}
+  .masthead .meet,.masthead .sum{color:#333}
+  .card,.lane-row{break-inside:avoid;box-shadow:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false"><defs><symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.5-7 8-7s8 2.6 8 7"/></symbol><symbol id="i-team" viewBox="0 0 24 24"><path d="M5 21V4M5 5h12l-2 4 2 4H5"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 16l5 5"/></symbol><symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M4 20h16"/></symbol><symbol id="i-img" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M3 17l5-5 4 4 3-3 6 6"/></symbol><symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V3h10v6M6 17H4v-6h16v6h-2M7 14h10v7H7z"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></symbol><symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol><symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol><symbol id="i-free" viewBox="0 0 24 24"><circle cx="7" cy="12" r="2"/><path d="M9 12q3-7 9-4M9 13h9"/><path d="M2 20q2.5-2.4 5 0t5 0 5 0 5 0"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><circle cx="17" cy="12" r="2"/><path d="M15 12q-3-7-9-4M15 13H6"/><path d="M2 20q2.5-2.4 5 0t5 0 5 0 5 0"/></symbol><symbol id="i-breast" viewBox="0 0 24 24"><circle cx="7" cy="11" r="2"/><path d="M9 11q4-5 9-1M9 12q4 3 9 1"/><path d="M2 20q2.5-2.4 5 0t5 0 5 0 5 0"/></symbol><symbol id="i-fly" viewBox="0 0 24 24"><circle cx="7" cy="12" r="2"/><path d="M9 11q2-8 8-5M9 12q4-4 10 0M9 13h9"/><path d="M2 20q2.5-2.4 5 0t5 0 5 0 5 0"/></symbol><symbol id="i-medley" viewBox="0 0 24 24"><circle cx="8" cy="8" r="2.4"/><circle cx="16" cy="8" r="2.4"/><circle cx="8" cy="16" r="2.4"/><circle cx="16" cy="16" r="2.4"/></symbol><symbol id="i-relay" viewBox="0 0 24 24"><path d="M4 12h15M14 7l5 5-5 5M4 6v12"/></symbol></defs></svg>
+<header class="masthead">
+  <svg class="art" viewBox="0 0 420 200" aria-hidden="true"><g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" opacity=".55"><path d="M0 150q26-20 52 0t52 0 52 0 52 0 52 0 52 0 52 0 52 0" stroke-width="6"/><path d="M0 182q26-20 52 0t52 0 52 0 52 0 52 0 52 0 52 0 52 0" stroke-width="6"/></g><g fill="none" stroke="#fff" stroke-linecap="round" stroke-width="9"><circle cx="250" cy="98" r="13" fill="#fff" stroke="none"/><path d="M264 100q40-60 96-26M262 108l92 10"/></g><g fill="#ffc83d"><circle cx="40" cy="40" r="7"/><circle cx="74" cy="72" r="4"/><circle cx="118" cy="30" r="5"/><circle cx="170" cy="62" r="3.5"/></g></svg>
+  <div class="wrap">
+    <h1><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#fff" opacity=".18"/><circle cx="22" cy="28" r="9" fill="none" stroke="#fff" stroke-width="4"/><circle cx="42" cy="28" r="9" fill="none" stroke="#fff" stroke-width="4"/><path d="M31 28h2M12 26l-4-6M52 26l4-6" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M10 46q5.5-5 11 0t11 0 11 0 11 0" fill="none" stroke="#ffc83d" stroke-width="4" stroke-linecap="round"/></svg>裕德游泳隊</h1>
+    <p class="meet">新北市115年度游泳基層人才培訓分齡賽（12/19 至 12/20）</p>
+    <p class="sum" id="sum"></p>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0 28C180 56 380 4 640 26S1100 52 1440 14V56H0Z" fill="#f1f7ff"/></svg>
+</header>
+
+<div class="wrap">
+  <nav class="tabs" role="tablist" aria-label="檢視模式">
+    <button role="tab" id="tabTeam" aria-selected="true" aria-controls="viewTeam" type="button"><svg class="ic"><use href="#i-list"/></svg>賽程表<span class="n" id="tabTeamN"></span></button>
+    <button role="tab" id="tabLookup" aria-selected="false" aria-controls="viewLookup" type="button"><svg class="ic"><use href="#i-search"/></svg>場次查詢・對手成績<span class="n" id="tabLookupN"></span></button>
+  </nav>
+</div>
+
+<!-- 分頁一：賽程表 -->
+<div id="viewTeam" role="tabpanel" aria-labelledby="tabTeam">
+  <nav class="filters" aria-label="篩選條件">
+    <div class="wrap"><div class="panel">
+      <div class="grp"><span class="t" id="lbl-team"><svg class="ic"><use href="#i-team"/></svg>隊名</span><div class="chips" id="segTeam" role="group" aria-labelledby="lbl-team"></div></div>
+      <div class="grp"><span class="t" id="lbl-date"><svg class="ic"><use href="#i-cal"/></svg>日期</span><div class="chips" id="segDate" role="group" aria-labelledby="lbl-date"></div></div>
+      <div class="grp"><span class="t" id="lbl-sex"><svg class="ic"><use href="#i-user"/></svg>性別</span><div class="chips" id="segSex" role="group" aria-labelledby="lbl-sex"></div></div>
+      <div class="grp">
+        <label class="t" for="q"><svg class="ic"><use href="#i-search"/></svg>姓名或號碼</label>
+        <div class="namebox"><svg class="ic"><use href="#i-search"/></svg>
+          <input id="q" type="search" list="names" placeholder="輸入或選擇姓名" autocomplete="off" enterkeyhint="search">
+          <datalist id="names"></datalist>
+          <button class="x" id="clearQ" type="button" aria-label="清除姓名" hidden>×</button>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn pri" id="btnPdf" type="button"><svg class="ic"><use href="#i-dl"/></svg>下載 PDF</button>
+        <button class="btn" id="btnPng" type="button"><svg class="ic"><use href="#i-img"/></svg>下載圖片</button>
+        <button class="btn quiet" id="btnPrint" type="button"><svg class="ic"><use href="#i-print"/></svg>列印</button>
+      </div>
+    </div></div>
+  </nav>
+  <main class="wrap">
+    <div class="bar" aria-live="polite"><span id="count"></span><button class="linkbtn" id="reset" type="button" hidden>重設篩選</button></div>
+    <div id="list"></div>
+    <div class="foot">
+      <p>這是大會秩序冊上的編排資料，實際出賽組別與水道以大會現場公告為準。報名成績為「無成績」代表秩序冊上沒有填秒數。</p>
+      <p>備註「併110.1」表示併入場次110的第1組一起比；原冊場次257寫「併264.1」，但標星號的是258，可能是印刷誤植，請以現場公告為準。</p>
+      <p>點卡片右上角的「場次」可以直接切換到「場次查詢」看該場次全部對手的成績。</p>
+      <p>資料來源：新北市115年度游泳基層人才培訓分齡賽秩序冊。</p>
+    </div>
+  </main>
+</div>
+
+<!-- 分頁二：場次查詢・對手成績 -->
+<div id="viewLookup" role="tabpanel" aria-labelledby="tabLookup" hidden>
+  <nav class="filters" aria-label="場次篩選">
+    <div class="wrap"><div class="panel evpick">
+      <div class="grp"><span class="t" id="lbl-team2"><svg class="ic"><use href="#i-team"/></svg>隊名</span><div class="chips" id="segTeam2" role="group" aria-labelledby="lbl-team2"></div></div>
+      <div class="grp">
+        <span class="t" id="lbl-evnum"><svg class="ic"><use href="#i-list"/></svg>場次</span>
+        <div class="num">
+          <button id="evPrev" type="button" aria-label="上一場次"><svg class="ic"><use href="#i-left"/></svg></button>
+          <input id="evNum" type="number" min="1" inputmode="numeric" aria-labelledby="lbl-evnum">
+          <button id="evNext" type="button" aria-label="下一場次"><svg class="ic"><use href="#i-right"/></svg></button>
+        </div>
+      </div>
+      <div class="grp" style="flex:1;min-width:220px">
+        <label class="t" for="evSelect"><svg class="ic"><use href="#i-search"/></svg>或從清單選擇項目</label>
+        <select id="evSelect"></select>
+      </div>
+      <div class="actions">
+        <button class="btn pri" id="btnPdf2" type="button"><svg class="ic"><use href="#i-dl"/></svg>下載 PDF</button>
+        <button class="btn" id="btnPng2" type="button"><svg class="ic"><use href="#i-img"/></svg>下載圖片</button>
+        <button class="btn quiet" id="btnPrint2" type="button"><svg class="ic"><use href="#i-print"/></svg>列印</button>
+      </div>
+    </div></div>
+  </nav>
+  <main class="wrap">
+    <div class="evsummary" id="evSummary"></div>
+    <label class="mine"><input type="checkbox" id="onlyMine">只看選取的隊伍</label>
+    <div id="lookupList"></div>
+    <div class="foot">
+      <p>此頁顯示該場次<b>全部隊伍</b>報名時的組別、水道與秒數；珊瑚紅底是裕德高中，青綠底是裕德泳隊。每列下方的細條是和全場最快報名秒數的相對比較，越長代表越快。</p>
+      <p>取消的場次會淡化並標示「取消比賽」。實際出賽組別與水道以大會現場公告為準。</p>
+      <p>資料來源：新北市115年度游泳基層人才培訓分齡賽秩序冊。</p>
+    </div>
+  </main>
+</div>
+
+<div id="stage" class="ex-stage" aria-hidden="true"></div>
+<div id="busy" hidden role="status"><div><span id="busyMsg">正在產生檔案…</span><small>項目較多時需要幾秒鐘，請稍候</small></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+
+/* payload: {days:[{md,date,note}], ages, sexes, items, teams,
+   events:{場次:[ageIdx,sexIdx,itemIdx,人(隊)數,組數,取名數,取消(0/1),備註]},
+   rows:[[場次,組,水道,號碼,姓名,teamIdx,秒數], ...]} */
+const P = {"days":[{"md":"12/19","date":"2026/12/19","note":"上午 8:15 檢錄、8:30 比賽"},{"md":"12/20","date":"2026/12/20","note":"上午 8:15 檢錄、8:30 比賽"}],"ages":["8歲以下","11至12歲","13至14歲","15至17歲","18歲以上","9至10歲"],"sexes":["男子組","女子組"],"items":["100公尺仰式","100公尺自由式","100公尺蛙式","100公尺蝶式","200公尺仰式","200公尺混合式","200公尺自由式","200公尺蛙式","200公尺蝶式","4×100公尺混合式接力","4×100公尺自由式接力","4×50公尺混合式接力","4×50公尺自由式接力","50公尺仰式","50公尺自由式","50公尺蛙式","50公尺蝶式"],"teams":["A-BEST","S.Wing","XPORTS","三民高中","中信國小","中和國小","中和高中","中山國中","中平國中","二重國小","個人","北大高中","北峰國小","及人小學","台北 YMCA","台北海大","夢想泳隊","夢想泳隊 B","夢想泳隊 C","大豐國小","天泳培訓","威湧運動","康橋高中","後埔國小","忠義國小","悠樂游泳","我是誰","挑戰自我","文聖國小","新北三重國小","新北光復國小","新北光榮國中","新北光榮國小","新北後埔國小","新埔國小","新莊國中","新莊高中","景新國小","板小少泳","林口國中","林口康橋","林口康橋高中","林口高中","林口麗園","榮富國小","榮富國小 A 隊","榮富泳隊","樂水泳隊","樹林競泳","樹林高中","永和國中","永平高中","江翠國中","江翠國小","泰山國小","海山國小","淡水國中","滬尾文學院","碧華國中","福和國中","秀山國小","秀朗國小","秀朗泳訓","私立薇閣小學","純德小學","義學國小","臺北青年少泳","興華國小","莒光國小","裕德泳隊","裕德高中","重慶國中","重慶國小","重陽國小","鬍子泳隊","鶯歌少泳","鷺江國中","鷺江國小","麗園國小","麗園國小 A","龍埔國小"],"events":{"101":[2,1,14,24,3,8,0,""],"102":[2,0,14,38,5,8,0,""],"103":[3,1,14,25,4,8,0,""],"104":[3,0,14,30,4,8,0,""],"105":[4,1,14,3,1,1,0,""],"106":[4,0,14,8,1,6,0,""],"107":[2,1,7,12,2,8,0,""],"108":[2,0,7,15,2,8,0,""],"109":[3,1,7,4,1,2,0,"併110.1"],"110":[3,0,7,9,2,7,0,"*"],"111":[4,1,7,1,1,null,1,""],"112":[4,0,7,0,0,null,1,""],"113":[2,1,8,6,1,4,0,""],"114":[2,0,8,8,1,6,0,""],"115":[3,1,8,5,1,3,0,""],"116":[3,0,8,5,1,3,0,""],"117":[4,1,8,0,0,null,1,""],"118":[4,0,8,8,1,6,0,""],"119":[2,1,4,10,2,8,0,""],"120":[2,0,4,9,2,7,0,""],"121":[3,1,4,5,1,3,0,""],"122":[3,0,4,8,1,6,0,""],"123":[4,1,4,1,1,null,1,""],"124":[4,0,4,2,1,null,1,""],"125":[1,1,5,19,3,8,0,""],"126":[1,0,5,25,4,8,0,""],"127":[2,1,5,8,1,6,0,""],"128":[2,0,5,18,3,8,0,""],"129":[3,1,5,6,1,4,0,""],"130":[3,0,5,9,2,7,0,""],"131":[4,1,5,0,0,null,1,""],"132":[4,0,5,1,1,null,1,""],"133":[1,1,6,27,4,8,0,""],"134":[1,0,6,44,6,8,0,""],"135":[2,1,6,15,2,8,0,""],"136":[2,0,6,25,4,8,0,""],"137":[3,1,6,8,1,6,0,""],"138":[3,0,6,11,2,8,0,""],"139":[4,1,6,0,0,null,1,""],"140":[4,0,6,1,1,null,1,""],"141":[0,1,15,38,5,8,0,""],"142":[0,0,15,51,7,8,0,""],"143":[5,1,15,60,8,8,0,""],"144":[5,0,15,63,8,8,0,""],"145":[1,1,15,42,6,8,0,""],"146":[1,0,15,44,6,8,0,""],"147":[2,1,15,20,3,8,0,""],"148":[2,0,15,26,4,8,0,""],"149":[3,1,15,15,2,8,0,""],"150":[3,0,15,16,2,8,0,""],"151":[4,1,15,1,1,null,1,""],"152":[4,0,15,3,1,1,0,""],"153":[0,1,13,57,8,8,0,""],"154":[0,0,13,61,8,8,0,""],"155":[5,1,13,84,11,8,0,""],"156":[5,0,13,93,12,8,0,""],"157":[1,1,13,45,6,8,0,""],"158":[1,0,13,60,8,8,0,""],"159":[2,1,13,15,2,8,0,""],"160":[2,0,13,17,3,8,0,""],"161":[3,1,13,13,2,8,0,""],"162":[3,0,13,13,2,8,0,""],"163":[4,1,13,2,1,null,1,""],"164":[4,0,13,4,1,2,0,""],"165":[5,1,12,13,2,8,0,""],"166":[5,0,12,16,2,8,0,""],"167":[1,1,10,14,2,8,0,""],"168":[1,0,10,20,3,8,0,""],"169":[2,1,10,5,1,3,0,"併170.1"],"170":[2,0,10,9,2,7,0,"*"],"171":[3,1,10,2,1,null,1,""],"172":[3,0,10,6,1,4,0,""],"173":[4,1,10,0,0,null,1,""],"174":[4,0,10,0,0,null,1,""],"201":[5,1,1,83,11,8,0,""],"202":[5,0,1,110,14,8,0,""],"203":[1,1,1,49,7,8,0,""],"204":[1,0,1,76,10,8,0,""],"205":[2,1,1,16,2,8,0,""],"206":[2,0,1,37,5,8,0,""],"207":[3,1,1,16,2,8,0,""],"208":[3,0,1,23,3,8,0,""],"209":[4,1,1,1,1,null,1,""],"210":[4,0,1,2,1,null,1,""],"211":[1,1,3,19,3,8,0,""],"212":[1,0,3,25,4,8,0,""],"213":[2,1,3,11,2,8,0,""],"214":[2,0,3,17,3,8,0,""],"215":[3,1,3,5,1,3,0,""],"216":[3,0,3,15,2,8,0,""],"217":[4,1,3,0,0,null,1,""],"218":[4,0,3,1,1,null,1,""],"219":[1,1,2,40,5,8,0,""],"220":[1,0,2,38,5,8,0,""],"221":[2,1,2,16,2,8,0,""],"222":[2,0,2,21,3,8,0,""],"223":[3,1,2,8,1,6,0,""],"224":[3,0,2,17,3,8,0,""],"225":[4,1,2,1,1,null,1,""],"226":[4,0,2,0,0,null,1,""],"227":[1,1,0,33,5,8,0,""],"228":[1,0,0,54,7,8,0,""],"229":[2,1,0,15,2,8,0,""],"230":[2,0,0,13,2,8,0,""],"231":[3,1,0,7,1,5,0,""],"232":[3,0,0,17,3,8,0,""],"233":[4,1,0,1,1,null,1,""],"234":[4,0,0,3,1,1,0,""],"235":[0,1,14,79,10,8,0,""],"236":[0,0,14,89,12,8,0,""],"237":[5,1,14,93,12,8,0,""],"238":[5,0,14,139,18,8,0,""],"239":[1,1,14,73,10,8,0,""],"240":[1,0,14,95,12,8,0,""],"241":[0,1,16,35,5,8,0,""],"242":[0,0,16,45,6,8,0,""],"243":[5,1,16,46,6,8,0,""],"244":[5,0,16,89,12,8,0,""],"245":[1,1,16,33,5,8,0,""],"246":[1,0,16,63,8,8,0,""],"247":[2,1,16,21,3,8,0,""],"248":[2,0,16,26,4,8,0,""],"249":[3,1,16,10,2,8,0,""],"250":[3,0,16,29,4,8,0,""],"251":[4,1,16,1,1,null,1,""],"252":[4,0,16,8,1,6,0,""],"253":[5,1,11,13,2,8,0,""],"254":[5,0,11,18,3,8,0,""],"255":[1,1,9,15,2,8,0,""],"256":[1,0,9,20,3,8,0,""],"257":[2,1,9,5,1,3,0,"併264.1"],"258":[2,0,9,10,2,8,0,"*"],"259":[3,1,9,2,1,null,1,""],"260":[3,0,9,6,1,4,0,""],"261":[4,1,9,0,0,null,1,""],"262":[4,0,9,0,0,null,1,""]},"rows":[[101,1,1,4559,"呂宜庭",66,"00:50.00"],[101,1,2,4564,"徐予恩",71,"00:40.00"],[101,1,3,4546,"謝少澄",52,"00:39.00"],[101,1,4,4505,"薛語之",2,"00:37.52"],[101,1,5,4566,"張筠萱",75,"00:38.00"],[101,1,6,4533,"吳邑葳",41,"00:39.50"],[101,1,7,4530,"陳香君",39,"00:40.00"],[101,1,8,4539,"蔡明淇",47,"00:50.00"],[101,2,1,4508,"宋婕甯",17,"00:35.00"],[101,2,2,4507,"任羽彤",7,"00:34.00"],[101,2,3,4504,"譚澄熹",2,"00:33.12"],[101,2,4,4518,"馮樂恩",22,"00:33.00"],[101,2,5,4532,"羅子彤",41,"00:33.00"],[101,2,6,4557,"吳奕霈",59,"00:33.99"],[101,2,7,4567,"陳翊緁",75,"00:34.00"],[101,2,8,4503,"吳芸禎",1,"00:36.00"],[101,3,1,4502,"劉芯宇",10,"00:32.00"],[101,3,2,4542,"洪婕瑜",51,"00:31.00"],[101,3,3,4562,"黃歆甯",70,"00:30.00"],[101,3,4,4537,"李昕澄",46,"00:29.00"],[101,3,5,4548,"張冠莉",59,"00:29.47"],[101,3,6,4558,"簡照耘",59,"00:30.26"],[101,3,7,4509,"陳妘倢",20,"00:31.24"],[101,3,8,4506,"劉品樂",2,"00:32.77"],[102,1,2,4087,"蔡沐憫",70,"00:42.00"],[102,1,3,4086,"鄧宇勝",69,"00:39.00"],[102,1,4,4095,"郭恩瑋",76,"00:38.00"],[102,1,5,4078,"胡宇皓",57,"00:38.89"],[102,1,6,4030,"蔡曜鴻",25,"00:40.00"],[102,1,7,4043,"李晨熙",39,"00:45.00"],[102,2,1,4090,"謝沛均",75,"00:35.00"],[102,2,2,4024,"李俊諺",22,"00:34.00"],[102,2,3,4025,"朱育麟",22,"00:33.00"],[102,2,4,4046,"楊鈞至",41,"00:32.50"],[102,2,5,4061,"黃煒庭",50,"00:32.53"],[102,2,6,4047,"陳漢祥",41,"00:33.00"],[102,2,7,4006,"陳廷宥",2,"00:34.68"],[102,2,8,4016,"黃宇翔",16,"00:35.00"],[102,3,1,4027,"林威辰",22,"00:32.00"],[102,3,2,4062,"江泳泳",50,"00:31.00"],[102,3,3,4066,"林晨祐",50,"00:30.93"],[102,3,4,4049,"常睿恩",41,"00:30.00"],[102,3,5,4091,"吳兆恩",75,"00:30.00"],[102,3,6,4088,"王和樂",71,"00:31.00"],[102,3,7,4064,"龍炫宇",50,"00:31.00"],[102,3,8,4063,"許博凱",50,"00:32.00"],[102,4,1,4026,"蘇植安",22,"00:29.80"],[102,4,2,4013,"李宗翰",14,"00:29.00"],[102,4,3,4057,"蔡秉豪",46,"00:29.00"],[102,4,4,4081,"孫呈豪",59,"00:28.20"],[102,4,5,4079,"黃盛楷",58,"00:28.50"],[102,4,6,4089,"彭奕凱",74,"00:29.00"],[102,4,7,4065,"蔡語宸",50,"00:29.55"],[102,4,8,4009,"許肇恩",3,"00:30.00"],[102,5,1,4060,"吳宇傑",46,"00:28.00"],[102,5,2,4083,"鄭廷暘",59,"00:27.96"],[102,5,3,4071,"洪崇恩",51,"00:27.00"],[102,5,4,4045,"黃奕愷",39,"00:26.00"],[102,5,5,4054,"陳翔靖",46,"00:26.00"],[102,5,6,4085,"石子弘",59,"00:27.79"],[102,5,7,4055,"李隆昇",46,"00:28.00"],[102,5,8,4031,"林琝浩",31,"00:28.00"],[103,1,3,5539,"陳映庭",52,"00:40.00"],[103,1,4,5513,"鍾采邑",7,"00:35.00"],[103,1,5,5543,"曾宇璇",75,"00:35.00"],[103,2,2,5523,"柏彥寧",41,"00:32.50"],[103,2,3,5514,"葉禹歆",11,"00:32.00"],[103,2,4,5522,"林梓涵",41,"00:31.00"],[103,2,5,5535,"梁凱萱",51,"00:31.00"],[103,2,6,5544,"陳泱醍",75,"00:32.00"],[103,2,7,5538,"林芳誼",52,"00:35.00"],[103,3,1,5542,"廖軒葦",62,"00:30.00"],[103,3,2,5517,"李菀嬅",21,"00:30.00"],[103,3,3,5524,"劉苡歆",42,"00:29.50"],[103,3,4,5507,"賴毓蕙",6,"00:29.00"],[103,3,5,5516,"蔡詠翎",21,"00:29.00"],[103,3,6,5530,"謝昕樺",46,"00:30.00"],[103,3,7,5518,"許庭瑜",21,"00:30.00"],[103,3,8,5519,"黃馨嬡",22,"00:30.30"],[103,4,1,5526,"黃薰萱",46,"00:29.00"],[103,4,2,5532,"徐滋玹",46,"00:28.00"],[103,4,3,5525,"徐苡庭",42,"00:28.00"],[103,4,4,5533,"汪承謙",46,"00:26.00"],[103,4,5,5531,"蔡沛汝",46,"00:27.00"],[103,4,6,5527,"林芷妤",46,"00:28.00"],[103,4,7,5506,"李若庭",6,"00:28.00"],[103,4,8,5534,"朱湘怡",46,"00:29.00"],[104,1,2,5068,"吳兆祐",75,"00:35.00"],[104,1,3,5041,"周彥江",41,"00:32.00"],[104,1,4,5005,"柯均穎",6,"00:30.00"],[104,1,5,5069,"張柄昇",75,"00:30.00"],[104,1,6,5031,"馬文中",31,"00:34.00"],[104,1,7,5060,"莊定軒",51,"00:40.00"],[104,2,1,5021,"許立劼",16,"00:29.00"],[104,2,2,5067,"詹品寬",70,"00:29.00"],[104,2,3,5044,"潘奕廷",41,"00:28.50"],[104,2,4,5028,"李承洋",22,"00:28.00"],[104,2,5,5038,"周彥均",41,"00:28.50"],[104,2,6,5039,"陳儒佑",41,"00:29.00"],[104,2,7,5017,"伊照翔",6,"00:29.00"],[104,2,8,5040,"周子惟",41,"00:30.00"],[104,3,1,5059,"林宥安",49,"00:27.50"],[104,3,2,5045,"王晨宇",41,"00:27.00"],[104,3,3,5015,"楊卓源",6,"00:26.00"],[104,3,4,5003,"張秉庭",1,"00:26.00"],[104,3,5,5010,"沈子峻",6,"00:26.00"],[104,3,6,5026,"范君華",22,"00:27.00"],[104,3,7,5004,"盛昱翔",3,"00:27.00"],[104,3,8,5025,"朱希恩",22,"00:28.00"],[104,4,1,5042,"簡子翔",41,"00:26.00"],[104,4,2,5063,"郭浩宇",51,"00:25.00"],[104,4,3,5052,"李帛勳",46,"00:25.00"],[104,4,4,5049,"王孝介",42,"00:24.25"],[104,4,5,5013,"許元瀚",6,"00:24.99"],[104,4,6,5022,"許修齊",21,"00:25.00"],[104,4,7,5027,"李承庭",22,"00:26.00"],[104,4,8,5053,"徐辰杰",46,"00:26.00"],[105,1,3,6506,"李孟穎",75,"00:36.00"],[105,1,4,6504,"洪儀臻",46,"00:28.00"],[105,1,5,6503,"邱宥婷",6,"00:28.00"],[106,1,1,6001,"林俊宇",10,"00:49.54"],[106,1,2,6004,"陳晞勝",10,"00:30.65"],[106,1,3,6009,"曾趙又霆",15,"00:27.00"],[106,1,4,6019,"盧燁霆",42,"00:26.50"],[106,1,5,6011,"曾趙子勛",15,"00:27.00"],[106,1,6,6010,"楊之奎",15,"00:29.00"],[106,1,7,6006,"葉信國",2,"00:40.76"],[106,1,8,6013,"楊子毅",26,"03:00.00"],[107,1,3,4560,"邱湘甯",70,"03:35.00"],[107,1,4,4538,"黃郁芯",46,"03:15.00"],[107,1,5,4545,"黃玥綺",51,"03:32.00"],[107,1,6,4522,"陳品彤",25,"04:00.00"],[107,2,1,4555,"馬興恩",59,"03:04.00"],[107,2,2,4526,"蔡紫恩",35,"03:00.00"],[107,2,3,4552,"李微",59,"02:54.00"],[107,2,4,4521,"林千郁",25,"02:45.00"],[107,2,5,4510,"薛奕玹",21,"02:46.00"],[107,2,6,4502,"劉芯宇",10,"03:00.00"],[107,2,7,4550,"謝沁妤",59,"03:00.10"],[107,2,8,4525,"邱翌寧",35,"03:10.00"],[108,1,1,4028,"洪子竣",25,"04:00.00"],[108,1,2,4070,"謝欣祐",51,"03:06.00"],[108,1,3,4005,"陳昱安",1,"03:00.00"],[108,1,4,4069,"曾柏誠",51,"02:57.00"],[108,1,5,4067,"林承樂",50,"02:58.64"],[108,1,6,4037,"吳鎧旭",35,"03:05.00"],[108,1,7,4094,"張津瑞",75,"03:15.00"],[108,2,1,4073,"林祈學",51,"02:49.00"],[108,2,2,4012,"游士恩",7,"02:45.00"],[108,2,3,4084,"楊博安",59,"02:43.43"],[108,2,4,4014,"高翊瑋",16,"02:28.00"],[108,2,5,4050,"游凱翔",46,"02:40.00"],[108,2,6,4074,"李宥德",51,"02:44.00"],[108,2,7,4023,"陳加侑",22,"02:48.00"],[108,2,8,4059,"余尚諺",46,"02:50.00"],[109,1,1,5526,"黃薰萱",46,"02:55.00"],[109,1,2,5511,"吳沛芸",6,"02:39.00"],[109,1,3,5515,"蔡欣彤",15,"02:40.00"],[109,1,4,5517,"李菀嬅",21,"03:00.00"],[110,1,5,5030,"王柏詠",25,"04:00.00"],[110,1,6,5020,"莊子鋐",15,"03:00.00"],[110,1,7,5065,"伊照勛",66,"03:20.00"],[110,2,2,5061,"李秉鴻",51,"02:43.00"],[110,2,3,5056,"鄧日珵",46,"02:35.00"],[110,2,4,5037,"林冠翰",36,"02:30.00"],[110,2,5,5023,"李禹毅",21,"02:30.00"],[110,2,6,5018,"莊子勁",8,"02:40.00"],[110,2,7,5060,"莊定軒",51,"02:47.00"],[111,1,4,6505,"蘇柏米",51,"02:49.00"],[113,1,2,4527,"黃語恩",35,"02:50.00"],[113,1,3,4512,"吳芊晞",22,"02:40.91"],[113,1,4,4551,"李姵璇",59,"02:27.18"],[113,1,5,4538,"黃郁芯",46,"02:35.00"],[113,1,6,4547,"孫呈華",59,"02:47.37"],[113,1,7,4544,"郭光晴",51,"02:52.00"],[114,1,1,4029,"黃凡軒",25,"04:00.00"],[114,1,2,4080,"蔡柏御",59,"02:40.67"],[114,1,3,4054,"陳翔靖",46,"02:15.00"],[114,1,4,4040,"林靖恩",35,"02:11.00"],[114,1,5,4041,"許宸銨",35,"02:14.00"],[114,1,6,4039,"黃柏豪",35,"02:33.00"],[114,1,7,4036,"邱翌宸",35,"02:45.00"],[114,1,8,4032,"周奕霆",31,"04:00.00"],[115,1,2,5518,"許庭瑜",21,"02:50.00"],[115,1,3,5516,"蔡詠翎",21,"02:40.00"],[115,1,4,5529,"林芷妍",46,"02:20.00"],[115,1,5,5526,"黃薰萱",46,"02:35.00"],[115,1,6,5517,"李菀嬅",21,"02:50.00"],[116,1,2,5057,"鄧日琅",46,"02:30.00"],[116,1,3,5010,"沈子峻",6,"02:15.00"],[116,1,4,5048,"蘇柏陵",42,"02:08.00"],[116,1,5,5060,"莊定軒",51,"02:13.00"],[116,1,6,5001,"劉一衡",10,"02:27.00"],[118,1,1,6014,"許展綸",26,"--"],[118,1,2,6017,"王顥崴",27,"04:00.00"],[118,1,3,6011,"曾趙子勛",15,"03:00.00"],[118,1,4,6007,"龍冠宇",6,"02:15.00"],[118,1,5,6009,"曾趙又霆",15,"03:00.00"],[118,1,6,6016,"陳柏榮",27,"04:00.00"],[118,1,7,6013,"楊子毅",26,"--"],[118,1,8,6015,"熊韋程",26,"--"],[119,1,3,4549,"李書萱",59,"02:56.69"],[119,1,4,4556,"林羿君",59,"02:50.00"],[119,1,5,4553,"陳靖貽",59,"02:53.00"],[119,2,1,4538,"黃郁芯",46,"02:50.00"],[119,2,2,4543,"謝昕霓",51,"02:46.00"],[119,2,3,4525,"邱翌寧",35,"02:40.00"],[119,2,4,4534,"林沛彤",46,"02:28.00"],[119,2,5,4511,"葉澄孺",22,"02:40.00"],[119,2,6,4554,"呂是昕",59,"02:41.00"],[119,2,7,4563,"楊詠甯",70,"02:46.00"],[120,1,1,4056,"胡語仁",46,"02:55.00"],[120,1,2,4058,"余尚頤",46,"02:40.00"],[120,1,3,4022,"劉宣同",22,"02:41.55"],[120,2,2,4072,"楊東碩",51,"02:36.00"],[120,2,3,4068,"簡甸桓",51,"02:33.00"],[120,2,4,4052,"張皓",46,"02:25.00"],[120,2,5,4082,"廖夆瑋",59,"02:31.00"],[120,2,6,4073,"林祈學",51,"02:33.00"],[120,2,7,4035,"陳昱盛",35,"02:37.00"],[121,1,4,5508,"戴雨絜",6,"02:41.00"],[121,1,5,5536,"鄭筱蓁",51,"02:34.00"],[121,1,6,5529,"林芷妍",46,"02:15.00"],[121,1,7,5521,"劉品岑",39,"02:30.00"],[121,1,8,5527,"林芷妤",46,"02:35.00"],[122,1,1,5062,"汪柏安",51,"02:41.00"],[122,1,2,5033,"王廷熙",36,"02:28.00"],[122,1,3,5047,"陳家均",42,"02:24.00"],[122,1,4,5032,"陳楷霖",35,"02:11.00"],[122,1,5,5046,"張凱翔",42,"02:16.00"],[122,1,6,5023,"李禹毅",21,"02:25.00"],[122,1,7,5055,"姚其克",46,"02:30.00"],[122,1,8,5020,"莊子鋐",15,"03:00.00"],[123,1,4,6505,"蘇柏米",51,"02:33.00"],[124,1,4,6005,"徐傳恩",1,"02:10.00"],[124,1,5,6018,"王柏偉",36,"02:24.00"],[125,1,3,3638,"廖曉喬",78,"04:00.00"],[125,1,4,3637,"張宸瑄",78,"03:30.00"],[125,1,5,3569,"張芸熙",44,"03:30.00"],[125,2,1,3615,"呂宜蓁",66,"03:29.00"],[125,2,2,3597,"周芝熏",59,"03:05.02"],[125,2,3,3570,"黃若婷",44,"03:00.00"],[125,2,4,3635,"蘇愷閔",78,"02:59.99"],[125,2,5,3578,"林芷昀",48,"03:00.00"],[125,2,6,3609,"陳羿希",61,"03:00.00"],[125,2,7,3572,"蔡雨彤",44,"03:20.00"],[125,2,8,3589,"林書瑀",53,"03:30.00"],[125,3,1,3559,"吳佳穎",35,"02:52.00"],[125,3,2,3575,"賴欣汝",46,"02:46.00"],[125,3,3,3555,"魏詩倪",35,"02:40.00"],[125,3,4,3581,"李侑宸",48,"02:34.00"],[125,3,5,3583,"廖旻樂",48,"02:35.00"],[125,3,6,3631,"尹亮允",74,"02:45.00"],[125,3,7,3518,"陳欣蓉",2,"02:51.48"],[125,3,8,3530,"邱美詞",16,"02:55.00"],[126,1,3,3070,"沈家旭",25,"04:00.00"],[126,1,4,3076,"黎城佑",37,"03:30.00"],[126,1,5,3131,"張凱泰",60,"03:45.00"],[126,2,2,3077,"卓越",37,"03:15.00"],[126,2,3,3102,"穆椽霖",45,"03:10.00"],[126,2,4,3125,"莊皓勛",53,"03:10.00"],[126,2,5,3097,"柯泰寓",44,"03:10.00"],[126,2,6,3189,"黃振祐",78,"03:10.36"],[126,2,7,3098,"林允竣",45,"03:15.00"],[126,3,1,3044,"謝辰鴻",17,"03:00.00"],[126,3,2,3182,"吳定融",75,"02:55.00"],[126,3,3,3045,"王柏翔",17,"02:55.00"],[126,3,4,3122,"林鼎哲",52,"02:51.00"],[126,3,5,3032,"謝均翔",5,"02:51.51"],[126,3,6,3092,"莊力宇",44,"02:55.00"],[126,3,7,3115,"許善翔",50,"02:57.00"],[126,3,8,3094,"楊博森",44,"03:00.00"],[126,4,1,3188,"林芃睿",78,"02:47.50"],[126,4,2,3069,"顏右軒",24,"02:43.00"],[126,4,3,3053,"林榐翊",21,"02:35.00"],[126,4,4,3081,"鄭向恩",39,"02:17.00"],[126,4,5,3114,"張元碩",48,"02:27.00"],[126,4,6,3113,"蔡程宇",48,"02:37.00"],[126,4,7,3093,"汪宸宇",44,"02:45.00"],[126,4,8,3177,"林靖宸",73,"02:50.00"],[127,1,1,4524,"黃彩晏",31,"03:00.00"],[127,1,2,4558,"簡照耘",59,"02:44.26"],[127,1,3,4521,"林千郁",25,"02:35.00"],[127,1,4,4536,"盧靖甯",46,"02:35.00"],[127,1,5,4537,"李昕澄",46,"02:35.00"],[127,1,6,4550,"謝沁妤",59,"02:41.45"],[127,1,7,4527,"黃語恩",35,"02:45.00"],[127,1,8,4522,"陳品彤",25,"04:00.00"],[128,1,3,4028,"洪子竣",25,"03:30.00"],[128,1,4,4089,"彭奕凱",74,"02:45.00"],[128,1,5,4010,"鍾宇航",7,"02:55.00"],[128,2,1,4066,"林晨祐",50,"02:44.81"],[128,2,2,4036,"邱翌宸",35,"02:43.00"],[128,2,3,4038,"陳昱銨",35,"02:40.00"],[128,2,4,4070,"謝欣祐",51,"02:39.00"],[128,2,5,4048,"郭紘睿",41,"02:40.00"],[128,2,6,4004,"徐傳智",1,"02:40.00"],[128,2,7,4065,"蔡語宸",50,"02:44.59"],[128,3,1,4012,"游士恩",7,"02:36.00"],[128,3,2,4073,"林祈學",51,"02:33.00"],[128,3,3,4074,"李宥德",51,"02:32.00"],[128,3,4,4053,"柯宇倫",46,"02:20.00"],[128,3,5,4075,"黃天易",52,"02:30.00"],[128,3,6,4035,"陳昱盛",35,"02:33.00"],[128,3,7,4060,"吳宇傑",46,"02:35.00"],[128,3,8,4008,"郭承瀚",3,"02:36.99"],[129,1,2,5518,"許庭瑜",21,"02:54.00"],[129,1,3,5504,"簡晨安",3,"02:30.00"],[129,1,4,5529,"林芷妍",46,"02:20.00"],[129,1,5,5516,"蔡詠翎",21,"02:21.00"],[129,1,6,5520,"黃子芩",36,"02:35.00"],[129,1,7,5522,"林梓涵",41,"02:55.00"],[130,1,3,5030,"王柏詠",25,"04:00.00"],[130,1,4,5029,"何東雨",22,"02:50.00"],[130,1,5,5020,"莊子鋐",15,"03:00.00"],[130,2,2,5011,"蘇楷程",6,"02:40.00"],[130,2,3,5035,"吳城皜",36,"02:16.00"],[130,2,4,5048,"蘇柏陵",42,"02:09.00"],[130,2,5,5051,"吳瑞宇",46,"02:10.00"],[130,2,6,5055,"姚其克",46,"02:28.00"],[130,2,7,5026,"范君華",22,"02:50.00"],[132,1,4,6008,"李捷",6,"31:00.90"],[133,1,3,3638,"廖曉喬",78,"03:30.00"],[133,1,4,3637,"張宸瑄",78,"03:05.00"],[133,1,5,3568,"葉瑀騛",44,"03:10.00"],[133,2,1,3571,"林恩如",44,"02:48.00"],[133,2,2,3554,"陳家葳",31,"02:44.00"],[133,2,3,3526,"江和璇",9,"02:43.69"],[133,2,4,3636,"盧又瑄",78,"02:41.50"],[133,2,5,3623,"余詠晴",70,"02:42.00"],[133,2,6,3629,"王柔伊",74,"02:44.00"],[133,2,7,3618,"劉于菲",70,"02:44.00"],[133,2,8,3573,"潘祥愛",44,"02:50.00"],[133,3,1,3559,"吳佳穎",35,"02:36.00"],[133,3,2,3542,"周家璽",22,"02:32.00"],[133,3,3,3577,"郭羿言",46,"02:30.00"],[133,3,4,3579,"王心柔",48,"02:30.00"],[133,3,5,3631,"尹亮允",74,"02:30.00"],[133,3,6,3611,"王 淨",61,"02:30.00"],[133,3,7,3556,"張筠琇",35,"02:33.00"],[133,3,8,3543,"陳希",22,"02:40.00"],[133,4,1,3558,"蔡宛彤",35,"02:29.00"],[133,4,2,3634,"賴昱孜",78,"02:26.00"],[133,4,3,3552,"李妮恩",23,"02:25.00"],[133,4,4,3555,"魏詩倪",35,"02:19.00"],[133,4,5,3582,"蔡蕾樂",48,"02:20.00"],[133,4,6,3576,"張懿婷",46,"02:25.00"],[133,4,7,3595,"宋柚欣",59,"02:28.17"],[133,4,8,3540,"許芷瑄",21,"02:29.00"],[134,1,3,3088,"王子易",43,"03:40.00"],[134,1,4,3028,"伍秉辰",5,"03:19.00"],[134,1,5,3084,"謝旻祐",39,"03:30.00"],[134,1,6,3026,"侯丞陽",2,"--"],[134,2,1,3145,"周煦博",61,"03:12.00"],[134,2,2,3099,"蔡一帆",45,"03:05.00"],[134,2,3,3100,"鍾承哲",45,"03:00.00"],[134,2,4,3175,"廖洧莛",72,"03:00.00"],[134,2,5,3077,"卓越",37,"03:00.00"],[134,2,6,3125,"莊皓勛",53,"03:00.00"],[134,2,7,3078,"楊富來",37,"03:10.00"],[134,2,8,3033,"趙浩宸",5,"03:12.00"],[134,3,1,3111,"曹秉中",48,"02:58.00"],[134,3,2,3035,"顏海恩",5,"02:52.77"],[134,3,3,3075,"簡睿成",37,"02:50.00"],[134,3,4,3106,"吳秉橙",46,"02:45.00"],[134,3,5,3056,"陳彥鈞",22,"02:45.00"],[134,3,6,3101,"許皓宇",45,"02:50.00"],[134,3,7,3160,"蔡守方",68,"02:55.00"],[134,3,8,3091,"許楷英",43,"02:58.03"],[134,4,1,3055,"陳英翰",21,"02:45.00"],[134,4,2,3096,"王樂杰",44,"02:40.00"],[134,4,3,3020,"黃士維",1,"02:36.00"],[134,4,4,3103,"楊子頡",46,"02:30.00"],[134,4,5,3019,"湯智丞",1,"02:36.00"],[134,4,6,3071,"賴霆宇",29,"02:40.00"],[134,4,7,3052,"張睿恩",21,"02:40.00"],[134,4,8,3095,"黃昱喬",44,"02:45.00"],[134,5,1,3177,"林靖宸",73,"02:30.00"],[134,5,2,3135,"賴韞仁",60,"02:30.00"],[134,5,3,3018,"翁亦謙",1,"02:28.00"],[134,5,4,3188,"林芃睿",78,"02:24.00"],[134,5,5,3179,"曾子瑞",74,"02:25.00"],[134,5,6,3167,"饒宸宇",70,"02:28.00"],[134,5,7,3017,"黃子豪",1,"02:30.00"],[134,5,8,3044,"謝辰鴻",17,"02:30.00"],[134,6,1,3082,"陳亮瑜",39,"02:23.00"],[134,6,2,3074,"呂為毅",35,"02:21.00"],[134,6,3,3053,"林榐翊",21,"02:18.00"],[134,6,4,3134,"朱品丞",60,"02:10.00"],[134,6,5,3083,"盧冠宇",39,"02:17.00"],[134,6,6,3159,"余惈",64,"02:20.00"],[134,6,7,3040,"宋奕勳",16,"02:22.00"],[134,6,8,3112,"魏禾勳",48,"02:24.00"],[135,1,1,4530,"陳香君",39,"03:30.00"],[135,1,2,4518,"馮樂恩",22,"02:45.00"],[135,1,3,4514,"陳是言",22,"02:45.00"],[135,1,4,4531,"柯宇晴",41,"02:35.00"],[135,1,5,4547,"孫呈華",59,"02:35.23"],[135,1,6,4516,"林宸晞",22,"02:45.00"],[135,1,7,4517,"莊芯語",22,"02:45.00"],[135,2,1,4513,"蕭遙",22,"02:30.00"],[135,2,2,4511,"葉澄孺",22,"02:24.00"],[135,2,3,4535,"賴怡瑄",46,"02:15.00"],[135,2,4,4540,"王心微",48,"02:12.00"],[135,2,5,4551,"李姵璇",59,"02:13.66"],[135,2,6,4525,"邱翌寧",35,"02:23.00"],[135,2,7,4548,"張冠莉",59,"02:27.85"],[135,2,8,4515,"曹予齊",22,"02:30.00"],[136,1,3,4093,"曾宇恩",75,"03:20.00"],[136,1,4,4027,"林威辰",22,"02:45.00"],[136,1,5,4024,"李俊諺",22,"02:50.00"],[136,2,2,4062,"江泳泳",50,"02:30.00"],[136,2,3,4026,"蘇植安",22,"02:30.00"],[136,2,4,4022,"劉宣同",22,"02:25.91"],[136,2,5,4039,"黃柏豪",35,"02:26.00"],[136,2,6,4075,"黃天易",52,"02:30.00"],[136,2,7,4025,"朱育麟",22,"02:45.00"],[136,3,1,4037,"吳鎧旭",35,"02:23.00"],[136,3,2,4038,"陳昱銨",35,"02:21.00"],[136,3,3,4035,"陳昱盛",35,"02:20.00"],[136,3,4,4023,"陳加侑",22,"02:18.00"],[136,3,5,4079,"黃盛楷",58,"02:20.00"],[136,3,6,4048,"郭紘睿",41,"02:21.00"],[136,3,7,4019,"陳宇謙",21,"02:22.00"],[136,3,8,4044,"江彥錡",39,"02:24.00"],[136,4,1,4018,"張騰方",21,"02:16.00"],[136,4,2,4060,"吳宇傑",46,"02:15.00"],[136,4,3,4085,"石子弘",59,"02:12.00"],[136,4,4,4045,"黃奕愷",39,"02:04.00"],[136,4,5,4081,"孫呈豪",59,"02:10.82"],[136,4,6,4020,"呂孟璋",22,"02:15.00"],[136,4,7,4008,"郭承瀚",3,"02:15.99"],[136,4,8,4021,"楊世宇",22,"02:16.61"],[137,1,1,5503,"王宣蓉",3,"02:27.00"],[137,1,2,5508,"戴雨絜",6,"02:20.00"],[137,1,3,5528,"胡舒媁",46,"02:10.00"],[137,1,4,5525,"徐苡庭",42,"02:07.00"],[137,1,5,5521,"劉品岑",39,"02:08.00"],[137,1,6,5524,"劉苡歆",42,"02:18.00"],[137,1,7,5541,"洪苡溱",59,"02:23.00"],[137,1,8,5519,"黃馨嬡",22,"02:31.30"],[138,1,3,5065,"伊照勛",66,"02:40.00"],[138,1,4,5025,"朱希恩",22,"02:25.00"],[138,1,5,5040,"周子惟",41,"02:35.00"],[138,2,1,5027,"李承庭",22,"02:15.00"],[138,2,2,5036,"陳致家",36,"02:05.00"],[138,2,3,5049,"王孝介",42,"02:00.00"],[138,2,4,5046,"張凱翔",42,"01:57.00"],[138,2,5,5023,"李禹毅",21,"01:57.00"],[138,2,6,5035,"吳城皜",36,"02:00.00"],[138,2,7,5055,"姚其克",46,"02:12.00"],[138,2,8,5028,"李承洋",22,"02:20.00"],[140,1,4,6012,"梁家瑋",22,"02:20.00"],[141,1,2,1576,"邱意芳",78,"01:40.00"],[141,1,3,1543,"柯宥妘",37,"01:40.00"],[141,1,4,1565,"張貝嘉",72,"01:32.00"],[141,1,5,1501,"潘品如",10,"01:33.18"],[141,1,6,1556,"張芸榮",60,"01:40.00"],[141,1,7,1557,"呂品妍",60,"01:50.00"],[141,2,1,1577,"蔡舒安",78,"01:30.00"],[141,2,2,1555,"謝依璇",60,"01:25.00"],[141,2,3,1574,"張嘉芯",78,"01:20.00"],[141,2,4,1561,"廉善友",70,"01:20.00"],[141,2,5,1562,"洪子甯",70,"01:20.00"],[141,2,6,1573,"李知豫",78,"01:20.00"],[141,2,7,1511,"周心甯",5,"01:25.00"],[141,2,8,1575,"劉樂恬",78,"01:30.00"],[141,3,1,1579,"陳思伃",78,"01:14.09"],[141,3,2,1525,"王紀心",16,"01:10.00"],[141,3,3,1520,"王子羚",16,"01:10.00"],[141,3,4,1540,"李宸樂",24,"01:10.00"],[141,3,5,1519,"汪詠心",16,"01:10.00"],[141,3,6,1528,"蘇梓菲",16,"01:10.00"],[141,3,7,1531,"沈佑貞",22,"01:12.00"],[141,3,8,1545,"施宇娜",38,"01:15.00"],[141,4,1,1553,"簡妤安",48,"01:10.00"],[141,4,2,1572,"蔡可漾",78,"01:08.35"],[141,4,3,1513,"莊敬謙",5,"01:05.00"],[141,4,4,1541,"王苡甯",24,"00:59.99"],[141,4,5,1551,"李婧慈",44,"01:00.00"],[141,4,6,1538,"陳姷蒨",24,"01:05.00"],[141,4,7,1523,"林欣澄",16,"01:10.00"],[141,4,8,1539,"劉侑瑜",24,"01:10.00"],[141,5,1,1537,"陳芷萱",24,"00:53.00"],[141,5,2,1542,"白沂卉",25,"00:53.00"],[141,5,3,1517,"李芯媛",16,"00:52.00"],[141,5,4,1560,"溫予旎",70,"00:50.00"],[141,5,5,1508,"黎品妍",1,"00:52.00"],[141,5,6,1530,"葉莉娜",21,"00:53.00"],[141,5,7,1567,"徐苡菲",77,"00:53.00"],[141,5,8,1558,"簡歆芸",69,"00:54.00"],[142,1,3,1081,"游詔安",75,"--"],[142,1,4,1077,"廖鉑勛",72,"01:48.00"],[142,1,5,1023,"黃楷傑",12,"--"],[142,2,1,1064,"邱品澈",60,"01:40.00"],[142,2,2,1062,"蕭天睿",60,"01:40.00"],[142,2,3,1002,"王楠",10,"01:35.00"],[142,2,4,1078,"洪悠然",72,"01:32.00"],[142,2,5,1088,"林琦勛",78,"01:32.76"],[142,2,6,1090,"蔡沛蒼",78,"01:37.89"],[142,2,7,1065,"林宥宇",60,"01:40.00"],[142,2,8,1040,"張呈睿",37,"01:40.00"],[142,3,1,1072,"林向宸",70,"01:30.00"],[142,3,2,1046,"施宇鋅",38,"01:30.00"],[142,3,3,1014,"張禹牧",2,"01:26.67"],[142,3,4,1061,"翁昊宸",60,"01:25.00"],[142,3,5,1063,"張玴喬",60,"01:25.00"],[142,3,6,1096,"楊方辰",78,"01:30.00"],[142,3,7,1101,"林宇晨",78,"01:30.00"],[142,3,8,1091,"吳承恩",78,"01:30.00"],[142,4,1,1056,"洪少羲",60,"01:25.00"],[142,4,2,1001,"吳祐睿",10,"01:20.00"],[142,4,3,1018,"游學澤",5,"01:10.00"],[142,4,4,1030,"李宥辰",16,"01:10.00"],[142,4,5,1031,"黃煊懷",16,"01:10.00"],[142,4,6,1015,"李承諺",2,"01:13.92"],[142,4,7,1006,"葉庭睿",10,"01:25.00"],[142,4,8,1060,"胡佑謙",60,"01:25.00"],[142,5,1,1086,"陳祐晞",78,"01:10.00"],[142,5,2,1100,"蕭御丞",78,"01:02.41"],[142,5,3,1051,"廖晟佑",44,"01:00.00"],[142,5,4,1058,"陳以定",60,"01:00.00"],[142,5,5,1052,"陳靖恩",44,"01:00.00"],[142,5,6,1074,"洪華聰",70,"01:00.00"],[142,5,7,1034,"蔡昇宸",22,"01:08.00"],[142,5,8,1099,"徐赫均",78,"01:10.00"],[142,6,1,1057,"田浩言",60,"00:59.00"],[142,6,2,1075,"范睿恩",70,"00:58.00"],[142,6,3,1003,"江丞鎧",10,"00:57.22"],[142,6,4,1027,"高閎昱",16,"00:56.00"],[142,6,5,1085,"劉樂奇",78,"00:56.94"],[142,6,6,1087,"陳彥睿",78,"00:57.86"],[142,6,7,1066,"陳右諭",65,"00:59.00"],[142,6,8,1069,"劉寬寧",68,"00:59.00"],[142,7,1,1053,"劉陌軒",44,"00:55.00"],[142,7,2,1079,"高赫言",74,"00:53.00"],[142,7,3,1102,"薛騏緯",80,"00:48.00"],[142,7,4,1024,"黃崇盍",13,"00:00.47"],[142,7,5,1070,"鄧丞勛",69,"00:44.00"],[142,7,6,1010,"林鈺棠",1,"00:52.00"],[142,7,7,1076,"饒宸安",70,"00:53.00"],[142,7,8,1080,"鄭群瀚",75,"00:55.00"],[143,1,3,2560,"王亭棣",43,"01:28.58"],[143,1,4,2556,"陳子琳",38,"01:15.00"],[143,1,5,2587,"陳以昕",60,"01:25.00"],[143,1,6,2561,"張恩霓",43,"01:30.00"],[143,2,1,2624,"董芯瑜",72,"01:08.00"],[143,2,2,2562,"陳君安",43,"01:04.85"],[143,2,3,2635,"歐家聿",78,"01:03.92"],[143,2,4,2552,"林琪恩",33,"01:03.00"],[143,2,5,2620,"陳昀希",72,"01:03.00"],[143,2,6,2623,"蕭希羽",72,"01:04.00"],[143,2,7,2588,"張容榕",60,"01:05.00"],[143,2,8,2555,"張恩熙",37,"01:10.00"],[143,3,1,2608,"卓誼安",61,"01:00.00"],[143,3,2,2576,"蕭杏奈",53,"00:59.00"],[143,3,3,2577,"黃言妍",53,"00:57.00"],[143,3,4,2572,"陳忻霈",48,"00:55.00"],[143,3,5,2546,"吳學妍",22,"00:55.00"],[143,3,6,2526,"黃楷晴",12,"00:58.00"],[143,3,7,2584,"李艾珈",60,"01:00.00"],[143,3,8,2534,"顏亦彤",16,"01:00.00"],[143,4,1,2567,"張書語",46,"00:54.00"],[143,4,2,2550,"林子晴",24,"00:53.00"],[143,4,3,2630,"張瑞紜",77,"00:53.00"],[143,4,4,2607,"王禕絜",61,"00:53.00"],[143,4,5,2606,"龍思羽",61,"00:53.00"],[143,4,6,2548,"陳聿喬",22,"00:53.00"],[143,4,7,2626,"陳泱諮",75,"00:53.00"],[143,4,8,2503,"蕭奕涵",10,"00:55.00"],[143,5,1,2523,"黃偲芮",5,"00:52.29"],[143,5,2,2619,"蕭婕羽",72,"00:51.00"],[143,5,3,2543,"陳樂純",22,"00:50.00"],[143,5,4,2519,"彭靖媛",5,"00:49.06"],[143,5,5,2535,"李語扉",20,"00:50.00"],[143,5,6,2615,"呂妍希",68,"00:51.00"],[143,5,7,2629,"邱姿穎",77,"00:52.00"],[143,5,8,2580,"劉向芸",60,"00:52.50"],[143,6,1,2609,"陳曦景",64,"00:49.00"],[143,6,2,2631,"陳曦",78,"00:48.47"],[143,6,3,2618,"溫禹扉",70,"00:48.00"],[143,6,4,2570,"陳孟妍",46,"00:48.00"],[143,6,5,2545,"許馨尹",22,"00:48.00"],[143,6,6,2611,"陳玉樺",65,"00:48.42"],[143,6,7,2613,"溫孟芯",66,"00:49.00"],[143,6,8,2528,"李芯語",16,"00:49.00"],[143,7,1,2551,"王苡瑄",24,"00:47.00"],[143,7,2,2530,"胡瑀棠",16,"00:47.00"],[143,7,3,2515,"王俞熹",2,"00:45.98"],[143,7,4,2507,"許願",10,"00:45.44"],[143,7,5,2504,"郭宇倢",10,"00:45.50"],[143,7,6,2566,"楊舒涵",44,"00:46.00"],[143,7,7,2628,"陳禾恩",77,"00:47.00"],[143,7,8,2582,"吳芷緹",60,"00:47.88"],[143,8,1,2514,"陳芯",1,"00:45.00"],[143,8,2,2575,"陳凱晰",48,"00:42.00"],[143,8,3,2612,"李艾廩",65,"00:40.04"],[143,8,4,2581,"林倚安",60,"00:40.00"],[143,8,5,2537,"葉莉婭",21,"00:40.00"],[143,8,6,2512,"陳品瑄",1,"00:42.00"],[143,8,7,2563,"吳宇晴",44,"00:43.00"],[143,8,8,2573,"吳妍蓁",48,"00:45.00"],[144,1,1,2046,"温侑軒",12,"--"],[144,1,2,2028,"侯丞謙",2,"01:23.29"],[144,1,3,2155,"廖品惟",65,"01:10.00"],[144,1,4,2174,"張洪郗",72,"01:03.00"],[144,1,5,2131,"洪郡彥",60,"01:05.00"],[144,1,6,2004,"王丹",10,"01:10.00"],[144,1,7,2173,"賴芃軒",72,"01:31.00"],[144,2,1,2058,"陳禾軒",18,"01:00.00"],[144,2,2,2064,"林宸瑋",18,"01:00.00"],[144,2,3,2039,"游維峰",5,"01:00.00"],[144,2,4,2090,"李柏增",34,"01:00.00"],[144,2,5,2061,"莊騏名",18,"01:00.00"],[144,2,6,2063,"劉丞軒",18,"01:00.00"],[144,2,7,2085,"黃立劼",25,"01:00.00"],[144,2,8,2093,"謝頤濬",38,"01:01.00"],[144,3,1,2087,"林暐傑",28,"00:59.25"],[144,3,2,2158,"伊淮邦",66,"00:57.00"],[144,3,3,2029,"李維韜",2,"00:56.46"],[144,3,4,2106,"王翊輔",46,"00:55.00"],[144,3,5,2108,"應許",46,"00:55.00"],[144,3,6,2169,"許秉杰",72,"00:57.00"],[144,3,7,2172,"簡思宇",72,"00:58.00"],[144,3,8,2178,"楊睿峿",77,"01:00.00"],[144,4,1,2043,"黃紹祖",5,"00:53.99"],[144,4,2,2152,"蘇學睿",61,"00:52.00"],[144,4,3,2097,"吳曜辰",43,"00:50.79"],[144,4,4,2110,"蔡一羽",46,"00:50.00"],[144,4,5,2022,"張霂凡",1,"00:50.00"],[144,4,6,2109,"王晨皓",46,"00:52.00"],[144,4,7,2164,"高上杰",70,"00:53.00"],[144,4,8,2150,"胡瑞",61,"00:55.00"],[144,5,1,2047,"邱子恩",13,"00:50.00"],[144,5,2,2181,"沈彥均",78,"00:49.99"],[144,5,3,2079,"許德恩",22,"00:49.00"],[144,5,4,2113,"許可杰",48,"00:49.00"],[144,5,5,2078,"蔡士錡",22,"00:49.00"],[144,5,6,2036,"張紘郡",5,"00:49.65"],[144,5,7,2024,"蔡定橙",1,"00:50.00"],[144,5,8,2054,"汪耕甫",17,"00:50.00"],[144,6,1,2171,"賴安語",72,"00:47.00"],[144,6,2,2051,"楊絜棆",16,"00:47.00"],[144,6,3,2023,"廖禹翔",1,"00:47.00"],[144,6,4,2082,"温祁翔",24,"00:46.90"],[144,6,5,2020,"湯智翔",1,"00:47.00"],[144,6,6,2066,"吳秉家",21,"00:47.00"],[144,6,7,2170,"吳柏諺",72,"00:47.00"],[144,6,8,2065,"何昂晅",20,"00:47.68"],[144,7,1,2073,"陳顗辰",22,"00:46.00"],[144,7,2,2019,"吳秉峻",1,"00:45.00"],[144,7,3,2126,"楊凱祥",60,"00:45.00"],[144,7,4,2102,"黃若程",44,"00:44.00"],[144,7,5,2175,"王暐蘅",74,"00:45.00"],[144,7,6,2105,"詹梓樂",46,"00:45.00"],[144,7,7,2055,"高友學",17,"00:46.00"],[144,7,8,2075,"蘇植恩",22,"00:46.00"],[144,8,1,2132,"朱勁羽",60,"00:42.50"],[144,8,2,2089,"游喬諾",32,"00:41.00"],[144,8,3,2154,"顏守謙",65,"00:40.52"],[144,8,4,2114,"許沐恩",48,"00:39.00"],[144,8,5,2119,"張恆瑞",48,"00:40.00"],[144,8,6,2124,"楊駿毅",60,"00:41.00"],[144,8,7,2076,"陳顗安",22,"00:42.00"],[144,8,8,2052,"林謙諾",16,"00:42.99"],[145,1,3,3590,"黃辰安",53,"01:00.84"],[145,1,4,3538,"洪宇蓁",17,"00:55.00"],[145,1,5,3525,"黃若瑜",5,"00:55.48"],[145,2,1,3632,"吳芳瑜",75,"00:55.00"],[145,2,2,3537,"粘碩庭",17,"00:55.00"],[145,2,3,3627,"李聿媞",72,"00:54.00"],[145,2,4,3505,"蕭妤桐",10,"00:53.30"],[145,2,5,3628,"游千又",72,"00:54.00"],[145,2,6,3534,"黃乙蔓",17,"00:55.00"],[145,2,7,3533,"林家瑢",17,"00:55.00"],[145,3,1,3553,"張聿晴",24,"00:52.00"],[145,3,2,3599,"鄭喬娜",60,"00:50.00"],[145,3,3,3588,"黃思齊",51,"00:47.00"],[145,3,4,3517,"陳姵瑄",2,"00:46.74"],[145,3,5,3566,"唐梓晴",41,"00:47.00"],[145,3,6,3615,"呂宜蓁",66,"00:50.00"],[145,3,7,3612,"黃庭宜",61,"00:50.00"],[145,3,8,3601,"李昕珏",61,"00:53.00"],[145,4,1,3551,"敏馨予",22,"00:46.50"],[145,4,2,3609,"陳羿希",61,"00:46.00"],[145,4,3,3608,"梁媛榕",61,"00:46.00"],[145,4,4,3568,"葉瑀騛",44,"00:45.00"],[145,4,5,3514,"顏晨嬡",1,"00:45.00"],[145,4,6,3622,"胡以萌",70,"00:46.00"],[145,4,7,3515,"劉芯岑",1,"00:46.00"],[145,4,8,3596,"簡林芊瑜",59,"00:46.52"],[145,5,1,3598,"劉盈瑩",60,"00:45.00"],[145,5,2,3610,"李若語",61,"00:43.00"],[145,5,3,3635,"蘇愷閔",78,"00:42.99"],[145,5,4,3606,"沙尹睎",61,"00:42.00"],[145,5,5,3544,"徐晨昕",22,"00:42.00"],[145,5,6,3586,"林依霏",51,"00:43.00"],[145,5,7,3549,"吳昕瞳",22,"00:43.50"],[145,5,8,3571,"林恩如",44,"00:45.00"],[145,6,1,3574,"黃智圓",46,"00:40.00"],[145,6,2,3557,"陳品均",35,"00:39.00"],[145,6,3,3529,"汪芷聿",16,"00:39.00"],[145,6,4,3581,"李侑宸",48,"00:36.00"],[145,6,5,3625,"簡歆宸",70,"00:38.50"],[145,6,6,3530,"邱美詞",16,"00:39.00"],[145,6,7,3567,"陳誩",41,"00:40.00"],[145,6,8,3570,"黃若婷",44,"00:41.00"],[146,1,3,3090,"張鈞翔",43,"01:20.00"],[146,1,4,3073,"林昊辰",33,"01:02.00"],[146,1,5,3138,"巫奕緯",60,"01:05.00"],[146,1,6,3185,"游詔宇",75,"--"],[146,2,1,3173,"賴哲紳",72,"01:00.00"],[146,2,2,3142,"張閎富",61,"00:56.00"],[146,2,3,3131,"張凱泰",60,"00:55.00"],[146,2,4,3190,"蕭御廷",78,"00:51.13"],[146,2,5,3147,"林弈宏",61,"00:54.00"],[146,2,6,3183,"張豐育",75,"00:55.00"],[146,2,7,3002,"黃元勳",10,"01:00.00"],[146,2,8,3133,"林宸宇",60,"01:00.00"],[146,3,1,3152,"洪聖翔",61,"00:50.00"],[146,3,2,3121,"蔡弦哲",52,"00:50.00"],[146,3,3,3172,"吳承祐",72,"00:47.00"],[146,3,4,3063,"李宸逸",24,"00:46.00"],[146,3,5,3171,"吳祥睿",72,"00:47.00"],[146,3,6,3144,"萬恩睿",61,"00:49.00"],[146,3,7,3048,"林楷宸",18,"00:50.00"],[146,3,8,3143,"王禹棠",61,"00:51.00"],[146,4,1,3013,"林雍格",10,"00:45.00"],[146,4,2,3046,"許展翊",17,"00:45.00"],[146,4,3,3174,"韓聖益",72,"00:43.00"],[146,4,4,3106,"吳秉橙",46,"00:42.00"],[146,4,5,3158,"曾本傑",61,"00:42.00"],[146,4,6,3137,"邱睦橙",60,"00:43.50"],[146,4,7,3100,"鍾承哲",45,"00:45.00"],[146,4,8,3156,"馬莫沂",61,"00:45.00"],[146,5,1,3092,"莊力宇",44,"00:40.45"],[146,5,2,3135,"賴韞仁",60,"00:40.00"],[146,5,3,3105,"吳宇斌",46,"00:40.00"],[146,5,4,3017,"黃子豪",1,"00:39.00"],[146,5,5,3082,"陳亮瑜",39,"00:39.50"],[146,5,6,3095,"黃昱喬",44,"00:40.00"],[146,5,7,3187,"許祖堯",77,"00:40.00"],[146,5,8,3029,"吳宥勳",5,"00:41.76"],[146,6,1,3112,"魏禾勳",48,"00:37.00"],[146,6,2,3150,"陳柏軒",61,"00:36.00"],[146,6,3,3118,"許尹睿",50,"00:35.71"],[146,6,4,3117,"謝俊宣",50,"00:34.89"],[146,6,5,3042,"王宏遠",16,"00:35.00"],[146,6,6,3120,"林士詠",51,"00:36.00"],[146,6,7,3059,"李悦誠",22,"00:37.00"],[146,6,8,3064,"陳昕昊",24,"00:39.00"],[147,1,3,4566,"張筠萱",75,"01:00.00"],[147,1,4,4533,"吳邑葳",41,"00:48.00"],[147,1,5,4567,"陳翊緁",75,"00:48.00"],[147,1,6,4559,"呂宜庭",66,"01:20.00"],[147,2,1,4517,"莊芯語",22,"00:45.00"],[147,2,2,4561,"喻奕婕",70,"00:42.00"],[147,2,3,4520,"張洧瑋",22,"00:41.00"],[147,2,4,4507,"任羽彤",7,"00:39.00"],[147,2,5,4519,"曾勤",22,"00:41.00"],[147,2,6,4545,"黃玥綺",51,"00:41.00"],[147,2,7,4560,"邱湘甯",70,"00:42.00"],[147,2,8,4503,"吳芸禎",1,"00:45.00"],[147,3,1,4555,"馬興恩",59,"00:38.00"],[147,3,2,4509,"陳妘倢",20,"00:38.00"],[147,3,3,4510,"薛奕玹",21,"00:37.00"],[147,3,4,4521,"林千郁",25,"00:35.50"],[147,3,5,4526,"蔡紫恩",35,"00:37.00"],[147,3,6,4513,"蕭遙",22,"00:37.19"],[147,3,7,4552,"李微",59,"00:38.00"],[147,3,8,4532,"羅子彤",41,"00:38.50"],[148,1,3,4095,"郭恩瑋",76,"01:35.00"],[148,1,4,4043,"李晨熙",39,"00:55.00"],[148,1,5,4030,"蔡曜鴻",25,"01:10.00"],[148,2,1,4092,"吳路加",75,"00:50.00"],[148,2,2,4090,"謝沛均",75,"00:45.00"],[148,2,3,4006,"陳廷宥",2,"00:41.91"],[148,2,4,4094,"張津瑞",75,"00:40.00"],[148,2,5,4061,"黃煒庭",50,"00:40.89"],[148,2,6,4027,"林威辰",22,"00:44.00"],[148,2,7,4093,"曾宇恩",75,"00:48.00"],[148,3,1,4069,"曾柏誠",51,"00:39.00"],[148,3,2,4005,"陳昱安",1,"00:38.00"],[148,3,3,4055,"李隆昇",46,"00:37.00"],[148,3,4,4067,"林承樂",50,"00:36.74"],[148,3,5,4009,"許肇恩",3,"00:36.99"],[148,3,6,4004,"徐傳智",1,"00:37.00"],[148,3,7,4026,"蘇植安",22,"00:39.00"],[148,3,8,4070,"謝欣祐",51,"00:39.00"],[148,4,1,4083,"鄭廷暘",59,"00:33.06"],[148,4,2,4050,"游凱翔",46,"00:33.00"],[148,4,3,4015,"王榆驊",16,"00:31.00"],[148,4,4,4014,"高翊瑋",16,"00:31.00"],[148,4,5,4016,"黃宇翔",16,"00:31.00"],[148,4,6,4075,"黃天易",52,"00:33.00"],[148,4,7,4051,"郭昶佑",46,"00:33.00"],[148,4,8,4007,"張宇樞",2,"00:33.60"],[149,1,1,5540,"張師慈",52,"00:55.00"],[149,1,2,5543,"曾宇璇",75,"00:48.00"],[149,1,3,5544,"陳泱醍",75,"00:45.00"],[149,1,4,5513,"鍾采邑",7,"00:42.00"],[149,1,5,5523,"柏彥寧",41,"00:45.00"],[149,1,6,5538,"林芳誼",52,"00:46.50"],[149,1,7,5539,"陳映庭",52,"00:50.00"],[149,2,1,5522,"林梓涵",41,"00:39.50"],[149,2,2,5535,"梁凱萱",51,"00:36.00"],[149,2,3,5531,"蔡沛汝",46,"00:35.00"],[149,2,4,5511,"吳沛芸",6,"00:32.50"],[149,2,5,5533,"汪承謙",46,"00:34.00"],[149,2,6,5534,"朱湘怡",46,"00:35.00"],[149,2,7,5515,"蔡欣彤",15,"00:36.00"],[149,2,8,5537,"鄭咏欣",51,"00:41.00"],[150,1,1,5040,"周子惟",41,"00:39.50"],[150,1,2,5069,"張柄昇",75,"00:36.00"],[150,1,3,5064,"吳浩碩",59,"00:34.00"],[150,1,4,5008,"楊硯丞",6,"00:33.70"],[150,1,5,5013,"許元瀚",6,"00:33.99"],[150,1,6,5019,"陳威誌",11,"00:34.20"],[150,1,7,5038,"周彥均",41,"00:36.50"],[150,1,8,5065,"伊照勛",66,"00:43.00"],[150,2,1,5061,"李秉鴻",51,"00:33.00"],[150,2,2,5018,"莊子勁",8,"00:32.00"],[150,2,3,5054,"張韜",46,"00:30.00"],[150,2,4,5051,"吳瑞宇",46,"00:28.00"],[150,2,5,5052,"李帛勳",46,"00:29.00"],[150,2,6,5056,"鄧日珵",46,"00:31.00"],[150,2,7,5037,"林冠翰",36,"00:32.00"],[150,2,8,5058,"顏士俯",46,"00:33.00"],[151,1,4,6506,"李孟穎",75,"00:42.00"],[152,1,3,6001,"林俊宇",10,"00:47.57"],[152,1,4,6020,"鄭翔中",75,"00:38.00"],[152,1,5,6012,"梁家瑋",22,"00:40.00"],[153,1,3,1509,"張甯喬",2,"--"],[153,1,4,1557,"呂品妍",60,"01:30.00"],[153,1,5,1576,"邱意芳",78,"01:33.85"],[153,2,2,1581,"吳品誼",78,"01:24.10"],[153,2,3,1556,"張芸榮",60,"01:20.00"],[153,2,4,1569,"陳欣安",78,"01:15.34"],[153,2,5,1543,"柯宥妘",37,"01:20.00"],[153,2,6,1514,"趙翊君",5,"01:20.00"],[153,2,7,1515,"陳格妍",5,"01:25.00"],[153,3,1,1562,"洪子甯",70,"01:15.00"],[153,3,2,1555,"謝依璇",60,"01:15.00"],[153,3,3,1584,"鄭喬予",78,"01:10.00"],[153,3,4,1583,"王偌涵",78,"01:10.00"],[153,3,5,1582,"吳珮瑄",78,"01:10.00"],[153,3,6,1510,"吳芳希",5,"01:10.00"],[153,3,7,1561,"廉善友",70,"01:15.00"],[153,3,8,1529,"何竺澄",20,"01:15.05"],[153,4,1,1577,"蔡舒安",78,"01:05.54"],[153,4,2,1563,"秦彩齡",70,"01:05.00"],[153,4,3,1540,"李宸樂",24,"01:05.00"],[153,4,4,1573,"李知豫",78,"01:04.13"],[153,4,5,1574,"張嘉芯",78,"01:04.30"],[153,4,6,1539,"劉侑瑜",24,"01:05.00"],[153,4,7,1575,"劉樂恬",78,"01:05.12"],[153,4,8,1572,"蔡可漾",78,"01:10.00"],[153,5,1,1579,"陳思伃",78,"01:00.20"],[153,5,2,1520,"王子羚",16,"01:00.00"],[153,5,3,1521,"張稦容",16,"01:00.00"],[153,5,4,1568,"張育芯",77,"00:55.00"],[153,5,5,1519,"汪詠心",16,"00:55.00"],[153,5,6,1522,"李之甯",16,"01:00.00"],[153,5,7,1511,"周心甯",5,"01:00.00"],[153,5,8,1501,"潘品如",10,"01:01.09"],[153,6,1,1525,"王紀心",16,"00:55.00"],[153,6,2,1526,"顏郁心",16,"00:55.00"],[153,6,3,1524,"許珈禔",16,"00:55.00"],[153,6,4,1559,"李雨蔓",69,"00:54.00"],[153,6,5,1523,"林欣澄",16,"00:55.00"],[153,6,6,1528,"蘇梓菲",16,"00:55.00"],[153,6,7,1527,"粘碩恩",16,"00:55.00"],[153,6,8,1553,"簡妤安",48,"00:55.00"],[153,7,1,1508,"黎品妍",1,"00:52.00"],[153,7,2,1542,"白沂卉",25,"00:50.00"],[153,7,3,1551,"李婧慈",44,"00:50.00"],[153,7,4,1558,"簡歆芸",69,"00:47.00"],[153,7,5,1532,"林俐彤",22,"00:47.00"],[153,7,6,1535,"黃懷萱",22,"00:50.00"],[153,7,7,1564,"薛巧鈺",70,"00:50.40"],[153,7,8,1512,"張芷僑",5,"00:52.00"],[153,8,1,1537,"陳芷萱",24,"00:46.00"],[153,8,2,1517,"李芯媛",16,"00:45.00"],[153,8,3,1518,"宋奕儒",16,"00:44.00"],[153,8,4,1566,"李沁凝",77,"00:40.00"],[153,8,5,1506,"徐以恩",1,"00:41.00"],[153,8,6,1571,"歐孟姍",78,"00:44.77"],[153,8,7,1560,"溫予旎",70,"00:45.00"],[153,8,8,1554,"楊凱芯",60,"00:46.50"],[154,1,2,1002,"王楠",10,"01:35.00"],[154,1,3,1101,"林宇晨",78,"01:30.00"],[154,1,4,1020,"葉珩懿",5,"01:25.00"],[154,1,5,1089,"吳仲恆",78,"01:27.21"],[154,1,6,1072,"林向宸",70,"01:30.00"],[154,2,1,1017,"孫予陽",5,"01:25.00"],[154,2,2,1064,"邱品澈",60,"01:25.00"],[154,2,3,1040,"張呈睿",37,"01:20.00"],[154,2,4,1016,"顏穆明",5,"01:20.00"],[154,2,5,1001,"吳祐睿",10,"01:20.00"],[154,2,6,1062,"蕭天睿",60,"01:25.00"],[154,2,7,1065,"林宥宇",60,"01:25.00"],[154,2,8,1019,"朱胤寰",5,"01:25.00"],[154,3,1,1078,"洪悠然",72,"01:18.00"],[154,3,2,1061,"翁昊宸",60,"01:15.00"],[154,3,3,1014,"張禹牧",2,"01:13.66"],[154,3,4,1095,"歐岳霖",78,"01:10.00"],[154,3,5,1091,"吳承恩",78,"01:11.43"],[154,3,6,1060,"胡佑謙",60,"01:15.00"],[154,3,7,1063,"張玴喬",60,"01:15.00"],[154,3,8,1025,"陳禾真",16,"01:20.00"],[154,4,1,1093,"蔡牧橙",78,"01:10.00"],[154,4,2,1096,"楊方辰",78,"01:10.00"],[154,4,3,1090,"蔡沛蒼",78,"01:08.97"],[154,4,4,1003,"江丞鎧",10,"01:01.00"],[154,4,5,1073,"廖偉閎",70,"01:05.00"],[154,4,6,1097,"林昱安",78,"01:10.00"],[154,4,7,1094,"吳寶竤",78,"01:10.00"],[154,4,8,1092,"謝齊祐",78,"01:10.00"],[154,5,1,1099,"徐赫均",78,"01:00.00"],[154,5,2,1100,"蕭御丞",78,"01:00.00"],[154,5,3,1069,"劉寬寧",68,"00:58.00"],[154,5,4,1066,"陳右諭",65,"00:57.32"],[154,5,5,1018,"游學澤",5,"00:58.00"],[154,5,6,1021,"顏穆真",5,"01:00.00"],[154,5,7,1098,"陳恩燦",78,"01:00.00"],[154,5,8,1053,"劉陌軒",44,"01:00.00"],[154,6,1,1059,"賴諺頡",60,"00:57.00"],[154,6,2,1030,"李宥辰",16,"00:55.00"],[154,6,3,1067,"張雲皓",66,"00:55.00"],[154,6,4,1075,"范睿恩",70,"00:53.00"],[154,6,5,1057,"田浩言",60,"00:53.00"],[154,6,6,1083,"陳浩之",77,"00:55.00"],[154,6,7,1031,"黃煊懷",16,"00:55.00"],[154,6,8,1015,"李承諺",2,"00:57.29"],[154,7,1,1085,"劉樂奇",78,"00:51.15"],[154,7,2,1028,"游聿宸",16,"00:50.00"],[154,7,3,1082,"江祈樂",77,"00:50.00"],[154,7,4,1080,"鄭群瀚",75,"00:48.00"],[154,7,5,1052,"陳靖恩",44,"00:50.00"],[154,7,6,1051,"廖晟佑",44,"00:50.00"],[154,7,7,1010,"林鈺棠",1,"00:50.00"],[154,7,8,1087,"陳彥睿",78,"00:52.58"],[154,8,1,1033,"莊晴全",22,"00:46.50"],[154,8,2,1047,"黃柏翔",38,"00:46.00"],[154,8,3,1079,"高赫言",74,"00:44.00"],[154,8,4,1024,"黃崇盍",13,"00:00.42"],[154,8,5,1029,"王紘軒",16,"00:40.00"],[154,8,6,1027,"高閎昱",16,"00:45.00"],[154,8,7,1026,"高閎紳",16,"00:46.00"],[154,8,8,1076,"饒宸安",70,"00:47.00"],[155,1,3,2518,"張晴涵",5,"01:25.00"],[155,1,4,2587,"陳以昕",60,"01:15.00"],[155,1,5,2559,"張嘉芸",43,"01:23.07"],[155,1,6,2501,"肖沐晨",10,"--"],[155,2,1,2599,"郭潔希",61,"01:10.00"],[155,2,2,2592,"葉均柔",61,"01:10.00"],[155,2,3,2602,"黃家宜",61,"01:10.00"],[155,2,4,2597,"呂昀熹",61,"01:10.00"],[155,2,5,2593,"葉軒柔",61,"01:10.00"],[155,2,6,2603,"李苡緁",61,"01:10.00"],[155,2,7,2561,"張恩霓",43,"01:10.00"],[155,2,8,2634,"羅菈菈",78,"01:14.69"],[155,3,1,2505,"楊晴宜",10,"01:10.00"],[155,3,2,2621,"洪悠嫙",72,"01:06.00"],[155,3,3,2560,"王亭棣",43,"01:00.00"],[155,3,4,2590,"王俐貞",61,"01:00.00"],[155,3,5,2589,"陳宥臻",61,"01:00.00"],[155,3,6,2539,"陳芯蕾",21,"01:05.00"],[155,3,7,2506,"李淇鎂",10,"01:07.79"],[155,3,8,2595,"呂沁娮",61,"01:10.00"],[155,4,1,2601,"黃子玹",61,"01:00.00"],[155,4,2,2596,"呂昀潞",61,"01:00.00"],[155,4,3,2616,"洪迎曦",69,"00:59.00"],[155,4,4,2517,"孫予晴",5,"00:56.00"],[155,4,5,2576,"蕭杏奈",53,"00:59.00"],[155,4,6,2577,"黃言妍",53,"00:59.00"],[155,4,7,2598,"陳禹妡",61,"01:00.00"],[155,4,8,2591,"謝昕羽",61,"01:00.00"],[155,5,1,2558,"黃子熊",43,"00:55.57"],[155,5,2,2584,"李艾珈",60,"00:55.00"],[155,5,3,2502,"蕭奕莎",10,"00:55.00"],[155,5,4,2521,"許瑋秦",5,"00:51.57"],[155,5,5,2606,"龍思羽",61,"00:53.00"],[155,5,6,2532,"蔡欣倢",16,"00:55.00"],[155,5,7,2533,"林欣彤",16,"00:55.00"],[155,5,8,2608,"卓誼安",61,"00:56.00"],[155,6,1,2585,"張琰柔",60,"00:50.88"],[155,6,2,2626,"陳泱諮",75,"00:50.00"],[155,6,3,2567,"張書語",46,"00:50.00"],[155,6,4,2633,"蔡心菲",78,"00:49.91"],[155,6,5,2503,"蕭奕涵",10,"00:50.00"],[155,6,6,2605,"許雅斐",61,"00:50.00"],[155,6,7,2630,"張瑞紜",77,"00:50.00"],[155,6,8,2613,"溫孟芯",66,"00:51.00"],[155,7,1,2522,"陳子嫣",5,"00:49.68"],[155,7,2,2610,"余㦡",64,"00:49.00"],[155,7,3,2550,"林子晴",24,"00:49.00"],[155,7,4,2555,"張恩熙",37,"00:48.00"],[155,7,5,2623,"蕭希羽",72,"00:49.00"],[155,7,6,2615,"呂妍希",68,"00:49.00"],[155,7,7,2515,"王俞熹",2,"00:49.62"],[155,7,8,2611,"陳玉樺",65,"00:49.90"],[155,8,1,2586,"陳瑞筑",60,"00:47.50"],[155,8,2,2618,"溫禹扉",70,"00:46.00"],[155,8,3,2540,"陳樂珊",22,"00:45.50"],[155,8,4,2594,"龔于涵",61,"00:45.00"],[155,8,5,2570,"陳孟妍",46,"00:45.00"],[155,8,6,2507,"許願",10,"00:45.51"],[155,8,7,2632,"林約葭",78,"00:46.44"],[155,8,8,2549,"蕭佑庭",22,"00:48.00"],[155,9,1,2604,"馬韻喬",61,"00:45.00"],[155,9,2,2545,"許馨尹",22,"00:45.00"],[155,9,3,2542,"孫睿晴",22,"00:44.50"],[155,9,4,2535,"李語扉",20,"00:43.48"],[155,9,5,2580,"劉向芸",60,"00:43.50"],[155,9,6,2554,"柯侒彣",37,"00:45.00"],[155,9,7,2629,"邱姿穎",77,"00:45.00"],[155,9,8,2528,"李芯語",16,"00:45.00"],[155,10,1,2609,"陳曦景",64,"00:43.00"],[155,10,2,2569,"胡恩睿",46,"00:43.00"],[155,10,3,2546,"吳學妍",22,"00:42.00"],[155,10,4,2529,"許筑媛",16,"00:40.00"],[155,10,5,2612,"李艾廩",65,"00:41.90"],[155,10,6,2574,"陳紀妤",48,"00:42.00"],[155,10,7,2568,"楊惟甯",46,"00:43.00"],[155,10,8,2541,"盧子夫",22,"00:43.00"],[155,11,1,2579,"鄭雪恩",60,"00:40.00"],[155,11,2,2520,"林姮靚",5,"00:39.86"],[155,11,3,2625,"潘昱晴",74,"00:37.00"],[155,11,4,2564,"李芯瑜",44,"00:36.00"],[155,11,5,2536,"林昀樂",21,"00:37.00"],[155,11,6,2617,"洪帷馨",70,"00:38.00"],[155,11,7,2553,"莊昕璇",34,"00:39.96"],[155,11,8,2565,"許筑安",44,"00:40.00"],[156,1,2,2044,"蔡秉晏",12,"--"],[156,1,3,2041,"陳繼丰",5,"01:25.00"],[156,1,4,2142,"黃靖甯",61,"01:15.00"],[156,1,5,2146,"晏祥富",61,"01:20.00"],[156,1,6,2038,"朱爍宇",5,"01:25.00"],[156,2,1,2137,"彭仰浩",61,"01:15.00"],[156,2,2,2147,"邱柏恩",61,"01:10.00"],[156,2,3,2185,"賴裕宸",79,"01:10.00"],[156,2,4,2186,"黃裔宸",79,"01:10.00"],[156,2,5,2155,"廖品惟",65,"01:10.00"],[156,2,6,2184,"林璨旭",79,"01:10.00"],[156,2,7,2187,"楊汯豫",79,"01:11.47"],[156,2,8,2134,"羅緯修",60,"01:15.00"],[156,3,1,2145,"董子進",61,"01:10.00"],[156,3,2,2034,"吳以樂",5,"01:10.00"],[156,3,3,2028,"侯丞謙",2,"01:08.45"],[156,3,4,2164,"高上杰",70,"01:05.00"],[156,3,5,2173,"賴芃軒",72,"01:08.00"],[156,3,6,2096,"廖翊丞",43,"01:08.89"],[156,3,7,2140,"許郡恩",61,"01:10.00"],[156,3,8,2153,"許惟傑",61,"01:10.00"],[156,4,1,2149,"陳泓睿",61,"01:00.00"],[156,4,2,2141,"林立恩",61,"01:00.00"],[156,4,3,2143,"邱偉宸",61,"01:00.00"],[156,4,4,2138,"詹煦立",61,"01:00.00"],[156,4,5,2139,"楊卓諺",61,"01:00.00"],[156,4,6,2144,"黃硯杰",61,"01:00.00"],[156,4,7,2148,"陳香宇",61,"01:00.00"],[156,4,8,2068,"侯晉倫",21,"01:00.00"],[156,5,1,2090,"李柏增",34,"00:57.87"],[156,5,2,2087,"林暐傑",28,"00:55.00"],[156,5,3,2151,"吳漾",61,"00:55.00"],[156,5,4,2061,"莊騏名",18,"00:55.00"],[156,5,5,2063,"劉丞軒",18,"00:55.00"],[156,5,6,2062,"莊承軒",18,"00:55.00"],[156,5,7,2178,"楊睿峿",77,"00:55.00"],[156,5,8,2136,"鄭亦凱",61,"01:00.00"],[156,6,1,2058,"陳禾軒",18,"00:55.00"],[156,6,2,2037,"張顥薰",5,"00:52.00"],[156,6,3,2057,"李育銘",17,"00:50.00"],[156,6,4,2183,"謝旻宸",78,"00:50.00"],[156,6,5,2158,"伊淮邦",66,"00:50.00"],[156,6,6,2120,"張恆睿",48,"00:50.00"],[156,6,7,2130,"林紹宇",60,"00:54.50"],[156,6,8,2059,"張奕安",18,"00:55.00"],[156,7,1,2129,"張軒瑞",60,"00:48.50"],[156,7,2,2040,"賴畇融",5,"00:47.69"],[156,7,3,2128,"鐘暐皓",60,"00:47.50"],[156,7,4,2163,"李念星",70,"00:47.00"],[156,7,5,2098,"李南德",43,"00:47.35"],[156,7,6,2133,"賴威丞",60,"00:47.50"],[156,7,7,2071,"林于喆",22,"00:48.00"],[156,7,8,2003,"葉彥廷",10,"00:49.00"],[156,8,1,2150,"胡瑞",61,"00:47.00"],[156,8,2,2117,"張楷辰",48,"00:46.00"],[156,8,3,2113,"許可杰",48,"00:46.00"],[156,8,4,2107,"陳允辰",46,"00:45.00"],[156,8,5,2067,"王裕暟",21,"00:45.00"],[156,8,6,2166,"饒宸睿",70,"00:46.00"],[156,8,7,2024,"蔡定橙",1,"00:46.00"],[156,8,8,2083,"陳睿彬",24,"00:47.00"],[156,9,1,2168,"潘泓睿",72,"00:45.00"],[156,9,2,2101,"鄭雍叡",44,"00:45.00"],[156,9,3,2070,"張傑睿",22,"00:43.50"],[156,9,4,2102,"黃若程",44,"00:43.00"],[156,9,5,2104,"吳宸皓",44,"00:43.00"],[156,9,6,2122,"褚展碩",54,"00:44.00"],[156,9,7,2077,"陳熠愷",22,"00:45.00"],[156,9,8,2103,"應允",44,"00:45.00"],[156,10,1,2121,"林靖洋",53,"00:42.01"],[156,10,2,2016,"林雍恆",10,"00:42.00"],[156,10,3,2078,"蔡士錡",22,"00:41.50"],[156,10,4,2054,"汪耕甫",17,"00:41.00"],[156,10,5,2055,"高友學",17,"00:41.00"],[156,10,6,2116,"廖祤皓",48,"00:42.00"],[156,10,7,2175,"王暐蘅",74,"00:42.00"],[156,10,8,2099,"廖柏威",44,"00:43.00"],[156,11,1,2035,"吳柏叡",5,"00:40.00"],[156,11,2,2100,"邱紹恩",44,"00:40.00"],[156,11,3,2125,"陳鋒",60,"00:40.00"],[156,11,4,2182,"邱任辛",78,"00:40.00"],[156,11,5,2179,"劉于愷",78,"00:40.00"],[156,11,6,2126,"楊凱祥",60,"00:40.00"],[156,11,7,2115,"陳威翰",48,"00:40.00"],[156,11,8,2051,"楊絜棆",16,"00:41.00"],[156,12,1,2053,"游宥辰",17,"00:39.00"],[156,12,2,2074,"闕瑋呈",22,"00:39.00"],[156,12,3,2154,"顏守謙",65,"00:38.19"],[156,12,4,2049,"許晨彥",16,"00:36.00"],[156,12,5,2050,"黃宇安",16,"00:38.00"],[156,12,6,2001,"楊承熙",10,"00:39.00"],[156,12,7,2089,"游喬諾",32,"00:39.00"],[156,12,8,2180,"陳宇修",78,"00:39.99"],[157,1,2,3539,"莊惟喬",17,"00:50.00"],[157,1,3,3537,"粘碩庭",17,"00:50.00"],[157,1,4,3602,"張芸菥",61,"00:48.00"],[157,1,5,3534,"黃乙蔓",17,"00:50.00"],[157,1,6,3533,"林家瑢",17,"00:50.00"],[157,2,1,3541,"王苡渟",21,"00:48.00"],[157,2,2,3633,"王苡蔓",76,"00:47.00"],[157,2,3,3523,"莊敬知",5,"00:46.33"],[157,2,4,3612,"黃庭宜",61,"00:46.00"],[157,2,5,3522,"范宇馨",5,"00:46.05"],[157,2,6,3545,"劉佳瑜",22,"00:46.50"],[157,2,7,3615,"呂宜蓁",66,"00:48.00"],[157,2,8,3569,"張芸熙",44,"00:48.00"],[157,3,1,3587,"徐上恩",51,"00:46.00"],[157,3,2,3599,"鄭喬娜",60,"00:45.00"],[157,3,3,3603,"張安妍",61,"00:45.00"],[157,3,4,3624,"林岑謙",70,"00:43.00"],[157,3,5,3627,"李聿媞",72,"00:44.00"],[157,3,6,3607,"康柔妍",61,"00:45.00"],[157,3,7,3598,"劉盈瑩",60,"00:45.00"],[157,3,8,3601,"李昕珏",61,"00:46.00"],[157,4,1,3516,"黎娜廷",1,"00:42.00"],[157,4,2,3585,"林采潔",51,"00:42.00"],[157,4,3,3548,"陳柔熙",22,"00:40.50"],[157,4,4,3513,"張霂琂",1,"00:40.00"],[157,4,5,3630,"張境晏",74,"00:40.00"],[157,4,6,3618,"劉于菲",70,"00:41.00"],[157,4,7,3550,"楊世元",22,"00:42.00"],[157,4,8,3608,"梁媛榕",61,"00:42.00"],[157,5,1,3526,"江和璇",9,"00:39.64"],[157,5,2,3609,"陳羿希",61,"00:38.00"],[157,5,3,3531,"高宇葳",16,"00:37.00"],[157,5,4,3557,"陳品均",35,"00:36.00"],[157,5,5,3521,"徐宜蓁",3,"00:36.50"],[157,5,6,3547,"汪寧",22,"00:38.00"],[157,5,7,3546,"吳晴恩",22,"00:39.50"],[157,5,8,3572,"蔡雨彤",44,"00:40.00"],[157,6,1,3580,"滕昱萁",48,"00:35.00"],[157,6,2,3554,"陳家葳",31,"00:35.00"],[157,6,3,3586,"林依霏",51,"00:34.00"],[157,6,4,3575,"賴欣汝",46,"00:33.00"],[157,6,5,3560,"陳庭緗",35,"00:33.00"],[157,6,6,3543,"陳希",22,"00:35.00"],[157,6,7,3626,"王俐晴",72,"00:35.00"],[157,6,8,3594,"李綰菲",59,"00:35.59"],[158,1,3,3072,"周冠廷",32,"00:58.00"],[158,1,4,3140,"林鈺宸",61,"00:53.00"],[158,1,5,3139,"吳颶",61,"00:56.00"],[158,1,6,3090,"張鈞翔",43,"01:11.55"],[158,2,1,3049,"顏宥家",18,"00:50.00"],[158,2,2,3183,"張豐育",75,"00:50.00"],[158,2,3,3173,"賴哲紳",72,"00:50.00"],[158,2,4,3031,"林家田",5,"00:47.39"],[158,2,5,3085,"林約恆",39,"00:48.00"],[158,2,6,3047,"黃振軒",18,"00:50.00"],[158,2,7,3070,"沈家旭",25,"00:50.00"],[158,2,8,3028,"伍秉辰",5,"00:51.00"],[158,3,1,3141,"張閎寔",61,"00:47.00"],[158,3,2,3142,"張閎富",61,"00:46.00"],[158,3,3,3133,"林宸宇",60,"00:45.00"],[158,3,4,3136,"張軒齊",60,"00:44.50"],[158,3,5,3110,"王劭笏",48,"00:45.00"],[158,3,6,3121,"蔡弦哲",52,"00:45.00"],[158,3,7,3013,"林雍格",10,"00:46.00"],[158,3,8,3030,"周子陵",5,"00:47.06"],[158,4,1,3175,"廖洧莛",72,"00:44.00"],[158,4,2,3098,"林允竣",45,"00:43.00"],[158,4,3,3124,"王羿翔",53,"00:42.00"],[158,4,4,3172,"吳承祐",72,"00:42.00"],[158,4,5,3170,"曾宥森",72,"00:42.00"],[158,4,6,3148,"陳奇昇",61,"00:43.00"],[158,4,7,3146,"廖友程",61,"00:44.00"],[158,4,8,3191,"黃子犀",78,"00:44.40"],[158,5,1,3174,"韓聖益",72,"00:41.00"],[158,5,2,3154,"趙建鈞",61,"00:40.00"],[158,5,3,3151,"黃梓維",61,"00:40.00"],[158,5,4,3132,"蕭菖志",60,"00:40.00"],[158,5,5,3102,"穆椽霖",45,"00:40.00"],[158,5,6,3153,"蔣安睿",61,"00:40.00"],[158,5,7,3058,"王聖鈞",22,"00:40.50"],[158,5,8,3034,"陳宥宇",5,"00:41.59"],[158,6,1,3097,"柯泰寓",44,"00:40.00"],[158,6,2,3131,"張凱泰",60,"00:40.00"],[158,6,3,3080,"曾宇謙",38,"00:39.00"],[158,6,4,3054,"李品叡",21,"00:38.00"],[158,6,5,3060,"鐘羿承",22,"00:38.50"],[158,6,6,3061,"曾宸",22,"00:39.00"],[158,6,7,3071,"賴霆宇",29,"00:40.00"],[158,6,8,3020,"黃士維",1,"00:40.00"],[158,7,1,3032,"謝均翔",5,"00:37.14"],[158,7,2,3019,"湯智丞",1,"00:37.00"],[158,7,3,3119,"張彥晟",50,"00:36.67"],[158,7,4,3155,"王 翊",61,"00:36.00"],[158,7,5,3062,"左心遠",22,"00:36.20"],[158,7,6,3164,"張亮錚",70,"00:37.00"],[158,7,7,3045,"王柏翔",17,"00:37.00"],[158,7,8,3149,"蒲禹衡",61,"00:38.00"],[158,8,1,3187,"許祖堯",77,"00:35.00"],[158,8,2,3057,"陳加硯",22,"00:34.50"],[158,8,3,3068,"顏右恩",24,"00:34.00"],[158,8,4,3116,"林則睿",50,"00:30.96"],[158,8,5,3041,"高翊哲",16,"00:33.00"],[158,8,6,3104,"顏宗奇",46,"00:34.00"],[158,8,7,3130,"蔡玗辰",60,"00:35.00"],[158,8,8,3087,"郭柄辰",41,"00:35.50"],[159,1,1,4559,"呂宜庭",66,"01:00.00"],[159,1,2,4505,"薛語之",2,"00:41.66"],[159,1,3,4549,"李書萱",59,"00:39.85"],[159,1,4,4524,"黃彩晏",31,"00:38.00"],[159,1,5,4557,"吳奕霈",59,"00:39.30"],[159,1,6,4508,"宋婕甯",17,"00:40.00"],[159,1,7,4566,"張筠萱",75,"00:50.00"],[159,2,1,4543,"謝昕霓",51,"00:37.00"],[159,2,2,4554,"呂是昕",59,"00:35.00"],[159,2,3,4523,"蔡雨如",31,"00:34.00"],[159,2,4,4535,"賴怡瑄",46,"00:33.00"],[159,2,5,4515,"曹予齊",22,"00:33.70"],[159,2,6,4563,"楊詠甯",70,"00:34.50"],[159,2,7,4518,"馮樂恩",22,"00:37.00"],[159,2,8,4556,"林羿君",59,"00:37.00"],[160,1,3,4043,"李晨熙",39,"00:50.00"],[160,1,4,4092,"吳路加",75,"00:48.00"],[160,1,5,4086,"鄧宇勝",69,"00:48.00"],[160,2,2,4032,"周奕霆",31,"00:42.00"],[160,2,3,4091,"吳兆恩",75,"00:38.00"],[160,2,4,4025,"朱育麟",22,"00:37.00"],[160,2,5,4024,"李俊諺",22,"00:38.00"],[160,2,6,4093,"曾宇恩",75,"00:41.00"],[160,2,7,4047,"陳漢祥",41,"00:42.50"],[160,3,1,4044,"江彥錡",39,"00:35.00"],[160,3,2,4058,"余尚頤",46,"00:32.00"],[160,3,3,4082,"廖夆瑋",59,"00:31.83"],[160,3,4,4020,"呂孟璋",22,"00:29.00"],[160,3,5,4052,"張皓",46,"00:30.00"],[160,3,6,4068,"簡甸桓",51,"00:32.00"],[160,3,7,4056,"胡語仁",46,"00:34.00"],[160,3,8,4072,"楊東碩",51,"00:35.00"],[161,1,2,5540,"張師慈",52,"00:48.00"],[161,1,3,5543,"曾宇璇",75,"00:43.00"],[161,1,4,5544,"陳泱醍",75,"00:40.00"],[161,1,5,5538,"林芳誼",52,"00:40.50"],[161,1,6,5539,"陳映庭",52,"00:45.00"],[161,2,1,5536,"鄭筱蓁",51,"00:35.00"],[161,2,2,5527,"林芷妤",46,"00:34.00"],[161,2,3,5532,"徐滋玹",46,"00:33.00"],[161,2,4,5533,"汪承謙",46,"00:31.00"],[161,2,5,5520,"黃子芩",36,"00:32.00"],[161,2,6,5504,"簡晨安",3,"00:33.00"],[161,2,7,5508,"戴雨絜",6,"00:34.00"],[161,2,8,5503,"王宣蓉",3,"00:36.00"],[162,1,2,5068,"吳兆祐",75,"00:41.00"],[162,1,3,5011,"蘇楷程",6,"00:34.00"],[162,1,4,5004,"盛昱翔",3,"00:33.00"],[162,1,5,5008,"楊硯丞",6,"00:33.54"],[162,1,6,5062,"汪柏安",51,"00:36.00"],[162,2,1,5033,"王廷熙",36,"00:31.00"],[162,2,2,5063,"郭浩宇",51,"00:30.00"],[162,2,3,5029,"何東雨",22,"00:30.00"],[162,2,4,5003,"張秉庭",1,"00:28.00"],[162,2,5,5034,"康家銓",36,"00:29.00"],[162,2,6,5066,"洪秉淵",70,"00:30.00"],[162,2,7,5042,"簡子翔",41,"00:31.00"],[162,2,8,5016,"曾奕翰",6,"00:32.00"],[163,1,4,6504,"洪儀臻",46,"00:33.00"],[163,1,5,6506,"李孟穎",75,"00:42.00"],[164,1,3,6010,"楊之奎",15,"01:00.00"],[164,1,4,6018,"王柏偉",36,"00:31.00"],[164,1,5,6012,"梁家瑋",22,"00:36.00"],[164,1,6,6008,"李捷",6,"31:00.90"],[165,1,2,null,"（接力隊）",43,"03:30.00"],[165,1,3,null,"（接力隊）",61,"02:40.00"],[165,1,4,null,"（接力隊）",16,"02:40.00"],[165,1,5,null,"（接力隊）",46,"02:40.00"],[165,1,6,null,"（接力隊）",72,"03:00.00"],[165,2,1,null,"（接力隊）",78,"02:40.00"],[165,2,2,null,"（接力隊）",5,"02:30.00"],[165,2,3,null,"（接力隊）",44,"02:20.00"],[165,2,4,null,"（接力隊）",60,"02:20.00"],[165,2,5,null,"（接力隊）",48,"02:20.00"],[165,2,6,null,"（接力隊）",22,"02:23.00"],[165,2,7,null,"（接力隊）",21,"02:30.00"],[165,2,8,null,"（接力隊）",77,"02:40.00"],[166,1,1,null,"（接力隊）",79,"04:20.00"],[166,1,2,null,"（接力隊）",21,"02:40.00"],[166,1,3,null,"（接力隊）",72,"02:38.00"],[166,1,4,null,"（接力隊）",46,"02:35.00"],[166,1,5,null,"（接力隊）",44,"02:35.00"],[166,1,6,null,"（接力隊）",61,"02:40.00"],[166,1,7,null,"（接力隊）",43,"02:50.00"],[166,1,8,null,"（接力隊）",70,"--"],[166,2,1,null,"（接力隊）",5,"02:32.00"],[166,2,2,null,"（接力隊）",78,"02:20.00"],[166,2,3,null,"（接力隊）",48,"02:16.00"],[166,2,4,null,"（接力隊）",60,"02:15.00"],[166,2,5,null,"（接力隊）",16,"02:15.00"],[166,2,6,null,"（接力隊）",22,"02:18.00"],[166,2,7,null,"（接力隊）",17,"02:25.00"],[166,2,8,null,"（接力隊）",1,"02:35.00"],[167,1,2,null,"（接力隊）",5,"05:58.00"],[167,1,3,null,"（接力隊）",44,"05:10.00"],[167,1,4,null,"（接力隊）",16,"05:05.00"],[167,1,5,null,"（接力隊）",1,"05:10.00"],[167,1,6,null,"（接力隊）",51,"05:20.00"],[167,1,7,null,"（接力隊）",70,"--"],[167,2,1,null,"（接力隊）",24,"04:55.00"],[167,2,2,null,"（接力隊）",22,"04:40.00"],[167,2,3,null,"（接力隊）",35,"04:30.00"],[167,2,4,null,"（接力隊）",61,"02:12.00"],[167,2,5,null,"（接力隊）",48,"04:30.00"],[167,2,6,null,"（接力隊）",46,"04:35.00"],[167,2,7,null,"（接力隊）",59,"04:40.00"],[167,2,8,null,"（接力隊）",78,"05:00.00"],[168,1,3,null,"（接力隊）",70,"--"],[168,1,4,null,"（接力隊）",37,"05:25.00"],[168,1,5,null,"（接力隊）",43,"06:30.00"],[168,1,6,null,"（接力隊）",75,"--"],[168,2,1,null,"（接力隊）",45,"05:15.00"],[168,2,2,null,"（接力隊）",5,"05:13.37"],[168,2,3,null,"（接力隊）",21,"04:50.00"],[168,2,4,null,"（接力隊）",60,"04:40.00"],[168,2,5,null,"（接力隊）",1,"04:45.00"],[168,2,6,null,"（接力隊）",78,"05:10.00"],[168,2,7,null,"（接力隊）",72,"05:15.00"],[168,2,8,null,"（接力隊）",17,"05:20.00"],[168,3,1,null,"（接力隊）",48,"04:35.00"],[168,3,2,null,"（接力隊）",16,"04:30.00"],[168,3,3,null,"（接力隊）",39,"03:58.00"],[168,3,4,null,"（接力隊）",61,"02:04.00"],[168,3,5,null,"（接力隊）",50,"03:56.00"],[168,3,6,null,"（接力隊）",46,"04:20.00"],[168,3,7,null,"（接力隊）",22,"04:32.00"],[168,3,8,null,"（接力隊）",44,"04:35.00"],[169,1,1,null,"（接力隊）",51,"04:45.00"],[169,1,2,null,"（接力隊）",22,"04:28.00"],[169,1,3,null,"（接力隊）",46,"04:15.00"],[169,1,4,null,"（接力隊）",59,"04:25.00"],[169,1,5,null,"（接力隊）",70,"04:40.00"],[170,1,6,null,"（接力隊）",75,"--"],[170,1,7,null,"（接力隊）",41,"04:40.00"],[170,1,8,null,"（接力隊）",39,"05:00.00"],[170,2,2,null,"（接力隊）",51,"04:10.00"],[170,2,3,null,"（接力隊）",22,"04:05.00"],[170,2,4,null,"（接力隊）",46,"03:58.00"],[170,2,5,null,"（接力隊）",59,"04:04.00"],[170,2,6,null,"（接力隊）",35,"04:06.00"],[170,2,7,null,"（接力隊）",50,"04:24.00"],[171,1,4,null,"（接力隊）",46,"04:00.00"],[171,1,5,null,"（接力隊）",6,"04:06.00"],[172,1,2,null,"（接力隊）",22,"04:02.00"],[172,1,3,null,"（接力隊）",6,"03:48.00"],[172,1,4,null,"（接力隊）",42,"03:36.00"],[172,1,5,null,"（接力隊）",46,"03:40.00"],[172,1,6,null,"（接力隊）",36,"03:51.00"],[172,1,7,null,"（接力隊）",41,"04:05.00"],[201,1,3,2559,"張嘉芸",43,"02:34.50"],[201,1,4,2621,"洪悠嫙",72,"02:16.00"],[201,1,5,2561,"張恩霓",43,"02:30.00"],[201,2,1,2634,"羅菈菈",78,"02:10.89"],[201,2,2,2592,"葉均柔",61,"02:10.00"],[201,2,3,2602,"黃家宜",61,"02:10.00"],[201,2,4,2598,"陳禹妡",61,"02:02.00"],[201,2,5,2599,"郭潔希",61,"02:05.00"],[201,2,6,2593,"葉軒柔",61,"02:10.00"],[201,2,7,2600,"蔡佩妤",61,"02:10.00"],[201,2,8,2518,"張晴涵",5,"02:15.00"],[201,3,1,2597,"呂昀熹",61,"02:00.00"],[201,3,2,2552,"林琪恩",33,"01:59.00"],[201,3,3,2558,"黃子熊",43,"01:56.82"],[201,3,4,2601,"黃子玹",61,"01:52.00"],[201,3,5,2595,"呂沁娮",61,"01:54.00"],[201,3,6,2603,"李苡緁",61,"01:58.00"],[201,3,7,2616,"洪迎曦",69,"02:00.00"],[201,3,8,2539,"陳芯蕾",21,"02:00.00"],[201,4,1,2596,"呂昀潞",61,"01:50.00"],[201,4,2,2562,"陳君安",43,"01:47.98"],[201,4,3,2622,"陳品妍",72,"01:46.00"],[201,4,4,2606,"龍思羽",61,"01:44.00"],[201,4,5,2591,"謝昕羽",61,"01:46.00"],[201,4,6,2521,"許瑋秦",5,"01:46.36"],[201,4,7,2589,"陳宥臻",61,"01:50.00"],[201,4,8,2635,"歐家聿",78,"01:51.06"],[201,5,1,2586,"陳瑞筑",60,"01:40.50"],[201,5,2,2533,"林欣彤",16,"01:40.00"],[201,5,3,2534,"顏亦彤",16,"01:40.00"],[201,5,4,2594,"龔于涵",61,"01:37.00"],[201,5,5,2549,"蕭佑庭",22,"01:39.00"],[201,5,6,2571,"吳昕璇",46,"01:40.00"],[201,5,7,2532,"蔡欣倢",16,"01:40.00"],[201,5,8,2590,"王俐貞",61,"01:42.00"],[201,6,1,2507,"許願",10,"01:36.00"],[201,6,2,2633,"蔡心菲",78,"01:33.61"],[201,6,3,2605,"許雅斐",61,"01:32.00"],[201,6,4,2540,"陳樂珊",22,"01:30.50"],[201,6,5,2619,"蕭婕羽",72,"01:31.00"],[201,6,6,2607,"王禕絜",61,"01:33.00"],[201,6,7,2570,"陳孟妍",46,"01:35.00"],[201,6,8,2604,"馬韻喬",61,"01:37.00"],[201,7,1,2555,"張恩熙",37,"01:30.00"],[201,7,2,2548,"陳聿喬",22,"01:28.00"],[201,7,3,2545,"許馨尹",22,"01:27.00"],[201,7,4,2609,"陳曦景",64,"01:26.00"],[201,7,5,2543,"陳樂純",22,"01:26.50"],[201,7,6,2582,"吳芷緹",60,"01:27.50"],[201,7,7,2613,"溫孟芯",66,"01:29.00"],[201,7,8,2610,"余㦡",64,"01:30.00"],[201,8,1,2572,"陳忻霈",48,"01:25.00"],[201,8,2,2629,"邱姿穎",77,"01:25.00"],[201,8,3,2528,"李芯語",16,"01:24.00"],[201,8,4,2553,"莊昕璇",34,"01:23.07"],[201,8,5,2542,"孫睿晴",22,"01:23.50"],[201,8,6,2573,"吳妍蓁",48,"01:24.00"],[201,8,7,2554,"柯侒彣",37,"01:25.00"],[201,8,8,2546,"吳學妍",22,"01:26.00"],[201,9,1,2547,"謝旻恩",22,"01:22.50"],[201,9,2,2628,"陳禾恩",77,"01:22.00"],[201,9,3,2563,"吳宇晴",44,"01:21.00"],[201,9,4,2627,"郭語恩",77,"01:20.00"],[201,9,5,2541,"盧子夫",22,"01:20.50"],[201,9,6,2574,"陳紀妤",48,"01:22.00"],[201,9,7,2583,"陳羽婕",60,"01:22.50"],[201,9,8,2579,"鄭雪恩",60,"01:23.00"],[201,10,1,2632,"林約葭",78,"01:20.00"],[201,10,2,2544,"陳郁晴",22,"01:18.50"],[201,10,3,2538,"王海靈",21,"01:18.00"],[201,10,4,2565,"許筑安",44,"01:16.00"],[201,10,5,2557,"林允柔",38,"01:18.00"],[201,10,6,2514,"陳芯",1,"01:18.00"],[201,10,7,2551,"王苡瑄",24,"01:19.00"],[201,10,8,2631,"陳曦",78,"01:20.00"],[201,11,1,2513,"陳韻竹",1,"01:15.00"],[201,11,2,2564,"李芯瑜",44,"01:11.00"],[201,11,3,2581,"林倚安",60,"01:10.00"],[201,11,4,2625,"潘昱晴",74,"01:08.00"],[201,11,5,2537,"葉莉婭",21,"01:10.00"],[201,11,6,2536,"林昀樂",21,"01:10.00"],[201,11,7,2575,"陳凱晰",48,"01:14.00"],[201,11,8,2520,"林姮靚",5,"01:15.69"],[202,1,2,2028,"侯丞謙",2,"02:18.68"],[202,1,3,2034,"吳以樂",5,"02:15.00"],[202,1,4,2138,"詹煦立",61,"02:09.00"],[202,1,5,2153,"許惟傑",61,"02:10.00"],[202,1,6,2145,"董子進",61,"02:15.00"],[202,1,7,2140,"許郡恩",61,"02:20.00"],[202,2,1,2147,"邱柏恩",61,"02:04.00"],[202,2,2,2095,"曹耘碩",43,"01:58.00"],[202,2,3,2131,"洪郡彥",60,"01:55.00"],[202,2,4,2141,"林立恩",61,"01:53.00"],[202,2,5,2148,"陳香宇",61,"01:54.00"],[202,2,6,2030,"黃彥嘉",2,"01:56.37"],[202,2,7,2161,"謝博睿",70,"02:00.00"],[202,2,8,2149,"陳泓睿",61,"02:08.00"],[202,3,1,2144,"黃硯杰",61,"01:50.00"],[202,3,2,2017,"孫釋瀚",0,"01:50.00"],[202,3,3,2063,"劉丞軒",18,"01:50.00"],[202,3,4,2110,"蔡一羽",46,"01:45.00"],[202,3,5,2012,"羅御宸",10,"01:47.02"],[202,3,6,2064,"林宸瑋",18,"01:50.00"],[202,3,7,2143,"邱偉宸",61,"01:50.00"],[202,3,8,2136,"鄭亦凱",61,"01:53.00"],[202,4,1,2112,"陳順澤",48,"01:45.00"],[202,4,2,2062,"莊承軒",18,"01:40.00"],[202,4,3,2037,"張顥薰",5,"01:40.00"],[202,4,4,2057,"李育銘",17,"01:40.00"],[202,4,5,2160,"吳振綸",70,"01:40.00"],[202,4,6,2068,"侯晉倫",21,"01:40.00"],[202,4,7,2139,"楊卓諺",61,"01:44.00"],[202,4,8,2106,"王翊輔",46,"01:45.00"],[202,5,1,2060,"陳宇璿",18,"01:40.00"],[202,5,2,2183,"謝旻宸",78,"01:40.00"],[202,5,3,2109,"王晨皓",46,"01:37.00"],[202,5,4,2120,"張恆睿",48,"01:35.00"],[202,5,5,2108,"應許",46,"01:35.00"],[202,5,6,2097,"吳曜辰",43,"01:38.83"],[202,5,7,2059,"張奕安",18,"01:40.00"],[202,5,8,2159,"方均元",66,"01:40.00"],[202,6,1,2150,"胡瑞",61,"01:34.00"],[202,6,2,2042,"陳洤宇",5,"01:32.58"],[202,6,3,2168,"潘泓睿",72,"01:31.00"],[202,6,4,2104,"吳宸皓",44,"01:30.00"],[202,6,5,2086,"王緯倫",25,"01:30.00"],[202,6,6,2128,"鐘暐皓",60,"01:31.50"],[202,6,7,2167,"丁子祥",72,"01:33.00"],[202,6,8,2096,"廖翊丞",43,"01:34.11"],[202,7,1,2117,"張楷辰",48,"01:30.00"],[202,7,2,2098,"李南德",43,"01:29.72"],[202,7,3,2003,"葉彥廷",10,"01:28.87"],[202,7,4,2165,"林品辰",70,"01:28.00"],[202,7,5,2162,"呂杰叡",70,"01:28.00"],[202,7,6,2166,"饒宸睿",70,"01:29.00"],[202,7,7,2113,"許可杰",48,"01:30.00"],[202,7,8,2169,"許秉杰",72,"01:30.00"],[202,8,1,2083,"陳睿彬",24,"01:28.00"],[202,8,2,2078,"蔡士錡",22,"01:26.50"],[202,8,3,2025,"游宥煊",2,"01:26.45"],[202,8,4,2105,"詹梓樂",46,"01:26.00"],[202,8,5,2040,"賴畇融",5,"01:26.19"],[202,8,6,2133,"賴威丞",60,"01:26.50"],[202,8,7,2048,"王紹宇",14,"01:26.89"],[202,8,8,2035,"吳柏叡",5,"01:28.00"],[202,9,1,2039,"游維峰",5,"01:25.71"],[202,9,2,2101,"鄭雍叡",44,"01:25.00"],[202,9,3,2181,"沈彥均",78,"01:24.99"],[202,9,4,2072,"劉品寬",22,"01:24.50"],[202,9,5,2070,"張傑睿",22,"01:24.90"],[202,9,6,2056,"李翌嘉",17,"01:25.00"],[202,9,7,2067,"王裕暟",21,"01:25.00"],[202,9,8,2099,"廖柏威",44,"01:26.00"],[202,10,1,2071,"林于喆",22,"01:22.50"],[202,10,2,2176,"高珩晉",74,"01:22.00"],[202,10,3,2156,"林宸宇",66,"01:20.00"],[202,10,4,2020,"湯智翔",1,"01:20.00"],[202,10,5,2021,"游捷安",1,"01:20.00"],[202,10,6,2121,"林靖洋",53,"01:21.91"],[202,10,7,2075,"蘇植恩",22,"01:22.00"],[202,10,8,2077,"陳熠愷",22,"01:24.00"],[202,11,1,2182,"邱任辛",78,"01:19.99"],[202,11,2,2082,"温祁翔",24,"01:18.90"],[202,11,3,2066,"吳秉家",21,"01:18.00"],[202,11,4,2116,"廖祤皓",48,"01:18.00"],[202,11,5,2013,"李凱晨",10,"01:18.00"],[202,11,6,2076,"陳顗安",22,"01:18.50"],[202,11,7,2015,"李霆旭",10,"01:19.00"],[202,11,8,2118,"蕭宸侑",48,"01:20.00"],[202,12,1,2002,"蔡柏傑",10,"01:17.20"],[202,12,2,2100,"邱紹恩",44,"01:17.00"],[202,12,3,2125,"陳鋒",60,"01:17.00"],[202,12,4,2073,"陳顗辰",22,"01:16.00"],[202,12,5,2135,"陳昱銨",61,"01:16.60"],[202,12,6,2175,"王暐蘅",74,"01:17.00"],[202,12,7,2069,"楊鎧銓",21,"01:17.00"],[202,12,8,2001,"楊承熙",10,"01:18.00"],[202,13,1,2127,"田宸睿",60,"01:15.50"],[202,13,2,2053,"游宥辰",17,"01:15.00"],[202,13,3,2132,"朱勁羽",60,"01:14.50"],[202,13,4,2033,"張詠傑",4,"01:14.00"],[202,13,5,2115,"陳威翰",48,"01:14.00"],[202,13,6,2114,"許沐恩",48,"01:15.00"],[202,13,7,2065,"何昂晅",20,"01:15.05"],[202,13,8,2052,"林謙諾",16,"01:16.00"],[202,14,1,2154,"顏守謙",65,"01:13.16"],[202,14,2,2074,"闕瑋呈",22,"01:11.00"],[202,14,3,2119,"張恆瑞",48,"01:10.00"],[202,14,4,2180,"陳宇修",78,"01:08.99"],[202,14,5,2050,"黃宇安",16,"01:09.00"],[202,14,6,2084,"朱裕笙",24,"01:11.00"],[202,14,7,2124,"楊駿毅",60,"01:12.00"],[202,14,8,2179,"劉于愷",78,"01:13.99"],[203,1,3,3592,"林芯羽",57,"01:41.35"],[203,1,4,3536,"蘇詩涵",17,"01:40.00"],[203,1,5,3538,"洪宇蓁",17,"01:40.00"],[203,2,2,3505,"蕭妤桐",10,"01:30.35"],[203,2,3,3603,"張安妍",61,"01:30.00"],[203,2,4,3519,"張紫宓",2,"01:26.09"],[203,2,5,3638,"廖曉喬",78,"01:29.06"],[203,2,6,3607,"康柔妍",61,"01:30.00"],[203,2,7,3602,"張芸菥",61,"01:32.00"],[203,3,1,3617,"劉芃蔚",68,"01:25.00"],[203,3,2,3621,"李孟庭",70,"01:24.55"],[203,3,3,3624,"林岑謙",70,"01:24.00"],[203,3,4,3633,"王苡蔓",76,"01:23.00"],[203,3,5,3553,"張聿晴",24,"01:23.00"],[203,3,6,3565,"李彌",40,"01:24.00"],[203,3,7,3591,"游子晞",55,"01:25.00"],[203,3,8,3619,"薛昀瀅",70,"01:25.00"],[203,4,1,3550,"楊世元",22,"01:21.50"],[203,4,2,3566,"唐梓晴",41,"01:20.00"],[203,4,3,3523,"莊敬知",5,"01:19.13"],[203,4,4,3532,"陳姿欣",16,"01:18.00"],[203,4,5,3541,"王苡渟",21,"01:19.00"],[203,4,6,3613,"張宸語",63,"01:20.00"],[203,4,7,3622,"胡以萌",70,"01:21.00"],[203,4,8,3516,"黎娜廷",1,"01:22.00"],[203,5,1,3605,"廖庭葦",61,"01:16.00"],[203,5,2,3512,"陳芊羽",1,"01:15.00"],[203,5,3,3562,"王融融",38,"01:15.00"],[203,5,4,3549,"吳昕瞳",22,"01:14.00"],[203,5,5,3546,"吳晴恩",22,"01:14.50"],[203,5,6,3614,"林宸希",66,"01:15.00"],[203,5,7,3514,"顏晨嬡",1,"01:15.00"],[203,5,8,3630,"張境晏",74,"01:17.00"],[203,6,1,3579,"王心柔",48,"01:12.00"],[203,6,2,3611,"王 淨",61,"01:10.00"],[203,6,3,3540,"許芷瑄",21,"01:08.00"],[203,6,4,3634,"賴昱孜",78,"01:07.99"],[203,6,5,3558,"蔡宛彤",35,"01:08.00"],[203,6,6,3623,"余詠晴",70,"01:09.50"],[203,6,7,3616,"林芯卉",67,"01:12.00"],[203,6,8,3596,"簡林芊瑜",59,"01:12.60"],[203,7,1,3576,"張懿婷",46,"01:07.00"],[203,7,2,3518,"陳欣蓉",2,"01:06.84"],[203,7,3,3552,"李妮恩",23,"01:06.00"],[203,7,4,3511,"張博雅",10,"01:04.50"],[203,7,5,3542,"周家璽",22,"01:06.00"],[203,7,6,3582,"蔡蕾樂",48,"01:06.00"],[203,7,7,3594,"李綰菲",59,"01:06.86"],[203,7,8,3595,"宋柚欣",59,"01:07.09"],[204,1,3,3109,"劉致霆",48,"01:45.00"],[204,1,4,3127,"祝柏雁",57,"01:42.55"],[204,1,5,3072,"周冠廷",32,"01:45.00"],[204,1,6,3015,"許智勛",0,"01:50.00"],[204,2,1,3088,"王子易",43,"01:41.80"],[204,2,2,3163,"江維宗",70,"01:40.00"],[204,2,3,3089,"張博鈞",43,"01:36.44"],[204,2,4,3190,"蕭御廷",78,"01:31.71"],[204,2,5,3024,"譚沐希",2,"01:32.79"],[204,2,6,3085,"林約恆",39,"01:38.00"],[204,2,7,3140,"林鈺宸",61,"01:40.00"],[204,2,8,3123,"許哲睿",52,"01:42.00"],[204,3,1,3038,"王偉丞",14,"01:30.14"],[204,3,2,3110,"王劭笏",48,"01:30.00"],[204,3,3,3047,"黃振軒",18,"01:30.00"],[204,3,4,3033,"趙浩宸",5,"01:29.34"],[204,3,5,3022,"王紹帆",1,"01:30.00"],[204,3,6,3051,"游博掄",19,"01:30.00"],[204,3,7,3049,"顏宥家",18,"01:30.00"],[204,3,8,3026,"侯丞陽",2,"01:30.34"],[204,4,1,3084,"謝旻祐",39,"01:28.00"],[204,4,2,3035,"顏海恩",5,"01:27.72"],[204,4,3,3004,"林廷運",10,"01:27.00"],[204,4,4,3191,"黃子犀",78,"01:25.89"],[204,4,5,3063,"李宸逸",24,"01:26.00"],[204,4,6,3065,"許文龍",24,"01:27.00"],[204,4,7,3159,"余惈",64,"01:28.00"],[204,4,8,3143,"王禹棠",61,"01:29.00"],[204,5,1,3111,"曹秉中",48,"01:25.00"],[204,5,2,3152,"洪聖翔",61,"01:24.00"],[204,5,3,3013,"林雍格",10,"01:23.00"],[204,5,4,3184,"謝奇蒽",75,"01:23.00"],[204,5,5,3161,"陳篤靖",70,"01:23.00"],[204,5,6,3151,"黃梓維",61,"01:24.00"],[204,5,7,3091,"許楷英",43,"01:24.47"],[204,5,8,3078,"楊富來",37,"01:25.00"],[204,6,1,3136,"張軒齊",60,"01:21.50"],[204,6,2,3076,"黎城佑",37,"01:20.00"],[204,6,3,3186,"王翊仲",77,"01:20.00"],[204,6,4,3086,"李奧",40,"01:20.00"],[204,6,5,3156,"馬莫沂",61,"01:20.00"],[204,6,6,3061,"曾宸",22,"01:20.00"],[204,6,7,3153,"蔣安睿",61,"01:20.00"],[204,6,8,3165,"李杰修",70,"01:22.00"],[204,7,1,3137,"邱睦橙",60,"01:19.50"],[204,7,2,3021,"許棋翔",1,"01:17.00"],[204,7,3,3189,"黃振祐",78,"01:16.68"],[204,7,4,3054,"李品叡",21,"01:15.00"],[204,7,5,3066,"簡均亞",24,"01:16.00"],[204,7,6,3012,"吳翊寧",10,"01:16.97"],[204,7,7,3067,"田起楠",24,"01:18.00"],[204,7,8,3154,"趙建鈞",61,"01:20.00"],[204,8,1,3055,"陳英翰",21,"01:15.00"],[204,8,2,3115,"許善翔",50,"01:14.00"],[204,8,3,3014,"蕭奕成",0,"01:13.00"],[204,8,4,3106,"吳秉橙",46,"01:13.00"],[204,8,5,3180,"陳言安",74,"01:13.00"],[204,8,6,3178,"姚家興",74,"01:13.00"],[204,8,7,3062,"左心遠",22,"01:14.50"],[204,8,8,3052,"張睿恩",21,"01:15.00"],[204,9,1,3096,"王樂杰",44,"01:10.00"],[204,9,2,3027,"孫立桓",3,"01:08.50"],[204,9,3,3167,"饒宸宇",70,"01:07.00"],[204,9,4,3039,"游以晨",16,"01:06.00"],[204,9,5,3179,"曾子瑞",74,"01:06.00"],[204,9,6,3093,"汪宸宇",44,"01:08.00"],[204,9,7,3018,"翁亦謙",1,"01:09.00"],[204,9,8,3075,"簡睿成",37,"01:12.00"],[204,10,1,3040,"宋奕勳",16,"01:05.00"],[204,10,2,3069,"顏右軒",24,"01:05.00"],[204,10,3,3074,"呂為毅",35,"01:05.00"],[204,10,4,3134,"朱品丞",60,"00:59.00"],[204,10,5,3083,"盧冠宇",39,"01:04.00"],[204,10,6,3053,"林榐翊",21,"01:05.00"],[204,10,7,3103,"楊子頡",46,"01:05.00"],[204,10,8,3113,"蔡程宇",48,"01:06.00"],[205,1,1,4529,"許景涵",38,"01:18.00"],[205,1,2,4565,"張語玹",75,"01:15.00"],[205,1,3,4504,"譚澄熹",2,"01:14.56"],[205,1,4,4506,"劉品樂",2,"01:13.14"],[205,1,5,4524,"黃彩晏",31,"01:14.00"],[205,1,6,4514,"陳是言",22,"01:15.00"],[205,1,7,4557,"吳奕霈",59,"01:17.00"],[205,1,8,4530,"陳香君",39,"01:40.00"],[205,2,1,4516,"林宸晞",22,"01:12.00"],[205,2,2,4562,"黃歆甯",70,"01:08.00"],[205,2,3,4548,"張冠莉",59,"01:05.31"],[205,2,4,4534,"林沛彤",46,"00:59.00"],[205,2,5,4540,"王心微",48,"01:02.00"],[205,2,6,4542,"洪婕瑜",51,"01:08.00"],[205,2,7,4531,"柯宇晴",41,"01:10.50"],[205,2,8,4560,"邱湘甯",70,"01:13.00"],[206,1,2,4087,"蔡沐憫",70,"01:40.00"],[206,1,3,4011,"潘璟睿",7,"01:40.00"],[206,1,4,4078,"胡宇皓",57,"01:34.75"],[206,1,5,4077,"鄭翔升",57,"01:36.99"],[206,1,6,4042,"楊御辰",39,"01:40.00"],[206,2,1,4090,"謝沛均",75,"01:20.00"],[206,2,2,4088,"王和樂",71,"01:14.00"],[206,2,3,4033,"戴立洋",31,"01:12.00"],[206,2,4,4061,"黃煒庭",50,"01:10.50"],[206,2,5,4046,"楊鈞至",41,"01:11.50"],[206,2,6,4047,"陳漢祥",41,"01:13.50"],[206,2,7,4034,"洪翊展",31,"01:19.00"],[206,2,8,4017,"陳麒甫",16,"01:20.00"],[206,3,1,4076,"祝鴻郡",57,"01:08.15"],[206,3,2,4062,"江泳泳",50,"01:07.00"],[206,3,3,4019,"陳宇謙",21,"01:06.00"],[206,3,4,4091,"吳兆恩",75,"01:06.00"],[206,3,5,4038,"陳昱銨",35,"01:06.00"],[206,3,6,4057,"蔡秉豪",46,"01:07.00"],[206,3,7,4009,"許肇恩",3,"01:08.00"],[206,3,8,4049,"常睿恩",41,"01:09.50"],[206,4,1,4089,"彭奕凱",74,"01:05.00"],[206,4,2,4037,"吳鎧旭",35,"01:05.00"],[206,4,3,4048,"郭紘睿",41,"01:04.00"],[206,4,4,4018,"張騰方",21,"01:03.00"],[206,4,5,4084,"楊博安",59,"01:03.79"],[206,4,6,4079,"黃盛楷",58,"01:04.00"],[206,4,7,4031,"林琝浩",31,"01:05.00"],[206,4,8,4013,"李宗翰",14,"01:05.00"],[206,5,1,4055,"李隆昇",46,"01:02.00"],[206,5,2,4074,"李宥德",51,"01:01.00"],[206,5,3,4008,"郭承瀚",3,"00:59.99"],[206,5,4,4054,"陳翔靖",46,"00:56.00"],[206,5,5,4045,"黃奕愷",39,"00:57.00"],[206,5,6,4059,"余尚諺",46,"01:00.00"],[206,5,7,4085,"石子弘",59,"01:01.00"],[206,5,8,4001,"林栩蔚",10,"01:03.00"],[207,1,1,5514,"葉禹歆",11,"01:12.00"],[207,1,2,5502,"林泳晴",3,"01:07.00"],[207,1,3,5505,"江文心",6,"01:05.03"],[207,1,4,5507,"賴毓蕙",6,"01:04.00"],[207,1,5,5541,"洪苡溱",59,"01:05.00"],[207,1,6,5530,"謝昕樺",46,"01:06.00"],[207,1,7,5519,"黃馨嬡",22,"01:08.30"],[207,1,8,5523,"柏彥寧",41,"01:14.00"],[207,2,1,5506,"李若庭",6,"01:03.00"],[207,2,2,5531,"蔡沛汝",46,"01:00.00"],[207,2,3,5532,"徐滋玹",46,"01:00.00"],[207,2,4,5521,"劉品岑",39,"01:00.00"],[207,2,5,5525,"徐苡庭",42,"01:00.00"],[207,2,6,5528,"胡舒媁",46,"01:00.00"],[207,2,7,5512,"魏毓萱",6,"01:00.00"],[207,2,8,5524,"劉苡歆",42,"01:03.50"],[208,1,1,5043,"林冠瑜",41,"01:20.00"],[208,1,2,5041,"周彥江",41,"01:09.50"],[208,1,3,5021,"許立劼",16,"01:05.00"],[208,1,4,5029,"何東雨",22,"01:04.00"],[208,1,5,5039,"陳儒佑",41,"01:04.00"],[208,1,6,5067,"詹品寬",70,"01:07.00"],[208,1,7,5068,"吳兆祐",75,"01:16.00"],[208,2,1,5019,"陳威誌",11,"01:01.00"],[208,2,2,5009,"楊皓喆",6,"00:59.98"],[208,2,3,5045,"王晨宇",41,"00:59.00"],[208,2,4,5004,"盛昱翔",3,"00:58.00"],[208,2,5,5012,"周泰震",6,"00:58.85"],[208,2,6,5007,"黃柏翰",6,"00:59.00"],[208,2,7,5059,"林宥安",49,"01:00.00"],[208,2,8,5044,"潘奕廷",41,"01:03.50"],[208,3,1,5027,"李承庭",22,"00:58.00"],[208,3,2,5006,"官振豪",6,"00:56.00"],[208,3,3,5050,"黎子嘉",46,"00:55.00"],[208,3,4,5049,"王孝介",42,"00:53.00"],[208,3,5,5046,"張凱翔",42,"00:53.00"],[208,3,6,5035,"吳城皜",36,"00:55.00"],[208,3,7,5001,"劉一衡",10,"00:57.15"],[208,3,8,5054,"張韜",46,"00:58.00"],[209,1,4,6503,"邱宥婷",6,"01:01.00"],[210,1,4,6019,"盧燁霆",42,"00:57.00"],[210,1,5,6010,"楊之奎",15,"01:00.00"],[211,1,3,3524,"陳席微",5,"01:43.00"],[211,1,4,3573,"潘祥愛",44,"01:35.00"],[211,1,5,3600,"阮龍湘云",61,"01:41.00"],[211,2,1,3636,"盧又瑄",78,"01:31.60"],[211,2,2,3548,"陳柔熙",22,"01:30.00"],[211,2,3,3629,"王柔伊",74,"01:25.00"],[211,2,4,3559,"吳佳穎",35,"01:20.00"],[211,2,5,3521,"徐宜蓁",3,"01:24.99"],[211,2,6,3571,"林恩如",44,"01:30.00"],[211,2,7,3597,"周芝熏",59,"01:30.27"],[211,2,8,3585,"林采潔",51,"01:32.00"],[211,3,1,3577,"郭羿言",46,"01:16.00"],[211,3,2,3574,"黃智圓",46,"01:15.00"],[211,3,3,3511,"張博雅",10,"01:10.00"],[211,3,4,3583,"廖旻樂",48,"01:09.00"],[211,3,5,3582,"蔡蕾樂",48,"01:10.00"],[211,3,6,3555,"魏詩倪",35,"01:12.00"],[211,3,7,3540,"許芷瑄",21,"01:15.00"],[211,3,8,3556,"張筠琇",35,"01:19.00"],[212,1,3,3026,"侯丞陽",2,"02:12.30"],[212,1,4,3169,"簡志謙",72,"01:48.00"],[212,1,5,3176,"楊仕雍",72,"01:58.00"],[212,2,2,3031,"林家田",5,"01:45.00"],[212,2,3,3145,"周煦博",61,"01:40.00"],[212,2,4,3071,"賴霆宇",29,"01:30.00"],[212,2,5,3160,"蔡守方",68,"01:35.00"],[212,2,6,3091,"許楷英",43,"01:43.95"],[212,2,7,3012,"吳翊寧",10,"01:45.00"],[212,3,1,3155,"王翊",61,"01:26.00"],[212,3,2,3119,"張彥晟",50,"01:22.63"],[212,3,3,3095,"黃昱喬",44,"01:20.00"],[212,3,4,3043,"林偉程",17,"01:19.00"],[212,3,5,3168,"張展嘉",72,"01:20.00"],[212,3,6,3097,"柯泰寓",44,"01:21.00"],[212,3,7,3157,"張閔翔",61,"01:24.00"],[212,3,8,3077,"卓越",37,"01:30.00"],[212,4,1,3050,"高偉傑",19,"01:17.00"],[212,4,2,3069,"顏右軒",24,"01:10.99"],[212,4,3,3117,"謝俊宣",50,"01:08.79"],[212,4,4,3081,"鄭向恩",39,"00:59.50"],[212,4,5,3041,"高翊哲",16,"01:08.00"],[212,4,6,3113,"蔡程宇",48,"01:10.00"],[212,4,7,3188,"林芃睿",78,"01:15.00"],[212,4,8,3122,"林鼎哲",52,"01:18.00"],[213,1,3,4522,"陳品彤",25,"02:00.00"],[213,1,4,4528,"黃璿方",35,"01:17.00"],[213,1,5,4544,"郭光晴",51,"01:20.00"],[213,2,1,4527,"黃語恩",35,"01:16.00"],[213,2,2,4541,"鍾宣慧",50,"01:13.71"],[213,2,3,4512,"吳芊晞",22,"01:10.69"],[213,2,4,4536,"盧靖甯",46,"01:07.00"],[213,2,5,4537,"李昕澄",46,"01:09.00"],[213,2,6,4553,"陳靖貽",59,"01:13.00"],[213,2,7,4547,"孫呈華",59,"01:15.84"],[213,2,8,4558,"簡照耘",59,"01:16.20"],[214,1,1,4029,"黃凡軒",25,"01:30.00"],[214,1,2,4064,"龍炫宇",50,"01:20.00"],[214,1,3,4028,"洪子竣",25,"01:30.00"],[214,2,2,4065,"蔡語宸",50,"01:15.63"],[214,2,3,4058,"余尚頤",46,"01:11.00"],[214,2,4,4080,"蔡柏御",59,"01:08.67"],[214,2,5,4036,"邱翌宸",35,"01:10.00"],[214,2,6,4039,"黃柏豪",35,"01:11.00"],[214,2,7,4063,"許博凱",50,"01:17.00"],[214,3,1,4071,"洪崇恩",51,"01:07.00"],[214,3,2,4082,"廖夆瑋",59,"01:05.31"],[214,3,3,4051,"郭昶佑",46,"01:02.00"],[214,3,4,4041,"許宸銨",35,"00:59.20"],[214,3,5,4040,"林靖恩",35,"01:00.00"],[214,3,6,4053,"柯宇倫",46,"01:05.00"],[214,3,7,4021,"楊世宇",22,"01:05.75"],[214,3,8,4057,"蔡秉豪",46,"01:08.00"],[215,1,4,5530,"謝昕樺",46,"01:12.00"],[215,1,5,5509,"賴喬琳",6,"01:07.50"],[215,1,6,5528,"胡舒媁",46,"01:04.00"],[215,1,7,5504,"簡晨安",3,"01:05.00"],[215,1,8,5510,"林羿彣",6,"01:09.50"],[216,1,1,5030,"王柏詠",25,"01:30.00"],[216,1,2,5039,"陳儒佑",41,"01:17.00"],[216,1,3,5012,"周泰震",6,"01:09.97"],[216,1,4,5024,"謝柏安",21,"01:05.00"],[216,1,5,5022,"許修齊",21,"01:05.00"],[216,1,6,5017,"伊照翔",6,"01:12.00"],[216,1,7,5031,"馬文中",31,"01:23.00"],[216,2,1,5001,"劉一衡",10,"01:03.34"],[216,2,2,5053,"徐辰杰",46,"01:02.00"],[216,2,3,5016,"曾奕翰",6,"00:59.00"],[216,2,4,5050,"黎子嘉",46,"00:58.00"],[216,2,5,5036,"陳致家",36,"00:58.50"],[216,2,6,5047,"陳家均",42,"01:01.00"],[216,2,7,5058,"顏士俯",46,"01:02.00"],[216,2,8,5057,"鄧日琅",46,"01:05.00"],[218,1,4,6007,"龍冠宇",6,"00:59.00"],[219,1,1,3628,"游千又",72,"02:02.00"],[219,1,2,3535,"謝艾臻",17,"02:00.00"],[219,1,3,3612,"黃庭宜",61,"01:50.00"],[219,1,4,3551,"敏馨予",22,"01:49.00"],[219,1,5,3536,"蘇詩涵",17,"01:50.00"],[219,1,6,3592,"林芯羽",57,"01:58.95"],[219,1,7,3620,"陳韋希",70,"02:00.00"],[219,1,8,3525,"黃若瑜",5,"02:07.00"],[219,2,1,3621,"李孟庭",70,"01:47.50"],[219,2,2,3541,"王苡渟",21,"01:45.00"],[219,2,3,3532,"陳姿欣",16,"01:42.00"],[219,2,4,3610,"李若語",61,"01:40.00"],[219,2,5,3516,"黎娜廷",1,"01:42.00"],[219,2,6,3515,"劉芯岑",1,"01:42.00"],[219,2,7,3520,"梁希伃",2,"01:46.82"],[219,2,8,3608,"梁媛榕",61,"01:48.00"],[219,3,1,3565,"李彌",40,"01:40.00"],[219,3,2,3589,"林書瑀",53,"01:40.00"],[219,3,3,3512,"陳芊羽",1,"01:38.00"],[219,3,4,3544,"徐晨昕",22,"01:37.00"],[219,3,5,3503,"許采婕",10,"01:38.00"],[219,3,6,3501,"李林蓁",10,"01:38.24"],[219,3,7,3568,"葉瑀騛",44,"01:40.00"],[219,3,8,3588,"黃思齊",51,"01:40.00"],[219,4,1,3635,"蘇愷閔",78,"01:34.50"],[219,4,2,3556,"張筠琇",35,"01:32.00"],[219,4,3,3570,"黃若婷",44,"01:30.00"],[219,4,4,3574,"黃智圓",46,"01:28.00"],[219,4,5,3567,"陳誩",41,"01:29.00"],[219,4,6,3606,"沙尹睎",61,"01:32.00"],[219,4,7,3616,"林芯卉",67,"01:33.00"],[219,4,8,3586,"林依霏",51,"01:37.00"],[219,5,1,3631,"尹亮允",74,"01:26.00"],[219,5,2,3557,"陳品均",35,"01:25.00"],[219,5,3,3552,"李妮恩",23,"01:24.00"],[219,5,4,3581,"李侑宸",48,"01:19.00"],[219,5,5,3530,"邱美詞",16,"01:23.00"],[219,5,6,3529,"汪芷聿",16,"01:25.00"],[219,5,7,3595,"宋柚欣",59,"01:25.32"],[219,5,8,3625,"簡歆宸",70,"01:28.00"],[220,1,2,3089,"張博鈞",43,"02:20.55"],[220,1,3,3073,"林昊辰",33,"02:04.00"],[220,1,4,3190,"蕭御廷",78,"01:52.91"],[220,1,5,3147,"林弈宏",61,"01:57.00"],[220,1,6,3002,"黃元勳",10,"02:20.00"],[220,1,7,3128,"鄭翔允",57,"02:20.95"],[220,2,1,3163,"江維宗",70,"01:50.00"],[220,2,2,3161,"陳篤靖",70,"01:48.00"],[220,2,3,3024,"譚沐希",2,"01:44.56"],[220,2,4,3186,"王翊仲",77,"01:40.00"],[220,2,5,3098,"林允竣",45,"01:40.00"],[220,2,6,3158,"曾本傑",61,"01:46.00"],[220,2,7,3181,"蔡昀庭",75,"01:50.00"],[220,2,8,3144,"萬恩睿",61,"01:51.00"],[220,3,1,3126,"郭宇洹",56,"01:37.00"],[220,3,2,3094,"楊博森",44,"01:35.00"],[220,3,3,3178,"姚家興",74,"01:32.00"],[220,3,4,3105,"吳宇斌",46,"01:30.00"],[220,3,5,3056,"陳彥鈞",22,"01:31.00"],[220,3,6,3135,"賴韞仁",60,"01:35.00"],[220,3,7,3029,"吳宥勳",5,"01:35.41"],[220,3,8,3100,"鍾承哲",45,"01:38.00"],[220,4,1,3119,"張彥晟",50,"01:28.51"],[220,4,2,3068,"顏右恩",24,"01:25.00"],[220,4,3,3017,"黃子豪",1,"01:25.00"],[220,4,4,3059,"李悦誠",22,"01:23.50"],[220,4,5,3112,"魏禾勳",48,"01:24.00"],[220,4,6,3082,"陳亮瑜",39,"01:25.00"],[220,4,7,3092,"莊力宇",44,"01:28.00"],[220,4,8,3122,"林鼎哲",52,"01:29.00"],[220,5,1,3064,"陳昕昊",24,"01:22.00"],[220,5,2,3150,"陳柏軒",61,"01:20.00"],[220,5,3,3114,"張元碩",48,"01:18.00"],[220,5,4,3118,"許尹睿",50,"01:17.85"],[220,5,5,3042,"王宏遠",16,"01:18.00"],[220,5,6,3120,"林士詠",51,"01:19.00"],[220,5,7,3074,"呂為毅",35,"01:21.00"],[220,5,8,3050,"高偉傑",19,"01:23.00"],[221,1,1,4520,"張洧瑋",22,"01:35.00"],[221,1,2,4561,"喻奕婕",70,"01:34.00"],[221,1,3,4528,"黃璿方",35,"01:30.00"],[221,1,4,4555,"馬興恩",59,"01:25.00"],[221,1,5,4509,"陳妘倢",20,"01:27.00"],[221,1,6,4545,"黃玥綺",51,"01:34.00"],[221,1,7,4519,"曾勤",22,"01:35.00"],[221,1,8,4517,"莊芯語",22,"01:40.00"],[221,2,1,4550,"謝沁妤",59,"01:23.89"],[221,2,2,4526,"蔡紫恩",35,"01:23.00"],[221,2,3,4513,"蕭遙",22,"01:21.74"],[221,2,4,4510,"薛奕玹",21,"01:17.00"],[221,2,5,4507,"任羽彤",7,"01:20.00"],[221,2,6,4552,"李微",59,"01:22.00"],[221,2,7,4532,"羅子彤",41,"01:23.50"],[221,2,8,4502,"劉芯宇",10,"01:25.00"],[222,1,2,4078,"胡宇皓",57,"01:59.99"],[222,1,3,4034,"洪翊展",31,"01:50.00"],[222,1,4,4017,"陳麒甫",16,"01:40.00"],[222,1,5,4042,"楊御辰",39,"01:49.04"],[222,1,6,4011,"潘璟睿",7,"01:51.00"],[222,2,1,4015,"王榆驊",16,"01:25.00"],[222,2,2,4069,"曾柏誠",51,"01:23.00"],[222,2,3,4067,"林承樂",50,"01:19.78"],[222,2,4,4059,"余尚諺",46,"01:19.00"],[222,2,5,4081,"孫呈豪",59,"01:19.21"],[222,2,6,4010,"鍾宇航",7,"01:22.00"],[222,2,7,4005,"陳昱安",1,"01:24.00"],[222,2,8,4094,"張津瑞",75,"01:27.00"],[222,3,1,4001,"林栩蔚",10,"01:16.00"],[222,3,2,4012,"游士恩",7,"01:15.00"],[222,3,3,4084,"楊博安",59,"01:13.59"],[222,3,4,4014,"高翊瑋",16,"01:09.00"],[222,3,5,4050,"游凱翔",46,"01:12.00"],[222,3,6,4023,"陳加侑",22,"01:15.00"],[222,3,7,4083,"鄭廷暘",59,"01:15.87"],[222,3,8,4007,"張宇樞",2,"01:16.69"],[223,1,1,5515,"蔡欣彤",15,"01:27.00"],[223,1,2,5502,"林泳晴",3,"01:20.00"],[223,1,3,5520,"黃子芩",36,"01:18.00"],[223,1,4,5511,"吳沛芸",6,"01:13.00"],[223,1,5,5512,"魏毓萱",6,"01:14.00"],[223,1,6,5534,"朱湘怡",46,"01:20.00"],[223,1,7,5535,"梁凱萱",51,"01:23.00"],[223,1,8,5513,"鍾采邑",7,"01:38.00"],[224,1,3,5069,"張柄昇",75,"01:25.00"],[224,1,4,5050,"黎子嘉",46,"01:20.00"],[224,1,5,5021,"許立劼",16,"01:20.00"],[224,2,2,5024,"謝柏安",21,"01:18.00"],[224,2,3,5064,"吳浩碩",59,"01:15.00"],[224,2,4,5008,"楊硯丞",6,"01:13.55"],[224,2,5,5061,"李秉鴻",51,"01:15.00"],[224,2,6,5019,"陳威誌",11,"01:17.00"],[224,2,7,5038,"周彥均",41,"01:20.00"],[224,3,1,5014,"郭秉益",6,"01:10.00"],[224,3,2,5056,"鄧日珵",46,"01:10.00"],[224,3,3,5054,"張韜",46,"01:08.00"],[224,3,4,5051,"吳瑞宇",46,"01:04.00"],[224,3,5,5052,"李帛勳",46,"01:05.00"],[224,3,6,5018,"莊子勁",8,"01:10.00"],[224,3,7,5037,"林冠翰",36,"01:10.00"],[224,3,8,5053,"徐辰杰",46,"01:11.00"],[225,1,4,6503,"邱宥婷",6,"01:16.00"],[227,1,3,3539,"莊惟喬",17,"01:50.00"],[227,1,4,3535,"謝艾臻",17,"01:50.00"],[227,1,5,3620,"陳韋希",70,"01:50.00"],[227,2,2,3601,"李昕珏",61,"01:41.00"],[227,2,3,3619,"薛昀瀅",70,"01:40.00"],[227,2,4,3522,"范宇馨",5,"01:38.74"],[227,2,5,3569,"張芸熙",44,"01:40.00"],[227,2,6,3617,"劉芃蔚",68,"01:41.00"],[227,2,7,3587,"徐上恩",51,"01:48.00"],[227,3,1,3637,"張宸瑄",78,"01:37.68"],[227,3,2,3519,"張紫宓",2,"01:33.78"],[227,3,3,3550,"楊世元",22,"01:30.00"],[227,3,4,3501,"李林蓁",10,"01:28.54"],[227,3,5,3547,"汪寧",22,"01:29.00"],[227,3,6,3572,"蔡雨彤",44,"01:30.00"],[227,3,7,3624,"林岑謙",70,"01:34.00"],[227,3,8,3591,"游子晞",55,"01:38.00"],[227,4,1,3579,"王心柔",48,"01:25.00"],[227,4,2,3513,"張霂琂",1,"01:25.00"],[227,4,3,3616,"林芯卉",67,"01:20.00"],[227,4,4,3634,"賴昱孜",78,"01:19.99"],[227,4,5,3604,"林玟槿",61,"01:20.00"],[227,4,6,3576,"張懿婷",46,"01:20.00"],[227,4,7,3578,"林芷昀",48,"01:25.00"],[227,4,8,3630,"張境晏",74,"01:28.00"],[227,5,1,3626,"王俐晴",72,"01:18.00"],[227,5,2,3554,"陳家葳",31,"01:16.00"],[227,5,3,3594,"李綰菲",59,"01:15.87"],[227,5,4,3560,"陳庭緗",35,"01:13.00"],[227,5,5,3575,"賴欣汝",46,"01:15.00"],[227,5,6,3543,"陳希",22,"01:16.00"],[227,5,7,3580,"滕昱萁",48,"01:16.00"],[227,5,8,3521,"徐宜蓁",3,"01:18.99"],[228,1,2,3163,"江維宗",70,"01:50.00"],[228,1,3,3139,"吳颶",61,"01:48.00"],[228,1,4,3088,"王子易",43,"01:46.13"],[228,1,5,3038,"王偉丞",14,"01:47.29"],[228,1,6,3070,"沈家旭",25,"01:50.00"],[228,1,7,3138,"巫奕緯",60,"02:05.00"],[228,2,1,3051,"游博掄",19,"01:43.00"],[228,2,2,3141,"張閎寔",61,"01:42.00"],[228,2,3,3146,"廖友程",61,"01:39.00"],[228,2,4,3099,"蔡一帆",45,"01:38.00"],[228,2,5,3030,"周子陵",5,"01:38.91"],[228,2,6,3162,"范家睿",70,"01:40.00"],[228,2,7,3142,"張閎富",61,"01:42.00"],[228,2,8,3176,"楊仕雍",72,"01:44.00"],[228,3,1,3160,"蔡守方",68,"01:35.00"],[228,3,2,3012,"吳翊寧",10,"01:34.31"],[228,3,3,3076,"黎城佑",37,"01:33.00"],[228,3,4,3148,"陳奇昇",61,"01:32.00"],[228,3,5,3170,"曾宥森",72,"01:33.00"],[228,3,6,3161,"陳篤靖",70,"01:33.00"],[228,3,7,3084,"謝旻祐",39,"01:35.00"],[228,3,8,3166,"楊承勳",70,"01:35.50"],[228,4,1,3004,"林廷運",10,"01:31.00"],[228,4,2,3021,"許棋翔",1,"01:30.00"],[228,4,3,3061,"曾宸",22,"01:29.00"],[228,4,4,3153,"蔣安睿",61,"01:28.00"],[228,4,5,3189,"黃振祐",78,"01:28.14"],[228,4,6,3101,"許皓宇",45,"01:30.00"],[228,4,7,3034,"陳宥宇",5,"01:30.20"],[228,4,8,3186,"王翊仲",77,"01:32.00"],[228,5,1,3075,"簡睿成",37,"01:25.00"],[228,5,2,3164,"張亮錚",70,"01:24.00"],[228,5,3,3180,"陳言安",74,"01:24.00"],[228,5,4,3043,"林偉程",17,"01:24.00"],[228,5,5,3044,"謝辰鴻",17,"01:24.00"],[228,5,6,3178,"姚家興",74,"01:24.00"],[228,5,7,3062,"左心遠",22,"01:24.50"],[228,5,8,3149,"蒲禹衡",61,"01:26.00"],[228,6,1,3054,"李品叡",21,"01:23.00"],[228,6,2,3087,"郭柄辰",41,"01:20.00"],[228,6,3,3057,"陳加硯",22,"01:19.50"],[228,6,4,3155,"王 翊",61,"01:18.00"],[228,6,5,3032,"謝均翔",5,"01:18.30"],[228,6,6,3045,"王柏翔",17,"01:20.00"],[228,6,7,3019,"湯智丞",1,"01:22.00"],[228,6,8,3102,"穆椽霖",45,"01:23.00"],[228,7,1,3187,"許祖堯",77,"01:17.00"],[228,7,2,3179,"曾子瑞",74,"01:15.00"],[228,7,3,3104,"顏宗奇",46,"01:12.00"],[228,7,4,3116,"林則睿",50,"01:07.58"],[228,7,5,3114,"張元碩",48,"01:10.00"],[228,7,6,3134,"朱品丞",60,"01:14.00"],[228,7,7,3068,"顏右恩",24,"01:16.99"],[228,7,8,3093,"汪宸宇",44,"01:18.00"],[229,1,1,4529,"許景涵",38,"01:35.00"],[229,1,2,4565,"張語玹",75,"01:25.00"],[229,1,3,4549,"李書萱",59,"01:21.77"],[229,1,4,4543,"謝昕霓",51,"01:19.00"],[229,1,5,4556,"林羿君",59,"01:19.00"],[229,1,6,4506,"劉品樂",2,"01:24.21"],[229,1,7,4505,"薛語之",2,"01:33.05"],[229,2,1,4523,"蔡雨如",31,"01:16.00"],[229,2,2,4511,"葉澄孺",22,"01:14.00"],[229,2,3,4541,"鍾宣慧",50,"01:11.65"],[229,2,4,4551,"李姵璇",59,"01:07.84"],[229,2,5,4534,"林沛彤",46,"01:08.00"],[229,2,6,4535,"賴怡瑄",46,"01:13.00"],[229,2,7,4515,"曹予齊",22,"01:16.00"],[229,2,8,4563,"楊詠甯",70,"01:16.00"],[230,1,2,4042,"楊御辰",39,"01:55.47"],[230,1,3,4015,"王榆驊",16,"01:30.00"],[230,1,4,4044,"江彥錡",39,"01:18.00"],[230,1,5,4033,"戴立洋",31,"01:30.00"],[230,1,6,4032,"周奕霆",31,"01:38.00"],[230,2,1,4072,"楊東碩",51,"01:14.00"],[230,2,2,4001,"林栩蔚",10,"01:11.00"],[230,2,3,4021,"楊世宇",22,"01:08.08"],[230,2,4,4020,"呂孟璋",22,"01:03.00"],[230,2,5,4052,"張皓",46,"01:08.00"],[230,2,6,4068,"簡甸桓",51,"01:09.00"],[230,2,7,4022,"劉宣同",22,"01:13.41"],[230,2,8,4056,"胡語仁",46,"01:15.00"],[231,1,1,5537,"鄭咏欣",51,"01:19.00"],[231,1,2,5510,"林羿彣",6,"01:18.50"],[231,1,3,5502,"林泳晴",3,"01:18.00"],[231,1,4,5536,"鄭筱蓁",51,"01:14.00"],[231,1,5,5505,"江文心",6,"01:17.00"],[231,1,6,5503,"王宣蓉",3,"01:18.00"],[231,1,7,5509,"賴喬琳",6,"01:18.50"],[232,1,2,5011,"蘇楷程",6,"01:15.50"],[232,1,3,5006,"官振豪",6,"01:15.00"],[232,1,4,5005,"柯均穎",6,"01:15.00"],[232,2,2,5017,"伊照翔",6,"01:13.00"],[232,2,3,5014,"郭秉益",6,"01:10.00"],[232,2,4,5033,"王廷熙",36,"01:09.00"],[232,2,5,5066,"洪秉淵",70,"01:10.00"],[232,2,6,5009,"楊皓喆",6,"01:11.00"],[232,2,7,5062,"汪柏安",51,"01:15.00"],[232,3,1,5042,"簡子翔",41,"01:08.50"],[232,3,2,5034,"康家銓",36,"01:06.00"],[232,3,3,5015,"楊卓源",6,"01:04.00"],[232,3,4,5032,"陳楷霖",35,"01:00.50"],[232,3,5,5048,"蘇柏陵",42,"01:02.00"],[232,3,6,5063,"郭浩宇",51,"01:05.00"],[232,3,7,5024,"謝柏安",21,"01:08.00"],[232,3,8,5007,"黃柏翰",6,"01:08.70"],[233,1,4,6505,"蘇柏米",51,"01:14.00"],[234,1,5,6008,"李捷",6,"31:00.90"],[234,1,6,6005,"徐傳恩",1,"00:58.00"],[234,1,7,6018,"王柏偉",36,"01:06.00"],[235,1,1,1509,"張甯喬",2,"--"],[235,1,2,1565,"張貝嘉",72,"01:27.00"],[235,1,3,1576,"邱意芳",78,"01:15.42"],[235,1,4,1556,"張芸榮",60,"01:10.00"],[235,1,5,1581,"吳品誼",78,"01:14.66"],[235,1,6,1557,"呂品妍",60,"01:20.00"],[235,1,7,1575,"劉樂恬",78,"01:27.25"],[235,2,1,1561,"廉善友",70,"01:10.00"],[235,2,2,1516,"黃芊喬",13,"01:10.00"],[235,2,3,1574,"張嘉芯",78,"01:06.81"],[235,2,4,1546,"劉宛蔾",38,"01:01.00"],[235,2,5,1555,"謝依璇",60,"01:05.00"],[235,2,6,1529,"何竺澄",20,"01:09.00"],[235,2,7,1515,"陳格妍",5,"01:10.00"],[235,2,8,1562,"洪子甯",70,"01:10.00"],[235,3,1,1549,"楊品樂",38,"01:00.00"],[235,3,2,1582,"吳珮瑄",78,"00:59.00"],[235,3,3,1580,"陳思安",78,"00:59.00"],[235,3,4,1573,"李知豫",78,"00:58.65"],[235,3,5,1584,"鄭喬予",78,"00:59.00"],[235,3,6,1583,"王偌涵",78,"00:59.00"],[235,3,7,1514,"趙翊君",5,"01:00.00"],[235,3,8,1547,"李妍岑",38,"01:01.00"],[235,4,1,1570,"李楷儀",78,"00:55.16"],[235,4,2,1522,"李之甯",16,"00:55.00"],[235,4,3,1543,"柯宥妘",37,"00:55.00"],[235,4,4,1564,"薛巧鈺",70,"00:55.00"],[235,4,5,1572,"蔡可漾",78,"00:55.00"],[235,4,6,1536,"陳星余",22,"00:55.00"],[235,4,7,1563,"秦彩齡",70,"00:55.00"],[235,4,8,1579,"陳思伃",78,"00:57.46"],[235,5,1,1545,"施宇娜",38,"00:55.00"],[235,5,2,1578,"陳愛甯",78,"00:53.52"],[235,5,3,1511,"周心甯",5,"00:52.00"],[235,5,4,1525,"王紀心",16,"00:50.00"],[235,5,5,1526,"顏郁心",16,"00:50.00"],[235,5,6,1569,"陳欣安",78,"00:53.44"],[235,5,7,1577,"蔡舒安",78,"00:54.32"],[235,5,8,1521,"張稦容",16,"00:55.00"],[235,6,1,1523,"林欣澄",16,"00:50.00"],[235,6,2,1519,"汪詠心",16,"00:50.00"],[235,6,3,1510,"吳芳希",5,"00:50.00"],[235,6,4,1527,"粘碩恩",16,"00:50.00"],[235,6,5,1531,"沈佑貞",22,"00:50.00"],[235,6,6,1524,"許珈禔",16,"00:50.00"],[235,6,7,1520,"王子羚",16,"00:50.00"],[235,6,8,1528,"蘇梓菲",16,"00:50.00"],[235,7,1,1539,"劉侑瑜",24,"00:49.00"],[235,7,2,1513,"莊敬謙",5,"00:48.00"],[235,7,3,1553,"簡妤安",48,"00:47.00"],[235,7,4,1507,"王苡恩",1,"00:47.00"],[235,7,5,1535,"黃懷萱",22,"00:47.00"],[235,7,6,1548,"王思蘋",38,"00:48.00"],[235,7,7,1533,"陳品淯",22,"00:49.00"],[235,7,8,1540,"李宸樂",24,"00:49.00"],[235,8,1,1508,"黎品妍",1,"00:45.00"],[235,8,2,1550,"陳昕妤",44,"00:45.00"],[235,8,3,1559,"李雨蔓",69,"00:45.00"],[235,8,4,1541,"王苡甯",24,"00:44.00"],[235,8,5,1544,"許芷馨",38,"00:45.00"],[235,8,6,1552,"王珈尹",44,"00:45.00"],[235,8,7,1534,"鄭心瑀",22,"00:45.00"],[235,8,8,1568,"張育芯",77,"00:45.00"],[235,9,1,1571,"歐孟姍",78,"00:43.56"],[235,9,2,1512,"張芷僑",5,"00:43.00"],[235,9,3,1532,"林俐彤",22,"00:42.50"],[235,9,4,1537,"陳芷萱",24,"00:41.00"],[235,9,5,1560,"溫予旎",70,"00:42.00"],[235,9,6,1554,"楊凱芯",60,"00:42.50"],[235,9,7,1538,"陳姷蒨",24,"00:43.50"],[235,9,8,1502,"師于棠",10,"00:44.00"],[235,10,1,1558,"簡歆芸",69,"00:41.00"],[235,10,2,1530,"葉莉娜",21,"00:39.00"],[235,10,3,1506,"徐以恩",1,"00:37.00"],[235,10,4,1566,"李沁凝",77,"00:36.00"],[235,10,5,1517,"李芯媛",16,"00:37.00"],[235,10,6,1518,"宋奕儒",16,"00:38.00"],[235,10,7,1542,"白沂卉",25,"00:40.00"],[235,10,8,1567,"徐苡菲",77,"00:41.00"],[236,1,3,1081,"游詔安",75,"--"],[236,1,4,1009,"張嘉恩",10,"02:20.00"],[236,1,5,1013,"陳奕辰",2,"--"],[236,2,2,1005,"張為澤",10,"01:40.99"],[236,2,3,1002,"王楠",10,"01:25.00"],[236,2,4,1065,"林宥宇",60,"01:15.00"],[236,2,5,1017,"孫予陽",5,"01:15.00"],[236,2,6,1004,"師梓崴",10,"01:30.00"],[236,2,7,1055,"賴聖錩",57,"02:00.05"],[236,3,1,1062,"蕭天睿",60,"01:15.00"],[236,3,2,1019,"朱胤寰",5,"01:15.00"],[236,3,3,1016,"顏穆明",5,"01:10.00"],[236,3,4,1014,"張禹牧",2,"01:09.31"],[236,3,5,1025,"陳禾真",16,"01:10.00"],[236,3,6,1091,"吳承恩",78,"01:10.42"],[236,3,7,1020,"葉珩懿",5,"01:15.00"],[236,3,8,1064,"邱品澈",60,"01:15.00"],[236,4,1,1046,"施宇鋅",38,"01:05.00"],[236,4,2,1071,"袁碩莛",70,"01:05.00"],[236,4,3,1061,"翁昊宸",60,"01:05.00"],[236,4,4,1100,"蕭御丞",78,"01:02.86"],[236,4,5,1088,"林琦勛",78,"01:04.05"],[236,4,6,1063,"張玴喬",60,"01:05.00"],[236,4,7,1060,"胡佑謙",60,"01:05.00"],[236,4,8,1089,"吳仲恆",78,"01:05.99"],[236,5,1,1001,"吳祐睿",10,"01:00.00"],[236,5,2,1092,"謝齊祐",78,"00:59.00"],[236,5,3,1093,"蔡牧橙",78,"00:59.00"],[236,5,4,1097,"林昱安",78,"00:59.00"],[236,5,5,1095,"歐岳霖",78,"00:59.00"],[236,5,6,1094,"吳寶竤",78,"00:59.00"],[236,5,7,1072,"林向宸",70,"01:00.00"],[236,5,8,1006,"葉庭睿",10,"01:01.77"],[236,6,1,1077,"廖鉑勛",72,"00:58.00"],[236,6,2,1059,"賴諺頡",60,"00:56.00"],[236,6,3,1074,"洪華聰",70,"00:55.00"],[236,6,4,1099,"徐赫均",78,"00:55.00"],[236,6,5,1056,"洪少羲",60,"00:55.00"],[236,6,6,1015,"李承諺",2,"00:55.17"],[236,6,7,1090,"蔡沛蒼",78,"00:56.59"],[236,6,8,1078,"洪悠然",72,"00:58.00"],[236,7,1,1040,"張呈睿",37,"00:55.00"],[236,7,2,1068,"謝沐宬",66,"00:55.00"],[236,7,3,1069,"劉寬寧",68,"00:52.00"],[236,7,4,1036,"吳學安",22,"00:50.50"],[236,7,5,1075,"范睿恩",70,"00:50.50"],[236,7,6,1073,"廖偉閎",70,"00:55.00"],[236,7,7,1042,"柯辰翰",38,"00:55.00"],[236,7,8,1098,"陳恩燦",78,"00:55.00"],[236,8,1,1031,"黃煊懷",16,"00:50.00"],[236,8,2,1018,"游學澤",5,"00:50.00"],[236,8,3,1021,"顏穆真",5,"00:50.00"],[236,8,4,1066,"陳右諭",65,"00:49.84"],[236,8,5,1086,"陳祐晞",78,"00:49.89"],[236,8,6,1038,"李倫兆",30,"00:50.00"],[236,8,7,1050,"陳宣甫",44,"00:50.00"],[236,8,8,1030,"李宥辰",16,"00:50.00"],[236,9,1,1044,"陳祈睿",38,"00:49.00"],[236,9,2,1039,"陳建宇",34,"00:48.00"],[236,9,3,1048,"謝宏騰",38,"00:48.00"],[236,9,4,1035,"謝侑恩",22,"00:47.50"],[236,9,5,1083,"陳浩之",77,"00:48.00"],[236,9,6,1045,"朱昰羲",38,"00:48.00"],[236,9,7,1037,"許丞凱",22,"00:48.00"],[236,9,8,1041,"許恩睿",38,"00:49.00"],[236,10,1,1084,"李楷樂",78,"00:46.22"],[236,10,2,1010,"林鈺棠",1,"00:46.00"],[236,10,3,1082,"江祈樂",77,"00:45.00"],[236,10,4,1049,"林煦恩",44,"00:45.00"],[236,10,5,1054,"邱紹安",44,"00:45.00"],[236,10,6,1028,"游聿宸",16,"00:45.00"],[236,10,7,1012,"曾紀為",2,"00:46.02"],[236,10,8,1085,"劉樂奇",78,"00:46.57"],[236,11,1,1058,"陳以定",60,"00:45.00"],[236,11,2,1003,"江丞鎧",10,"00:44.48"],[236,11,3,1011,"丁煜宸",1,"00:42.00"],[236,11,4,1087,"陳彥睿",78,"00:41.52"],[236,11,5,1057,"田浩言",60,"00:42.00"],[236,11,6,1034,"蔡昇宸",22,"00:43.00"],[236,11,7,1032,"陳彥琨",22,"00:44.50"],[236,11,8,1067,"張雲皓",66,"00:45.00"],[236,12,1,1043,"任少騫",38,"00:41.00"],[236,12,2,1033,"莊晴全",22,"00:39.00"],[236,12,3,1102,"薛騏緯",80,"00:36.00"],[236,12,4,1029,"王紘軒",16,"00:35.00"],[236,12,5,1070,"鄧丞勛",69,"00:36.00"],[236,12,6,1047,"黃柏翔",38,"00:38.00"],[236,12,7,1026,"高閎紳",16,"00:40.00"],[236,12,8,1027,"高閎昱",16,"00:41.00"],[237,1,2,2501,"肖沐晨",10,"--"],[237,1,3,2525,"吳雨桓",12,"--"],[237,1,4,2531,"蔡沐容",16,"03:00.00"],[237,1,5,2527,"黃芊鈐",12,"--"],[237,1,6,2524,"蕭梓夏",12,"--"],[237,2,1,2559,"張嘉芸",43,"01:09.92"],[237,2,2,2518,"張晴涵",5,"01:05.00"],[237,2,3,2593,"葉軒柔",61,"01:00.00"],[237,2,4,2600,"蔡佩妤",61,"01:00.00"],[237,2,5,2602,"黃家宜",61,"01:00.00"],[237,2,6,2621,"洪悠嫙",72,"01:03.00"],[237,2,7,2587,"陳以昕",60,"01:05.00"],[237,2,8,2578,"張筱晞",57,"01:40.15"],[237,3,1,2624,"董芯瑜",72,"00:58.00"],[237,3,2,2616,"洪迎曦",69,"00:55.00"],[237,3,3,2588,"張容榕",60,"00:55.00"],[237,3,4,2597,"呂昀熹",61,"00:54.00"],[237,3,5,2599,"郭潔希",61,"00:54.00"],[237,3,6,2552,"林琪恩",33,"00:55.00"],[237,3,7,2634,"羅菈菈",78,"00:55.77"],[237,3,8,2592,"葉均柔",61,"01:00.00"],[237,4,1,2558,"黃子熊",43,"00:53.51"],[237,4,2,2595,"呂沁娮",61,"00:53.00"],[237,4,3,2598,"陳禹妡",61,"00:52.00"],[237,4,4,2560,"王亭棣",43,"00:50.00"],[237,4,5,2603,"李苡緁",61,"00:51.00"],[237,4,6,2517,"孫予晴",5,"00:52.00"],[237,4,7,2511,"黃芊華",0,"00:53.47"],[237,4,8,2506,"李淇鎂",10,"00:53.81"],[237,5,1,2556,"陳子琳",38,"00:49.00"],[237,5,2,2589,"陳宥臻",61,"00:48.00"],[237,5,3,2601,"黃子玹",61,"00:48.00"],[237,5,4,2562,"陳君安",43,"00:48.00"],[237,5,5,2505,"楊晴宜",10,"00:48.00"],[237,5,6,2614,"謝晴安",66,"00:48.00"],[237,5,7,2539,"陳芯蕾",21,"00:49.00"],[237,5,8,2635,"歐家聿",78,"00:49.34"],[237,6,1,2596,"呂昀潞",61,"00:47.00"],[237,6,2,2586,"陳瑞筑",60,"00:46.50"],[237,6,3,2608,"卓誼安",61,"00:46.00"],[237,6,4,2533,"林欣彤",16,"00:45.00"],[237,6,5,2532,"蔡欣倢",16,"00:45.00"],[237,6,6,2550,"林子晴",24,"00:46.00"],[237,6,7,2585,"張琰柔",60,"00:46.50"],[237,6,8,2622,"陳品妍",72,"00:47.00"],[237,7,1,2591,"謝昕羽",61,"00:45.00"],[237,7,2,2590,"王俐貞",61,"00:44.00"],[237,7,3,2567,"張書語",46,"00:43.00"],[237,7,4,2594,"龔于涵",61,"00:41.00"],[237,7,5,2522,"陳子嫣",5,"00:41.40"],[237,7,6,2571,"吳昕璇",46,"00:43.00"],[237,7,7,2584,"李艾珈",60,"00:45.00"],[237,7,8,2534,"顏亦彤",16,"00:45.00"],[237,8,1,2516,"張嫤涵",2,"00:40.43"],[237,8,2,2502,"蕭奕莎",10,"00:40.00"],[237,8,3,2554,"柯侒彣",37,"00:40.00"],[237,8,4,2620,"陳昀希",72,"00:39.00"],[237,8,5,2569,"胡恩睿",46,"00:39.00"],[237,8,6,2630,"張瑞紜",77,"00:40.00"],[237,8,7,2611,"陳玉樺",65,"00:40.33"],[237,8,8,2607,"王禕絜",61,"00:41.00"],[237,9,1,2529,"許筑媛",16,"00:38.00"],[237,9,2,2582,"吳芷緹",60,"00:37.50"],[237,9,3,2530,"胡瑀棠",16,"00:37.00"],[237,9,4,2579,"鄭雪恩",60,"00:37.00"],[237,9,5,2628,"陳禾恩",77,"00:37.00"],[237,9,6,2568,"楊惟甯",46,"00:37.00"],[237,9,7,2618,"溫禹扉",70,"00:38.00"],[237,9,8,2543,"陳樂純",22,"00:38.50"],[237,10,1,2523,"黃偲芮",5,"00:36.91"],[237,10,2,2572,"陳忻霈",48,"00:36.00"],[237,10,3,2631,"陳曦",78,"00:36.00"],[237,10,4,2547,"謝旻恩",22,"00:36.00"],[237,10,5,2632,"林約葭",78,"00:36.00"],[237,10,6,2513,"陳韻竹",1,"00:36.00"],[237,10,7,2583,"陳羽婕",60,"00:36.30"],[237,10,8,2519,"彭靖媛",5,"00:36.92"],[237,11,1,2612,"李艾廩",65,"00:35.60"],[237,11,2,2566,"楊舒涵",44,"00:35.00"],[237,11,3,2551,"王苡瑄",24,"00:34.99"],[237,11,4,2512,"陳品瑄",1,"00:34.50"],[237,11,5,2541,"盧子夫",22,"00:34.50"],[237,11,6,2627,"郭語恩",77,"00:35.00"],[237,11,7,2544,"陳郁晴",22,"00:35.00"],[237,11,8,2580,"劉向芸",60,"00:36.00"],[237,12,1,2538,"王海靈",21,"00:34.00"],[237,12,2,2617,"洪帷馨",70,"00:33.00"],[237,12,3,2581,"林倚安",60,"00:31.00"],[237,12,4,2625,"潘昱晴",74,"00:31.00"],[237,12,5,2564,"李芯瑜",44,"00:31.00"],[237,12,6,2537,"葉莉婭",21,"00:31.00"],[237,12,7,2565,"許筑安",44,"00:33.00"],[237,12,8,2557,"林允柔",38,"00:34.00"],[238,1,3,2045,"楊瀚翔",12,"--"],[238,1,4,2146,"晏祥富",61,"01:10.00"],[238,1,5,2123,"賴鎧湦",57,"01:38.00"],[238,2,1,2137,"彭仰浩",61,"01:10.00"],[238,2,2,2187,"楊汯豫",79,"01:01.93"],[238,2,3,2038,"朱爍宇",5,"01:00.00"],[238,2,4,2186,"黃裔宸",79,"00:59.00"],[238,2,5,2155,"廖品惟",65,"01:00.00"],[238,2,6,2041,"陳繼丰",5,"01:00.00"],[238,2,7,2134,"羅緯修",60,"01:05.00"],[238,2,8,2142,"黃靖甯",61,"01:10.00"],[238,3,1,2184,"林璨旭",79,"00:59.00"],[238,3,2,2140,"許郡恩",61,"00:56.00"],[238,3,3,2161,"謝博睿",70,"00:55.00"],[238,3,4,2153,"許惟傑",61,"00:54.00"],[238,3,5,2145,"董子進",61,"00:55.00"],[238,3,6,2095,"曹耘碩",43,"00:55.68"],[238,3,7,2173,"賴芃軒",72,"00:57.00"],[238,3,8,2185,"賴裕宸",79,"00:59.00"],[238,4,1,2138,"詹煦立",61,"00:52.00"],[238,4,2,2111,"朱軒逸",47,"00:50.00"],[238,4,3,2144,"黃硯杰",61,"00:50.00"],[238,4,4,2064,"林宸瑋",18,"00:50.00"],[238,4,5,2034,"吳以樂",5,"00:50.00"],[238,4,6,2149,"陳泓睿",61,"00:50.00"],[238,4,7,2158,"伊淮邦",66,"00:51.00"],[238,4,8,2148,"陳香宇",61,"00:53.00"],[238,5,1,2094,"林稚袁",38,"00:50.00"],[238,5,2,2147,"邱柏恩",61,"00:49.00"],[238,5,3,2018,"羅揚",0,"00:49.00"],[238,5,4,2141,"林立恩",61,"00:48.00"],[238,5,5,2068,"侯晉倫",21,"00:48.00"],[238,5,6,2143,"邱偉宸",61,"00:49.00"],[238,5,7,2112,"陳順澤",48,"00:50.00"],[238,5,8,2174,"張洪郗",72,"00:50.00"],[238,6,1,2061,"莊騏名",18,"00:48.00"],[238,6,2,2081,"許丞宏",22,"00:48.00"],[238,6,3,2129,"張軒瑞",60,"00:47.50"],[238,6,4,2012,"羅御宸",10,"00:47.00"],[238,6,5,2062,"莊承軒",18,"00:47.00"],[238,6,6,2092,"黃宣堯",38,"00:48.00"],[238,6,7,2110,"蔡一羽",46,"00:48.00"],[238,6,8,2136,"鄭亦凱",61,"00:48.00"],[238,7,1,2017,"孫釋瀚",0,"00:46.73"],[238,7,2,2139,"楊卓諺",61,"00:46.00"],[238,7,3,2022,"張霂凡",1,"00:46.00"],[238,7,4,2032,"梁容瑋",2,"00:45.01"],[238,7,5,2090,"李柏增",34,"00:45.40"],[238,7,6,2080,"王竑喆",22,"00:46.00"],[238,7,7,2151,"吳漾",61,"00:46.00"],[238,7,8,2130,"林紹宇",60,"00:46.88"],[238,8,1,2152,"蘇學睿",61,"00:45.00"],[238,8,2,2120,"張恆睿",48,"00:45.00"],[238,8,3,2058,"陳禾軒",18,"00:45.00"],[238,8,4,2004,"王丹",10,"00:45.00"],[238,8,5,2178,"楊睿峿",77,"00:45.00"],[238,8,6,2059,"張奕安",18,"00:45.00"],[238,8,7,2023,"廖禹翔",1,"00:45.00"],[238,8,8,2160,"吳振綸",70,"00:45.00"],[238,9,1,2128,"鐘暐皓",60,"00:44.50"],[238,9,2,2029,"李維韜",2,"00:43.52"],[238,9,3,2167,"丁子祥",72,"00:43.00"],[238,9,4,2057,"李育銘",17,"00:42.00"],[238,9,5,2043,"黃紹祖",5,"00:42.05"],[238,9,6,2079,"許德恩",22,"00:43.00"],[238,9,7,2037,"張顥薰",5,"00:43.52"],[238,9,8,2030,"黃彥嘉",2,"00:44.68"],[238,10,1,2172,"簡思宇",72,"00:42.00"],[238,10,2,2098,"李南德",43,"00:41.32"],[238,10,3,2042,"陳洤宇",5,"00:40.64"],[238,10,4,2162,"呂杰叡",70,"00:40.00"],[238,10,5,2085,"黃立劼",25,"00:40.00"],[238,10,6,2169,"許秉杰",72,"00:41.00"],[238,10,7,2097,"吳曜辰",43,"00:41.55"],[238,10,8,2109,"王晨皓",46,"00:42.00"],[238,11,1,2157,"劉紘語",66,"00:40.00"],[238,11,2,2088,"洪翊晉",29,"00:39.00"],[238,11,3,2070,"張傑睿",22,"00:39.00"],[238,11,4,2091,"陳品元",34,"00:39.00"],[238,11,5,2083,"陳睿彬",24,"00:39.00"],[238,11,6,2103,"應允",44,"00:39.00"],[238,11,7,2165,"林品辰",70,"00:39.50"],[238,11,8,2163,"李念星",70,"00:40.00"],[238,12,1,2027,"曾昱綸",2,"00:38.87"],[238,12,2,2133,"賴威丞",60,"00:38.50"],[238,12,3,2067,"王裕暟",21,"00:38.00"],[238,12,4,2015,"李霆旭",10,"00:38.00"],[238,12,5,2086,"王緯倫",25,"00:38.00"],[238,12,6,2048,"王紹宇",14,"00:38.27"],[238,12,7,2026,"陳定佑",2,"00:38.79"],[238,12,8,2122,"褚展碩",54,"00:38.88"],[238,13,1,2072,"劉品寬",22,"00:38.00"],[238,13,2,2056,"李翌嘉",17,"00:38.00"],[238,13,3,2181,"沈彥均",78,"00:38.00"],[238,13,4,2031,"葉浩宇",2,"00:37.13"],[238,13,5,2025,"游宥煊",2,"00:37.56"],[238,13,6,2117,"張楷辰",48,"00:38.00"],[238,13,7,2021,"游捷安",1,"00:38.00"],[238,13,8,2107,"陳允辰",46,"00:38.00"],[238,14,1,2036,"張紘郡",5,"00:37.00"],[238,14,2,2019,"吳秉峻",1,"00:37.00"],[238,14,3,2069,"楊鎧銓",21,"00:36.00"],[238,14,4,2105,"詹梓樂",46,"00:36.00"],[238,14,5,2066,"吳秉家",21,"00:36.00"],[238,14,6,2118,"蕭宸侑",48,"00:37.00"],[238,14,7,2101,"鄭雍叡",44,"00:37.00"],[238,14,8,2166,"饒宸睿",70,"00:37.00"],[238,15,1,2099,"廖柏威",44,"00:36.00"],[238,15,2,2176,"高珩晉",74,"00:36.00"],[238,15,3,2082,"温祁翔",24,"00:35.99"],[238,15,4,2016,"林雍恆",10,"00:35.00"],[238,15,5,2076,"陳顗安",22,"00:35.50"],[238,15,6,2020,"湯智翔",1,"00:36.00"],[238,15,7,2071,"林于喆",22,"00:36.00"],[238,15,8,2104,"吳宸皓",44,"00:36.00"],[238,16,1,2075,"蘇植恩",22,"00:35.00"],[238,16,2,2114,"許沐恩",48,"00:35.00"],[238,16,3,2125,"陳鋒",60,"00:35.00"],[238,16,4,2002,"蔡柏傑",10,"00:34.98"],[238,16,5,2001,"楊承熙",10,"00:35.00"],[238,16,6,2126,"楊凱祥",60,"00:35.00"],[238,16,7,2171,"賴安語",72,"00:35.00"],[238,16,8,2156,"林宸宇",66,"00:35.00"],[238,17,1,2127,"田宸睿",60,"00:34.50"],[238,17,2,2013,"李凱晨",10,"00:34.00"],[238,17,3,2053,"游宥辰",17,"00:34.00"],[238,17,4,2074,"闕瑋呈",22,"00:33.00"],[238,17,5,2135,"陳昱銨",61,"00:33.87"],[238,17,6,2170,"吳柏諺",72,"00:34.00"],[238,17,7,2179,"劉于愷",78,"00:34.50"],[238,17,8,2051,"楊絜棆",16,"00:34.50"],[238,18,1,2049,"許晨彥",16,"00:33.00"],[238,18,2,2124,"楊駿毅",60,"00:33.00"],[238,18,3,2177,"廖泓銘",75,"00:32.00"],[238,18,4,2084,"朱裕笙",24,"00:30.99"],[238,18,5,2050,"黃宇安",16,"00:31.00"],[238,18,6,2033,"張詠傑",4,"00:33.00"],[238,18,7,2115,"陳威翰",48,"00:33.00"],[238,18,8,2073,"陳顗辰",22,"00:33.00"],[239,1,3,3527,"王尹芸",12,"--"],[239,1,4,3593,"汪亮妤",57,"01:40.00"],[239,1,5,3528,"胡宥蓁",12,"--"],[239,2,2,3525,"黃若瑜",5,"00:47.64"],[239,2,3,3505,"蕭妤桐",10,"00:45.20"],[239,2,4,3620,"陳韋希",70,"00:45.00"],[239,2,5,3539,"莊惟喬",17,"00:45.00"],[239,2,6,3590,"黃辰安",53,"00:46.26"],[239,2,7,3632,"吳芳瑜",75,"00:48.00"],[239,3,1,3537,"粘碩庭",17,"00:45.00"],[239,3,2,3592,"林芯羽",57,"00:43.45"],[239,3,3,3538,"洪宇蓁",17,"00:42.00"],[239,3,4,3533,"林家瑢",17,"00:42.00"],[239,3,5,3534,"黃乙蔓",17,"00:42.00"],[239,3,6,3628,"游千又",72,"00:43.00"],[239,3,7,3563,"許伊薷",38,"00:45.00"],[239,3,8,3535,"謝艾臻",17,"00:45.00"],[239,4,1,3536,"蘇詩涵",17,"00:40.00"],[239,4,2,3599,"鄭喬娜",60,"00:40.00"],[239,4,3,3636,"盧又瑄",78,"00:39.77"],[239,4,4,3565,"李彌",40,"00:39.00"],[239,4,5,3602,"張芸菥",61,"00:39.00"],[239,4,6,3598,"劉盈瑩",60,"00:40.00"],[239,4,7,3622,"胡以萌",70,"00:40.00"],[239,4,8,3520,"梁希伃",2,"00:40.69"],[239,5,1,3621,"李孟庭",70,"00:39.00"],[239,5,2,3633,"王苡蔓",76,"00:39.00"],[239,5,3,3607,"康柔妍",61,"00:38.00"],[239,5,4,3551,"敏馨予",22,"00:37.00"],[239,5,5,3561,"楊語茉",38,"00:38.00"],[239,5,6,3522,"范宇馨",5,"00:38.41"],[239,5,7,3553,"張聿晴",24,"00:39.00"],[239,5,8,3619,"薛昀瀅",70,"00:39.00"],[239,6,1,3600,"阮龍湘云",61,"00:37.00"],[239,6,2,3524,"陳席微",5,"00:36.85"],[239,6,3,3610,"李若語",61,"00:36.00"],[239,6,4,3603,"張安妍",61,"00:36.00"],[239,6,5,3627,"李聿媞",72,"00:36.00"],[239,6,6,3517,"陳姵瑄",2,"00:36.28"],[239,6,7,3588,"黃思齊",51,"00:37.00"],[239,6,8,3515,"劉芯岑",1,"00:37.00"],[239,7,1,3523,"莊敬知",5,"00:35.85"],[239,7,2,3566,"唐梓晴",41,"00:35.50"],[239,7,3,3584,"李婕",50,"00:35.00"],[239,7,4,3513,"張霂琂",1,"00:34.50"],[239,7,5,3613,"張宸語",63,"00:35.00"],[239,7,6,3606,"沙尹睎",61,"00:35.00"],[239,7,7,3597,"周芝熏",59,"00:35.77"],[239,7,8,3587,"徐上恩",51,"00:36.00"],[239,8,1,3547,"汪寧",22,"00:34.50"],[239,8,2,3544,"徐晨昕",22,"00:34.00"],[239,8,3,3618,"劉于菲",70,"00:34.00"],[239,8,4,3596,"簡林芊瑜",59,"00:33.69"],[239,8,5,3605,"廖庭葦",61,"00:34.00"],[239,8,6,3564,"何旻蓁",38,"00:34.00"],[239,8,7,3526,"江和璇",9,"00:34.44"],[239,8,8,3512,"陳芊羽",1,"00:34.50"],[239,9,1,3531,"高宇葳",16,"00:33.00"],[239,9,2,3545,"劉佳瑜",22,"00:33.00"],[239,9,3,3546,"吳晴恩",22,"00:32.90"],[239,9,4,3562,"王融融",38,"00:32.00"],[239,9,5,3567,"陳誩",41,"00:32.50"],[239,9,6,3503,"許采婕",10,"00:33.00"],[239,9,7,3614,"林宸希",66,"00:33.00"],[239,9,8,3625,"簡歆宸",70,"00:33.50"],[239,10,1,3558,"蔡宛彤",35,"00:31.00"],[239,10,2,3623,"余詠晴",70,"00:31.00"],[239,10,3,3518,"陳欣蓉",2,"00:30.31"],[239,10,4,3542,"周家璽",22,"00:30.00"],[239,10,5,3604,"林玟槿",61,"00:30.00"],[239,10,6,3626,"王俐晴",72,"00:31.00"],[239,10,7,3580,"滕昱萁",48,"00:31.00"],[239,10,8,3549,"吳昕瞳",22,"00:31.30"],[240,1,1,3185,"游詔宇",75,"--"],[240,1,2,3164,"張亮錚",70,"01:17.00"],[240,1,3,3090,"張鈞翔",43,"00:59.51"],[240,1,4,3037,"楊瀚霆",12,"00:50.99"],[240,1,5,3128,"鄭翔允",57,"00:57.35"],[240,1,6,3073,"林昊辰",33,"01:05.00"],[240,1,7,3129,"賴上榗",57,"01:55.00"],[240,2,1,3107,"蔡翔安",47,"00:50.00"],[240,2,2,3015,"許智勛",0,"00:49.07"],[240,2,3,3183,"張豐育",75,"00:48.00"],[240,2,4,3002,"黃元勳",10,"00:46.45"],[240,2,5,3072,"周冠廷",32,"00:48.00"],[240,2,6,3036,"施柏儒",12,"00:49.00"],[240,2,7,3109,"劉致霆",48,"00:50.00"],[240,2,8,3108,"鄭鼎立",47,"00:50.00"],[240,3,1,3140,"林鈺宸",61,"00:45.00"],[240,3,2,3016,"黃柏澔",0,"00:44.52"],[240,3,3,3028,"伍秉辰",5,"00:41.22"],[240,3,4,3173,"賴哲紳",72,"00:41.00"],[240,3,5,3162,"范家睿",70,"00:41.00"],[240,3,6,3144,"萬恩睿",61,"00:42.00"],[240,3,7,3133,"林宸宇",60,"00:45.00"],[240,3,8,3127,"祝柏雁",57,"00:46.13"],[240,4,1,3049,"顏宥家",18,"00:40.00"],[240,4,2,3085,"林約恆",39,"00:40.00"],[240,4,3,3181,"蔡昀庭",75,"00:40.00"],[240,4,4,3033,"趙浩宸",5,"00:39.39"],[240,4,5,3030,"周子陵",5,"00:40.00"],[240,4,6,3047,"黃振軒",18,"00:40.00"],[240,4,7,3023,"張竣皓",1,"00:40.00"],[240,4,8,3110,"王劭笏",48,"00:40.00"],[240,5,1,3065,"許文龍",24,"00:39.00"],[240,5,2,3159,"余惈",64,"00:39.00"],[240,5,3,3063,"李宸逸",24,"00:38.50"],[240,5,4,3158,"曾本傑",61,"00:38.00"],[240,5,5,3191,"黃子犀",78,"00:38.40"],[240,5,6,3169,"簡志謙",72,"00:39.00"],[240,5,7,3146,"廖友程",61,"00:39.00"],[240,5,8,3035,"顏海恩",5,"00:39.02"],[240,6,1,3143,"王禹棠",61,"00:38.00"],[240,6,2,3022,"王紹帆",1,"00:37.00"],[240,6,3,3111,"曹秉中",48,"00:36.00"],[240,6,4,3048,"林楷宸",18,"00:36.00"],[240,6,5,3078,"楊富來",37,"00:36.00"],[240,6,6,3151,"黃梓維",61,"00:36.00"],[240,6,7,3089,"張博鈞",43,"00:38.00"],[240,6,8,3152,"洪聖翔",61,"00:38.00"],[240,7,1,3021,"許棋翔",1,"00:36.00"],[240,7,2,3086,"李奧",40,"00:36.00"],[240,7,3,3156,"馬莫沂",61,"00:35.00"],[240,7,4,3046,"許展翊",17,"00:35.00"],[240,7,5,3170,"曾宥森",72,"00:35.00"],[240,7,6,3064,"陳昕昊",24,"00:35.80"],[240,7,7,3184,"謝奇蒽",75,"00:36.00"],[240,7,8,3136,"張軒齊",60,"00:36.00"],[240,8,1,3174,"韓聖益",72,"00:35.00"],[240,8,2,3132,"蕭菖志",60,"00:35.00"],[240,8,3,3126,"郭宇洹",56,"00:35.00"],[240,8,4,3025,"陳定佐",2,"00:34.95"],[240,8,5,3020,"黃士維",1,"00:34.99"],[240,8,6,3165,"李杰修",70,"00:35.00"],[240,8,7,3166,"楊承勳",70,"00:35.00"],[240,8,8,3052,"張睿恩",21,"00:35.00"],[240,9,1,3172,"吳承祐",72,"00:34.00"],[240,9,2,3066,"簡均亞",24,"00:33.80"],[240,9,3,3060,"鐘羿承",22,"00:33.50"],[240,9,4,3087,"郭柄辰",41,"00:33.00"],[240,9,5,3067,"田起楠",24,"00:33.50"],[240,9,6,3115,"許善翔",50,"00:33.67"],[240,9,7,3055,"陳英翰",21,"00:34.00"],[240,9,8,3029,"吳宥勳",5,"00:34.27"],[240,10,1,3079,"許炳皓",38,"00:33.00"],[240,10,2,3157,"張閔翔",61,"00:32.00"],[240,10,3,3120,"林士詠",51,"00:32.00"],[240,10,4,3027,"孫立桓",3,"00:31.99"],[240,10,5,3154,"趙建鈞",61,"00:32.00"],[240,10,6,3080,"曾宇謙",38,"00:32.00"],[240,10,7,3124,"王羿翔",53,"00:33.00"],[240,10,8,3171,"吳祥睿",72,"00:33.00"],[240,11,1,3014,"蕭奕成",0,"00:31.00"],[240,11,2,3058,"王聖鈞",22,"00:31.00"],[240,11,3,3056,"陳彥鈞",22,"00:31.00"],[240,11,4,3130,"蔡玗辰",60,"00:29.60"],[240,11,5,3182,"吳定融",75,"00:30.00"],[240,11,6,3168,"張展嘉",72,"00:31.00"],[240,11,7,3096,"王樂杰",44,"00:31.00"],[240,11,8,3057,"陳加硯",22,"00:31.50"],[240,12,1,3040,"宋奕勳",16,"00:29.00"],[240,12,2,3103,"楊子頡",46,"00:29.00"],[240,12,3,3083,"盧冠宇",39,"00:29.00"],[240,12,4,3117,"謝俊宣",50,"00:26.48"],[240,12,5,3150,"陳柏軒",61,"00:29.00"],[240,12,6,3167,"饒宸宇",70,"00:29.00"],[240,12,7,3039,"游以晨",16,"00:29.00"],[240,12,8,3042,"王宏遠",16,"00:29.00"],[241,1,3,1565,"張貝嘉",72,"01:38.00"],[241,1,4,1546,"劉宛蔾",38,"01:30.00"],[241,1,5,1545,"施宇娜",38,"01:30.00"],[241,2,1,1582,"吳珮瑄",78,"01:30.00"],[241,2,2,1581,"吳品誼",78,"01:30.00"],[241,2,3,1563,"秦彩齡",70,"01:20.00"],[241,2,4,1569,"陳欣安",78,"01:15.80"],[241,2,5,1549,"楊品樂",38,"01:20.00"],[241,2,6,1570,"李楷儀",78,"01:23.68"],[241,2,7,1583,"王偌涵",78,"01:30.00"],[241,2,8,1547,"李妍岑",38,"01:30.00"],[241,3,1,1513,"莊敬謙",5,"01:15.00"],[241,3,2,1536,"陳星余",22,"01:10.00"],[241,3,3,1502,"師于棠",10,"01:00.00"],[241,3,4,1559,"李雨蔓",69,"00:58.00"],[241,3,5,1512,"張芷僑",5,"01:00.00"],[241,3,6,1548,"王思蘋",38,"01:05.00"],[241,3,7,1578,"陳愛甯",78,"01:15.00"],[241,3,8,1544,"許芷馨",38,"01:15.00"],[241,4,1,1541,"王苡甯",24,"00:57.00"],[241,4,2,1533,"陳品淯",22,"00:55.00"],[241,4,3,1507,"王苡恩",1,"00:52.00"],[241,4,4,1534,"鄭心瑀",22,"00:50.00"],[241,4,5,1571,"歐孟姍",78,"00:50.78"],[241,4,6,1568,"張育芯",77,"00:55.00"],[241,4,7,1538,"陳姷蒨",24,"00:55.00"],[241,4,8,1564,"薛巧鈺",70,"00:57.50"],[241,5,1,1552,"王珈尹",44,"00:50.00"],[241,5,2,1554,"楊凱芯",60,"00:48.50"],[241,5,3,1518,"宋奕儒",16,"00:43.00"],[241,5,4,1566,"李沁凝",77,"00:38.00"],[241,5,5,1506,"徐以恩",1,"00:40.00"],[241,5,6,1567,"徐苡菲",77,"00:47.00"],[241,5,7,1530,"葉莉娜",21,"00:49.00"],[241,5,8,1550,"陳昕妤",44,"00:50.00"],[242,1,2,1022,"陳裕禮",12,"--"],[242,1,3,1006,"葉庭睿",10,"01:32.00"],[242,1,4,1071,"袁碩莛",70,"01:30.00"],[242,1,5,1046,"施宇鋅",38,"01:30.00"],[242,1,6,1056,"洪少羲",60,"01:35.00"],[242,2,1,1077,"廖鉑勛",72,"01:30.00"],[242,2,2,1059,"賴諺頡",60,"01:20.00"],[242,2,3,1044,"陳祈睿",38,"01:15.00"],[242,2,4,1041,"許恩睿",38,"01:15.00"],[242,2,5,1088,"林琦勛",78,"01:15.00"],[242,2,6,1043,"任少騫",38,"01:15.00"],[242,2,7,1089,"吳仲恆",78,"01:30.00"],[242,2,8,1092,"謝齊祐",78,"01:30.00"],[242,3,1,1086,"陳祐晞",78,"01:14.77"],[242,3,2,1068,"謝沐宬",66,"01:10.00"],[242,3,3,1084,"李楷樂",78,"01:09.61"],[242,3,4,1037,"許丞凱",22,"01:05.00"],[242,3,5,1045,"朱昰羲",38,"01:05.00"],[242,3,6,1073,"廖偉閎",70,"01:10.00"],[242,3,7,1036,"吳學安",22,"01:13.00"],[242,3,8,1042,"柯辰翰",38,"01:15.00"],[242,4,1,1012,"曾紀為",2,"01:00.64"],[242,4,2,1083,"陳浩之",77,"01:00.00"],[242,4,3,1049,"林煦恩",44,"01:00.00"],[242,4,4,1098,"陳恩燦",78,"00:59.00"],[242,4,5,1067,"張雲皓",66,"01:00.00"],[242,4,6,1082,"江祈樂",77,"01:00.00"],[242,4,7,1074,"洪華聰",70,"01:00.00"],[242,4,8,1050,"陳宣甫",44,"01:05.00"],[242,5,1,1028,"游聿宸",16,"00:58.00"],[242,5,2,1080,"鄭群瀚",75,"00:55.00"],[242,5,3,1054,"邱紹安",44,"00:55.00"],[242,5,4,1076,"饒宸安",70,"00:50.00"],[242,5,5,1026,"高閎紳",16,"00:53.00"],[242,5,6,1058,"陳以定",60,"00:55.00"],[242,5,7,1039,"陳建宇",34,"00:58.00"],[242,5,8,1032,"陳彥琨",22,"00:58.50"],[242,6,1,1011,"丁煜宸",1,"00:48.00"],[242,6,2,1079,"高赫言",74,"00:44.00"],[242,6,3,1029,"王紘軒",16,"00:42.00"],[242,6,4,1024,"黃崇盍",13,"00:00.40"],[242,6,5,1070,"鄧丞勛",69,"00:40.00"],[242,6,6,1102,"薛騏緯",80,"00:42.00"],[242,6,7,1047,"黃柏翔",38,"00:48.00"],[242,6,8,1035,"謝侑恩",22,"00:50.00"],[243,1,2,2517,"孫予晴",5,"01:10.00"],[243,1,3,2588,"張容榕",60,"01:05.00"],[243,1,4,2585,"張琰柔",60,"01:00.50"],[243,1,5,2622,"陳品妍",72,"01:02.00"],[243,1,6,2624,"董芯瑜",72,"01:05.00"],[243,1,7,2521,"許瑋秦",5,"01:15.00"],[243,2,1,2614,"謝晴安",66,"00:55.00"],[243,2,2,2522,"陳子嫣",5,"00:53.00"],[243,2,3,2571,"吳昕璇",46,"00:50.00"],[243,2,4,2502,"蕭奕莎",10,"00:50.00"],[243,2,5,2503,"蕭奕涵",10,"00:50.00"],[243,2,6,2633,"蔡心菲",78,"00:50.40"],[243,2,7,2516,"張嫤涵",2,"00:53.97"],[243,2,8,2623,"蕭希羽",72,"00:55.00"],[243,3,1,2620,"陳昀希",72,"00:48.00"],[243,3,2,2569,"胡恩睿",46,"00:47.00"],[243,3,3,2548,"陳聿喬",22,"00:46.50"],[243,3,4,2604,"馬韻喬",61,"00:46.00"],[243,3,5,2605,"許雅斐",61,"00:46.00"],[243,3,6,2568,"楊惟甯",46,"00:47.00"],[243,3,7,2619,"蕭婕羽",72,"00:47.00"],[243,3,8,2610,"余㦡",64,"00:48.00"],[243,4,1,2523,"黃偲芮",5,"00:45.04"],[243,4,2,2557,"林允柔",38,"00:44.00"],[243,4,3,2542,"孫睿晴",22,"00:42.50"],[243,4,4,2574,"陳紀妤",48,"00:42.00"],[243,4,5,2553,"莊昕璇",34,"00:42.10"],[243,4,6,2504,"郭宇倢",10,"00:42.70"],[243,4,7,2547,"謝旻恩",22,"00:45.00"],[243,4,8,2540,"陳樂珊",22,"00:45.50"],[243,5,1,2519,"彭靖媛",5,"00:40.70"],[243,5,2,2514,"陳芯",1,"00:40.00"],[243,5,3,2513,"陳韻竹",1,"00:38.50"],[243,5,4,2563,"吳宇晴",44,"00:38.00"],[243,5,5,2566,"楊舒涵",44,"00:38.00"],[243,5,6,2544,"陳郁晴",22,"00:39.00"],[243,5,7,2583,"陳羽婕",60,"00:40.50"],[243,5,8,2573,"吳妍蓁",48,"00:41.00"],[243,6,1,2520,"林姮靚",5,"00:37.45"],[243,6,2,2529,"許筑媛",16,"00:36.00"],[243,6,3,2617,"洪帷馨",70,"00:34.50"],[243,6,4,2536,"林昀樂",21,"00:34.00"],[243,6,5,2538,"王海靈",21,"00:34.00"],[243,6,6,2575,"陳凱晰",48,"00:36.00"],[243,6,7,2512,"陳品瑄",1,"00:37.00"],[243,6,8,2627,"郭語恩",77,"00:38.00"],[244,1,3,2134,"羅緯修",60,"01:25.00"],[244,1,4,2094,"林稚袁",38,"01:15.00"],[244,1,5,2187,"楊汯豫",79,"01:20.99"],[244,2,2,2018,"羅揚",0,"01:10.20"],[244,2,3,2095,"曹耘碩",43,"01:10.00"],[244,2,4,2131,"洪郡彥",60,"01:05.00"],[244,2,5,2032,"梁容瑋",2,"01:08.24"],[244,2,6,2081,"許丞宏",22,"01:10.00"],[244,2,7,2030,"黃彥嘉",2,"01:11.26"],[244,3,1,2159,"方均元",66,"01:05.00"],[244,3,2,2080,"王竑喆",22,"01:02.00"],[244,3,3,2157,"劉紘語",66,"01:00.00"],[244,3,4,2112,"陳順澤",48,"01:00.00"],[244,3,5,2161,"謝博睿",70,"01:00.00"],[244,3,6,2029,"李維韜",2,"01:01.69"],[244,3,7,2096,"廖翊丞",43,"01:02.97"],[244,3,8,2092,"黃宣堯",38,"01:05.00"],[244,4,1,2174,"張洪郗",72,"00:59.00"],[244,4,2,2017,"孫釋瀚",0,"00:58.49"],[244,4,3,2160,"吳振綸",70,"00:55.00"],[244,4,4,2183,"謝旻宸",78,"00:55.00"],[244,4,5,2165,"林品辰",70,"00:55.00"],[244,4,6,2151,"吳漾",61,"00:56.00"],[244,4,7,2130,"林紹宇",60,"00:58.50"],[244,4,8,2129,"張軒瑞",60,"00:59.50"],[244,5,1,2167,"丁子祥",72,"00:54.00"],[244,5,2,2023,"廖禹翔",1,"00:53.00"],[244,5,3,2172,"簡思宇",72,"00:51.00"],[244,5,4,2048,"王紹宇",14,"00:50.48"],[244,5,5,2106,"王翊輔",46,"00:51.00"],[244,5,6,2043,"黃紹祖",5,"00:52.93"],[244,5,7,2012,"羅御宸",10,"00:53.88"],[244,5,8,2162,"呂杰叡",70,"00:55.00"],[244,6,1,2156,"林宸宇",66,"00:50.00"],[244,6,2,2022,"張霂凡",1,"00:49.00"],[244,6,3,2093,"謝頤濬",38,"00:48.00"],[244,6,4,2040,"賴畇融",5,"00:46.38"],[244,6,5,2015,"李霆旭",10,"00:47.00"],[244,6,6,2042,"陳洤宇",5,"00:48.17"],[244,6,7,2088,"洪翊晉",29,"00:50.00"],[244,6,8,2152,"蘇學睿",61,"00:50.00"],[244,7,1,2035,"吳柏叡",5,"00:45.82"],[244,7,2,2085,"黃立劼",25,"00:45.00"],[244,7,3,2056,"李翌嘉",17,"00:45.00"],[244,7,4,2108,"應許",46,"00:44.00"],[244,7,5,2091,"陳品元",34,"00:45.00"],[244,7,6,2176,"高珩晉",74,"00:45.00"],[244,7,7,2086,"王緯倫",25,"00:45.00"],[244,7,8,2163,"李念星",70,"00:46.00"],[244,8,1,2118,"蕭宸侑",48,"00:44.00"],[244,8,2,2039,"游維峰",5,"00:43.44"],[244,8,3,2168,"潘泓睿",72,"00:43.00"],[244,8,4,2121,"林靖洋",53,"00:42.59"],[244,8,5,2065,"何昂晅",20,"00:42.71"],[244,8,6,2103,"應允",44,"00:43.00"],[244,8,7,2019,"吳秉峻",1,"00:44.00"],[244,8,8,2107,"陳允辰",46,"00:44.00"],[244,9,1,2177,"廖泓銘",75,"00:42.00"],[244,9,2,2047,"邱子恩",13,"00:42.00"],[244,9,3,2100,"邱紹恩",44,"00:41.00"],[244,9,4,2016,"林雍恆",10,"00:41.00"],[244,9,5,2122,"褚展碩",54,"00:41.00"],[244,9,6,2102,"黃若程",44,"00:42.00"],[244,9,7,2021,"游捷安",1,"00:42.00"],[244,9,8,2116,"廖祤皓",48,"00:42.00"],[244,10,1,2026,"陳定佑",2,"00:40.73"],[244,10,2,2003,"葉彥廷",10,"00:40.00"],[244,10,3,2089,"游喬諾",32,"00:39.00"],[244,10,4,2052,"林謙諾",16,"00:38.99"],[244,10,5,2077,"陳熠愷",22,"00:39.00"],[244,10,6,2072,"劉品寬",22,"00:39.50"],[244,10,7,2027,"曾昱綸",2,"00:40.35"],[244,10,8,2171,"賴安語",72,"00:41.00"],[244,11,1,2127,"田宸睿",60,"00:38.50"],[244,11,2,2170,"吳柏諺",72,"00:38.00"],[244,11,3,2182,"邱任辛",78,"00:38.00"],[244,11,4,2132,"朱勁羽",60,"00:37.80"],[244,11,5,2033,"張詠傑",4,"00:38.00"],[244,11,6,2055,"高友學",17,"00:38.00"],[244,11,7,2036,"張紘郡",5,"00:38.43"],[244,11,8,2031,"葉浩宇",2,"00:38.57"],[244,12,1,2135,"陳昱銨",61,"00:36.67"],[244,12,2,2013,"李凱晨",10,"00:36.00"],[244,12,3,2180,"陳宇修",78,"00:34.50"],[244,12,4,2049,"許晨彥",16,"00:34.00"],[244,12,5,2119,"張恆瑞",48,"00:34.00"],[244,12,6,2002,"蔡柏傑",10,"00:35.51"],[244,12,7,2084,"朱裕笙",24,"00:36.50"],[244,12,8,2069,"楊鎧銓",21,"00:37.00"],[245,1,3,3590,"黃辰安",53,"00:57.87"],[245,1,4,3532,"陳姿欣",16,"00:50.00"],[245,1,5,3563,"許伊薷",38,"00:55.00"],[245,2,2,3614,"林宸希",66,"00:45.00"],[245,2,3,3524,"陳席微",5,"00:43.21"],[245,2,4,3562,"王融融",38,"00:43.00"],[245,2,5,3564,"何旻蓁",38,"00:43.00"],[245,2,6,3617,"劉芃蔚",68,"00:44.00"],[245,2,7,3561,"楊語茉",38,"00:49.00"],[245,3,1,3600,"阮龍湘云",61,"00:42.00"],[245,3,2,3501,"李林蓁",10,"00:41.09"],[245,3,3,3519,"張紫宓",2,"00:40.09"],[245,3,4,3589,"林書瑀",53,"00:40.00"],[245,3,5,3514,"顏晨嬡",1,"00:40.00"],[245,3,6,3517,"陳姵瑄",2,"00:41.09"],[245,3,7,3578,"林芷昀",48,"00:42.00"],[245,3,8,3605,"廖庭葦",61,"00:42.00"],[245,4,1,3573,"潘祥愛",44,"00:39.00"],[245,4,2,3548,"陳柔熙",22,"00:38.00"],[245,4,3,3629,"王柔伊",74,"00:37.00"],[245,4,4,3503,"許采婕",10,"00:37.00"],[245,4,5,3585,"林采潔",51,"00:37.00"],[245,4,6,3545,"劉佳瑜",22,"00:37.50"],[245,4,7,3613,"張宸語",63,"00:39.00"],[245,4,8,3584,"李婕",50,"00:39.00"],[245,5,1,3611,"王淨",61,"00:36.00"],[245,5,2,3604,"林玟槿",61,"00:34.00"],[245,5,3,3560,"陳庭緗",35,"00:32.00"],[245,5,4,3511,"張博雅",10,"00:30.99"],[245,5,5,3583,"廖旻樂",48,"00:31.00"],[245,5,6,3577,"郭羿言",46,"00:33.00"],[245,5,7,3529,"汪芷聿",16,"00:34.50"],[245,5,8,3531,"高宇葳",16,"00:36.00"],[246,1,1,3138,"巫奕緯",60,"01:05.00"],[246,1,2,3016,"黃柏澔",0,"00:58.26"],[246,1,3,3147,"林弈宏",61,"00:58.00"],[246,1,4,3127,"祝柏雁",57,"00:55.55"],[246,1,5,3015,"許智勛",0,"00:56.65"],[246,1,6,3123,"許哲睿",52,"00:58.00"],[246,1,7,3107,"蔡翔安",47,"01:00.00"],[246,2,1,3109,"劉致霆",48,"00:55.00"],[246,2,2,3139,"吳颶",61,"00:52.00"],[246,2,3,3141,"張閎寔",61,"00:48.00"],[246,2,4,3048,"林楷宸",18,"00:45.00"],[246,2,5,3031,"林家田",5,"00:46.64"],[246,2,6,3176,"楊仕雍",72,"00:51.00"],[246,2,7,3162,"范家睿",70,"00:54.00"],[246,2,8,3038,"王偉丞",14,"00:55.06"],[246,3,1,3184,"謝奇蒽",75,"00:45.00"],[246,3,2,3148,"陳奇昇",61,"00:45.00"],[246,3,3,3023,"張竣皓",1,"00:45.00"],[246,3,4,3169,"簡志謙",72,"00:44.00"],[246,3,5,3034,"陳宥宇",5,"00:44.47"],[246,3,6,3099,"蔡一帆",45,"00:45.00"],[246,3,7,3065,"許文龍",24,"00:45.00"],[246,3,8,3046,"許展翊",17,"00:45.00"],[246,4,1,3101,"許皓宇",45,"00:43.00"],[246,4,2,3080,"曾宇謙",38,"00:43.00"],[246,4,3,3145,"周煦博",61,"00:43.00"],[246,4,4,3022,"王紹帆",1,"00:42.00"],[246,4,5,3086,"李奧",40,"00:42.00"],[246,4,6,3079,"許炳皓",38,"00:43.00"],[246,4,7,3067,"田起楠",24,"00:43.00"],[246,4,8,3175,"廖洧莛",72,"00:44.00"],[246,5,1,3004,"林廷運",10,"00:41.00"],[246,5,2,3024,"譚沐希",2,"00:40.48"],[246,5,3,3132,"蕭菖志",60,"00:40.00"],[246,5,4,3025,"陳定佐",2,"00:38.12"],[246,5,5,3066,"簡均亞",24,"00:38.50"],[246,5,6,3171,"吳祥睿",72,"00:40.00"],[246,5,7,3124,"王羿翔",53,"00:41.00"],[246,5,8,3166,"楊承勳",70,"00:42.00"],[246,6,1,3014,"蕭奕成",0,"00:37.44"],[246,6,2,3027,"孫立桓",3,"00:36.99"],[246,6,3,3182,"吳定融",75,"00:36.00"],[246,6,4,3180,"陳言安",74,"00:36.00"],[246,6,5,3149,"蒲禹衡",61,"00:36.00"],[246,6,6,3060,"鐘羿承",22,"00:36.20"],[246,6,7,3125,"莊皓勛",53,"00:37.25"],[246,6,8,3137,"邱睦橙",60,"00:37.60"],[246,7,1,3018,"翁亦謙",1,"00:36.00"],[246,7,2,3168,"張展嘉",72,"00:35.00"],[246,7,3,3105,"吳宇斌",46,"00:35.00"],[246,7,4,3043,"林偉程",17,"00:34.00"],[246,7,5,3058,"王聖鈞",22,"00:34.00"],[246,7,6,3094,"楊博森",44,"00:35.00"],[246,7,7,3059,"李悦誠",22,"00:35.80"],[246,7,8,3157,"張閔翔",61,"00:36.00"],[246,8,1,3104,"顏宗奇",46,"00:32.00"],[246,8,2,3130,"蔡玗辰",60,"00:31.00"],[246,8,3,3118,"許尹睿",50,"00:30.17"],[246,8,4,3081,"鄭向恩",39,"00:26.90"],[246,8,5,3041,"高翊哲",16,"00:30.00"],[246,8,6,3116,"林則睿",50,"00:30.24"],[246,8,7,3039,"游以晨",16,"00:31.00"],[246,8,8,3050,"高偉傑",19,"00:34.00"],[247,1,2,4539,"蔡明淇",47,"01:00.00"],[247,1,3,4567,"陳翊緁",75,"00:42.00"],[247,1,4,4565,"張語玹",75,"00:41.00"],[247,1,5,4503,"吳芸禎",1,"00:42.00"],[247,1,6,4546,"謝少澄",52,"00:47.00"],[247,2,1,4514,"陳是言",22,"00:38.00"],[247,2,2,4531,"柯宇晴",41,"00:36.50"],[247,2,3,4516,"林宸晞",22,"00:35.80"],[247,2,4,4542,"洪婕瑜",51,"00:35.00"],[247,2,5,4554,"呂是昕",59,"00:35.00"],[247,2,6,4504,"譚澄熹",2,"00:36.30"],[247,2,7,4508,"宋婕甯",17,"00:37.00"],[247,2,8,4561,"喻奕婕",70,"00:39.00"],[247,3,1,4523,"蔡雨如",31,"00:33.00"],[247,3,2,4562,"黃歆甯",70,"00:32.00"],[247,3,3,4512,"吳芊晞",22,"00:31.84"],[247,3,4,4536,"盧靖甯",46,"00:30.00"],[247,3,5,4541,"鍾宣慧",50,"00:30.29"],[247,3,6,4553,"陳靖貽",59,"00:32.00"],[247,3,7,4544,"郭光晴",51,"00:33.00"],[247,3,8,4528,"黃璿方",35,"00:34.00"],[248,1,3,4077,"鄭翔升",57,"00:55.65"],[248,1,4,4086,"鄧宇勝",69,"00:45.00"],[248,1,5,4092,"吳路加",75,"00:50.00"],[248,2,1,4076,"祝鴻郡",57,"00:44.45"],[248,2,2,4029,"黃凡軒",25,"00:40.00"],[248,2,3,4033,"戴立洋",31,"00:39.00"],[248,2,4,4088,"王和樂",71,"00:38.00"],[248,2,5,4034,"洪翊展",31,"00:38.00"],[248,2,6,4046,"楊鈞至",41,"00:39.50"],[248,2,7,4030,"蔡曜鴻",25,"00:40.00"],[248,3,1,4064,"龍炫宇",50,"00:35.00"],[248,3,2,4066,"林晨祐",50,"00:34.05"],[248,3,3,4063,"許博凱",50,"00:34.00"],[248,3,4,4013,"李宗翰",14,"00:32.00"],[248,3,5,4010,"鍾宇航",7,"00:34.00"],[248,3,6,4031,"林琝浩",31,"00:34.00"],[248,3,7,4049,"常睿恩",41,"00:35.00"],[248,3,8,4016,"黃宇翔",16,"00:35.00"],[248,4,1,4080,"蔡柏御",59,"00:30.67"],[248,4,2,4071,"洪崇恩",51,"00:28.00"],[248,4,3,4040,"林靖恩",35,"00:27.50"],[248,4,4,4051,"郭昶佑",46,"00:27.00"],[248,4,5,4041,"許宸銨",35,"00:27.00"],[248,4,6,4053,"柯宇倫",46,"00:28.00"],[248,4,7,4004,"徐傳智",1,"00:29.00"],[248,4,8,4007,"張宇樞",2,"00:30.80"],[249,1,3,5505,"江文心",6,"00:36.44"],[249,1,4,5541,"洪苡溱",59,"00:34.50"],[249,1,5,5514,"葉禹歆",11,"00:36.00"],[249,2,1,5542,"廖軒葦",62,"00:34.00"],[249,2,2,5507,"賴毓蕙",6,"00:32.00"],[249,2,3,5506,"李若庭",6,"00:30.00"],[249,2,4,5510,"林羿彣",6,"00:29.64"],[249,2,5,5512,"魏毓萱",6,"00:30.00"],[249,2,6,5509,"賴喬琳",6,"00:31.00"],[249,2,7,5537,"鄭咏欣",51,"00:34.00"],[250,1,2,5043,"林冠瑜",41,"00:43.00"],[250,1,3,5041,"周彥江",41,"00:39.00"],[250,1,4,5044,"潘奕廷",41,"00:33.00"],[250,1,5,5067,"詹品寬",70,"00:34.00"],[250,1,6,5031,"馬文中",31,"00:39.00"],[250,2,1,5025,"朱希恩",22,"00:31.00"],[250,2,2,5028,"李承洋",22,"00:30.00"],[250,2,3,5009,"楊皓喆",6,"00:29.90"],[250,2,4,5012,"周泰震",6,"00:29.37"],[250,2,5,5066,"洪秉淵",70,"00:29.50"],[250,2,6,5026,"范君華",22,"00:30.00"],[250,2,7,5057,"鄧日琅",46,"00:30.00"],[250,2,8,5005,"柯均穎",6,"00:32.00"],[250,3,1,5015,"楊卓源",6,"00:29.00"],[250,3,2,5045,"王晨宇",41,"00:29.00"],[250,3,3,5013,"許元瀚",6,"00:28.50"],[250,3,4,5022,"許修齊",21,"00:28.00"],[250,3,5,5047,"陳家均",42,"00:28.50"],[250,3,6,5007,"黃柏翰",6,"00:28.70"],[250,3,7,5014,"郭秉益",6,"00:29.00"],[250,3,8,5064,"吳浩碩",59,"00:29.00"],[250,4,1,5034,"康家銓",36,"00:28.00"],[250,4,2,5058,"顏士俯",46,"00:27.00"],[250,4,3,5006,"官振豪",6,"00:27.00"],[250,4,4,5032,"陳楷霖",35,"00:26.50"],[250,4,5,5003,"張秉庭",1,"00:27.00"],[250,4,6,5036,"陳致家",36,"00:27.00"],[250,4,7,5016,"曾奕翰",6,"00:27.00"],[250,4,8,5010,"沈子峻",6,"00:28.00"],[251,1,4,6504,"洪儀臻",46,"00:30.00"],[252,1,1,6006,"葉信國",2,"00:49.79"],[252,1,2,6011,"曾趙子勛",15,"00:45.00"],[252,1,3,6017,"王顥崴",27,"00:36.00"],[252,1,4,6005,"徐傳恩",1,"00:26.00"],[252,1,5,6007,"龍冠宇",6,"00:27.00"],[252,1,6,6009,"曾趙又霆",15,"00:45.00"],[252,1,7,6016,"陳柏榮",27,"00:45.00"],[252,1,8,6014,"許展綸",26,"--"],[253,1,2,null,"（接力隊）",43,"04:00.00"],[253,1,3,null,"（接力隊）",16,"03:10.00"],[253,1,4,null,"（接力隊）",46,"03:05.00"],[253,1,5,null,"（接力隊）",78,"03:10.00"],[253,1,6,null,"（接力隊）",72,"03:30.00"],[253,2,1,null,"（接力隊）",77,"03:00.00"],[253,2,2,null,"（接力隊）",22,"02:43.00"],[253,2,3,null,"（接力隊）",60,"02:40.00"],[253,2,4,null,"（接力隊）",44,"02:33.00"],[253,2,5,null,"（接力隊）",48,"02:35.00"],[253,2,6,null,"（接力隊）",21,"02:40.00"],[253,2,7,null,"（接力隊）",5,"02:53.00"],[253,2,8,null,"（接力隊）",61,"03:00.00"],[254,1,3,null,"（接力隊）",70,"--"],[254,1,4,null,"（接力隊）",72,"03:30.00"],[254,1,5,null,"（接力隊）",79,"05:00.00"],[254,2,1,null,"（接力隊）",43,"03:30.00"],[254,2,2,null,"（接力隊）",66,"03:00.00"],[254,2,3,null,"（接力隊）",44,"03:00.00"],[254,2,4,null,"（接力隊）",5,"02:55.00"],[254,2,5,null,"（接力隊）",46,"03:00.00"],[254,2,6,null,"（接力隊）",61,"03:00.00"],[254,2,7,null,"（接力隊）",21,"03:00.00"],[254,3,1,null,"（接力隊）",2,"02:45.00"],[254,3,2,null,"（接力隊）",60,"02:40.00"],[254,3,3,null,"（接力隊）",22,"02:35.00"],[254,3,4,null,"（接力隊）",48,"02:32.00"],[254,3,5,null,"（接力隊）",16,"02:35.00"],[254,3,6,null,"（接力隊）",78,"02:40.00"],[254,3,7,null,"（接力隊）",17,"02:40.00"],[254,3,8,null,"（接力隊）",1,"02:50.00"],[255,1,1,null,"（接力隊）",70,"--"],[255,1,2,null,"（接力隊）",2,"06:10.00"],[255,1,3,null,"（接力隊）",51,"05:50.00"],[255,1,4,null,"（接力隊）",44,"05:40.00"],[255,1,5,null,"（接力隊）",78,"05:50.00"],[255,1,6,null,"（接力隊）",1,"06:00.00"],[255,1,7,null,"（接力隊）",5,"06:55.00"],[255,2,1,null,"（接力隊）",22,"05:30.00"],[255,2,2,null,"（接力隊）",59,"05:00.00"],[255,2,3,null,"（接力隊）",35,"04:56.00"],[255,2,4,null,"（接力隊）",61,"02:24.00"],[255,2,5,null,"（接力隊）",48,"04:50.00"],[255,2,6,null,"（接力隊）",46,"05:00.00"],[255,2,7,null,"（接力隊）",24,"05:10.00"],[255,2,8,null,"（接力隊）",16,"05:40.00"],[256,1,3,null,"（接力隊）",70,"--"],[256,1,4,null,"（接力隊）",60,"06:45.00"],[256,1,5,null,"（接力隊）",43,"07:00.00"],[256,1,6,null,"（接力隊）",75,"--"],[256,2,1,null,"（接力隊）",72,"06:20.00"],[256,2,2,null,"（接力隊）",78,"06:00.00"],[256,2,3,null,"（接力隊）",45,"05:50.00"],[256,2,4,null,"（接力隊）",22,"05:15.00"],[256,2,5,null,"（接力隊）",21,"05:30.00"],[256,2,6,null,"（接力隊）",5,"05:58.00"],[256,2,7,null,"（接力隊）",17,"06:00.00"],[256,2,8,null,"（接力隊）",37,"06:30.00"],[256,3,1,null,"（接力隊）",48,"05:10.00"],[256,3,2,null,"（接力隊）",16,"05:00.00"],[256,3,3,null,"（接力隊）",39,"04:45.00"],[256,3,4,null,"（接力隊）",61,"02:12.00"],[256,3,5,null,"（接力隊）",50,"04:20.00"],[256,3,6,null,"（接力隊）",46,"04:50.00"],[256,3,7,null,"（接力隊）",1,"05:00.00"],[256,3,8,null,"（接力隊）",44,"05:10.00"],[257,1,1,null,"（接力隊）",70,"05:30.20"],[257,1,2,null,"（接力隊）",59,"05:00.00"],[257,1,3,null,"（接力隊）",46,"04:30.00"],[257,1,4,null,"（接力隊）",22,"04:56.00"],[257,1,5,null,"（接力隊）",51,"05:30.00"],[258,1,6,null,"（接力隊）",75,"--"],[258,1,7,null,"（接力隊）",31,"05:58.00"],[258,1,8,null,"（接力隊）",41,"06:00.00"],[258,2,1,null,"（接力隊）",39,"05:30.00"],[258,2,2,null,"（接力隊）",50,"04:40.00"],[258,2,3,null,"（接力隊）",35,"04:28.00"],[258,2,4,null,"（接力隊）",46,"04:20.00"],[258,2,5,null,"（接力隊）",59,"04:20.00"],[258,2,6,null,"（接力隊）",22,"04:29.00"],[258,2,7,null,"（接力隊）",51,"04:45.00"],[259,1,4,null,"（接力隊）",46,"04:30.00"],[259,1,5,null,"（接力隊）",6,"04:30.00"],[260,1,2,null,"（接力隊）",22,"04:58.00"],[260,1,3,null,"（接力隊）",6,"04:12.00"],[260,1,4,null,"（接力隊）",46,"04:00.00"],[260,1,5,null,"（接力隊）",42,"04:08.00"],[260,1,6,null,"（接力隊）",36,"04:17.00"],[260,1,7,null,"（接力隊）",41,"05:10.00"]]};
+const TEAMS = ['裕德高中','裕德泳隊'];
+const TEAM_CLS = { '裕德高中':'hs', '裕德泳隊':'sw' };
+const RELAY = '（接力隊）';
+const ODD_TIMES = new Set(['34:56.78','40:39.99','99:99.99','--']);
+const WD = ['日','一','二','三','四','五','六'];
+
+const EV = {};
+Object.keys(P.events).forEach(k => {
+  const a = P.events[k];
+  EV[k] = { no:Number(k), age:P.ages[a[0]], sex:P.sexes[a[1]], item:P.items[a[2]],
+            n:a[3], g:a[4], take:a[5], cancel:!!a[6], remark:a[7] };
+});
+const dayOf = no => P.days[Math.floor(no/100) - 1];
+const ROWS = P.rows.map(a => {
+  const e = EV[a[0]], d = dayOf(a[0]);
+  return { no:a[0], heat:a[1], lane:a[2], bib:a[3], name:a[4], team:P.teams[a[5]], time:a[6],
+           age:e.age, sex:e.sex, item:e.item, g:e.g, cancel:e.cancel, remark:e.remark,
+           md:d.md, date:d.date };
+});
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const isOdd = t => ODD_TIMES.has(t);
+const timeText = t => t === '--' ? '無成績' : t;
+function weekday(date){
+  const [y,m,d] = date.split('/').map(Number);
+  return WD[new Date(y, m-1, d).getDay()];
+}
+const dates = P.days.map(d => d.md);
+const dayByMd = md => P.days.find(d => d.md === md);
+const heatText = r => r.g > 1 ? `第${r.heat}/${r.g}組` : `第${r.heat}組`;
+const tmChip = t => TEAM_CLS[t] ? `<span class="tmchip ${TEAM_CLS[t]}">${esc(t)}</span>` : esc(t);
+const isMine = r => TEAMS.includes(r.team);
+
+/* ── 共用：隊名選擇（兩個分頁同步）── */
+const state = { team:'both', date:'all', sex:'all', q:'' };
+const inScope = (r, team) => team === 'both' ? TEAMS.includes(r.team) : r.team === team;
+const teamLabel = t => t === 'both' ? '裕德高中＋裕德泳隊' : t;
+const MINE = ROWS.filter(isMine);
+
+function matchTeam(r, s){
+  return inScope(r, s.team) &&
+         (s.date === 'all' || r.md === s.date) &&
+         (s.sex === 'all' || r.sex === s.sex) &&
+         (!s.q || r.name.includes(s.q) || String(r.bib || '').includes(s.q));
+}
+const currentTeam = () => MINE.filter(r => matchTeam(r, state));
+const countFor = patch => MINE.filter(r => matchTeam(r, Object.assign({}, state, patch))).length;
+
+(function initHeader(){
+  const nTeams = new Set(ROWS.map(r => r.team)).size;
+  const nEv = Object.keys(EV).filter(k => !EV[k].cancel).length;
+  const c = t => MINE.filter(r => r.team === t).length;
+  $('#sum').textContent = `全部 ${nEv} 個場次、${ROWS.length} 筆報名、${nTeams} 隊　｜　裕德高中 ${c('裕德高中')} 筆、裕德泳隊 ${c('裕德泳隊')} 筆`;
+  $('#tabTeamN').textContent = `${MINE.length} 筆`;
+  $('#tabLookupN').textContent = `共 ${Object.keys(EV).length} 個場次（含取消）`;
+})();
+
+function setTab(name, push){
+  const team = name === 'team';
+  $('#tabTeam').setAttribute('aria-selected', team);
+  $('#tabLookup').setAttribute('aria-selected', !team);
+  $('#viewTeam').hidden = !team;
+  $('#viewLookup').hidden = team;
+  if(push !== false) syncURL();
+  if(!team) renderLookup();
+}
+$('#tabTeam').addEventListener('click', () => setTab('team'));
+$('#tabLookup').addEventListener('click', () => setTab('lookup'));
+
+
+const ICON = n => `<svg class="ic" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+function strokeKey(item){
+  if(/接力/.test(item)) return 'relay';
+  if(/自由/.test(item)) return 'free';
+  if(/蛙/.test(item)) return 'breast';
+  if(/蝶/.test(item)) return 'fly';
+  if(/仰/.test(item)) return 'back';
+  return 'medley';
+}
+const laneSvg = n => `<svg class="lane" viewBox="0 0 40 40" role="img" aria-label="水道${n}"><circle cx="20" cy="20" r="17.5"/><text x="20" y="26.5" text-anchor="middle">${n}</text></svg>`;
+function secs(t){
+  const m = /^(\d{1,3}):(\d{2})\.(\d{2})$/.exec(t);
+  return m ? (+m[1])*60 + (+m[2]) + (+m[3])/100 : null;
+}
+const validSecs = t => (ODD_TIMES.has(t) ? null : secs(t));
+function chip(val, label, n, pressed, icon){
+  return `<button type="button" class="chip" data-v="${esc(val)}" aria-pressed="${pressed}">${icon?ICON(icon):''}<span>${esc(label)}</span><em>${n}</em></button>`;
+}
+function renderTeamSeg(){
+  const html = chip('both','兩隊全部', countFor({team:'both'}), state.team==='both', 'team') +
+    TEAMS.map(t => chip(t, t, countFor({team:t}), state.team===t, 'team')).join('');
+  $('#segTeam').innerHTML = html;
+  $('#segTeam2').innerHTML = html;
+}
+function onTeamClick(e){
+  const b = e.target.closest('button'); if(!b) return;
+  state.team = b.dataset.v;
+  refreshNames();
+  updateTeam();
+  if(activeTab() === 'lookup') renderLookup();
+}
+$('#segTeam').addEventListener('click', onTeamClick);
+$('#segTeam2').addEventListener('click', onTeamClick);
+
+function refreshNames(){
+  const people = MINE.filter(r => r.name !== RELAY && inScope(r, state.team));
+  const cnt = {};
+  people.forEach(r => cnt[r.name] = (cnt[r.name]||0) + 1);
+  const names = Object.keys(cnt).sort((a,b) => cnt[b]-cnt[a] || a.localeCompare(b,'zh-Hant'));
+  const hasRelay = MINE.some(r => r.name === RELAY && inScope(r, state.team));
+  $('#names').innerHTML = names.map(n => `<option value="${esc(n)}">${cnt[n]} 項</option>`).join('') + (hasRelay ? '<option value="接力">接力</option>' : '');
+}
+
+/* ══════════════ 分頁一：賽程表 ══════════════ */
+function renderSegs(){
+  renderTeamSeg();
+  $('#segDate').innerHTML =
+    chip('all','全部', countFor({date:'all'}), state.date==='all', 'cal') +
+    dates.map(md => chip(md, `${md} 週${weekday(dayByMd(md).date)}`, countFor({date:md}), state.date===md, 'cal')).join('');
+  $('#segSex').innerHTML =
+    chip('all','全部', countFor({sex:'all'}), state.sex==='all', 'user') +
+    ['男子組','女子組'].map(s => chip(s, s, countFor({sex:s}), state.sex===s, 'user')).join('');
+}
+function badges(r){
+  let h = '';
+  if(r.cancel) h += '<span class="badge">取消比賽</span>';
+  if(r.remark && r.remark !== '*') h += `<span class="badge merge">${esc(r.remark)}</span>`;
+  return h;
+}
+function renderList(){
+  const rows = currentTeam();
+  const active = state.team!=='both' || state.date!=='all' || state.sex!=='all' || state.q;
+  $('#reset').hidden = !active;
+  $('#clearQ').hidden = !state.q;
+  $('#count').innerHTML = `顯示 <b>${rows.length}</b> 筆` + (active ? `（兩隊共 ${MINE.length} 筆）` : '');
+  if(!rows.length){
+    $('#list').innerHTML = `<div class="empty">${ICON('search')}<b>沒有符合的項目</b>請換一個隊名、日期或性別，或清除姓名再試一次。</div>`;
+    return;
+  }
+  let html = '';
+  dates.forEach(md => {
+    const g = rows.filter(r => r.md === md);
+    if(!g.length) return;
+    const day = dayByMd(md);
+    html += `<section class="day"><h2>${ICON('cal')}<span class="dd">${md}</span><span class="wd">週${weekday(day.date)}</span><span class="note">${esc(day.note)}</span><span class="n">${g.length} 筆</span></h2><div class="cards">`;
+    g.forEach(r => {
+      const relay = r.name === RELAY, k = strokeKey(r.item);
+      html += `<article class="card ${TEAM_CLS[r.team]||''}${r.cancel?' cancel':''}">
+        <div class="ico k-${k}">${ICON(k)}</div>
+        <div class="main">
+          <div class="l1"><b>${esc(r.item)}</b>${badges(r)}</div>
+          <div class="l2">${esc(r.age)}<span class="sx ${r.sex==='男子組'?'m':'f'}">${esc(r.sex)}</span><span class="heat">${esc(heatText(r))}</span></div>
+          <div class="l3">${ICON('user')}<span class="nm">${esc(relay?'接力隊':r.name)}</span>${r.bib?`<span class="bib">#${r.bib}</span>`:''}${tmChip(r.team)}</div>
+        </div>
+        <div class="side">
+          <button type="button" class="go" data-goto="${r.no}" aria-label="查看場次${r.no}全部對手">場次 ${r.no}${ICON('right')}</button>
+          <div class="lanebox">${laneSvg(r.lane)}<span class="cap">水道</span></div>
+          <div class="tm${isOdd(r.time)?' odd':''}">${ICON('clock')}${esc(timeText(r.time))}</div>
+        </div>
+      </article>`;
+    });
+    html += `</div></section>`;
+  });
+  $('#list').innerHTML = html;
+  $('#list').querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => {
+    setTab('lookup', false);
+    goToEvent(Number(b.dataset.goto));
+    window.scrollTo({top:0});
+  }));
+}
+function syncURL(){
+  try{
+    const p = new URLSearchParams();
+    if(state.team!=='both') p.set('t', state.team==='裕德高中' ? '高' : '泳');
+    if(activeTab() === 'lookup'){
+      p.set('tab','lookup'); p.set('ev', String(evState.no));
+    }else{
+      if(state.date!=='all') p.set('d', state.date);
+      if(state.sex!=='all') p.set('s', state.sex==='女子組' ? '女' : '男');
+      if(state.q) p.set('q', state.q);
+    }
+    const qs = p.toString();
+    history.replaceState(null, '', qs ? '?'+qs : location.pathname);
+  }catch(e){}
+}
+function updateTeam(){ renderSegs(); renderList(); syncURL(); }
+$('#segDate').addEventListener('click', e => { const b=e.target.closest('button'); if(!b) return; state.date=b.dataset.v; updateTeam(); });
+$('#segSex').addEventListener('click', e => { const b=e.target.closest('button'); if(!b) return; state.sex=b.dataset.v; updateTeam(); });
+$('#q').addEventListener('input', e => { state.q = e.target.value.trim(); updateTeam(); });
+$('#clearQ').addEventListener('click', () => { $('#q').value=''; state.q=''; updateTeam(); $('#q').focus(); });
+$('#reset').addEventListener('click', () => { state.team='both'; state.date='all'; state.sex='all'; state.q=''; $('#q').value=''; refreshNames(); updateTeam(); });
+$('#btnPrint').addEventListener('click', () => window.print());
+$('#btnPrint2').addEventListener('click', () => window.print());
+
+/* ══════════════ 分頁二：場次查詢・對手成績 ══════════════ */
+const EVENTS = Object.keys(EV).map(Number).sort((a,b) => a-b).map(n => EV[n]);
+const evState = { no: EVENTS[0].no, onlyMine:false };
+const evByNo = no => EV[no];
+
+(function initEvSelect(){
+  $('#evNum').min = EVENTS[0].no; $('#evNum').max = EVENTS[EVENTS.length-1].no;
+  $('#evSelect').innerHTML = EVENTS.map(e =>
+    `<option value="${e.no}">場次${e.no}・${esc(dayOf(e.no).md)} ${esc(e.age)}${esc(e.sex)} ${esc(e.item)}${e.cancel?'（取消）':''}</option>`
+  ).join('');
+})();
+
+function goToEvent(no){
+  if(!evByNo(no)) return;
+  evState.no = no;
+  renderLookup();
+  syncURL();
+}
+$('#evNum').addEventListener('change', () => {
+  let n = parseInt($('#evNum').value, 10);
+  if(!evByNo(n)){
+    n = EVENTS.reduce((best,e) => Math.abs(e.no-n) < Math.abs(best-n) ? e.no : best, EVENTS[0].no);
+  }
+  goToEvent(n);
+});
+$('#evSelect').addEventListener('change', () => goToEvent(Number($('#evSelect').value)));
+$('#evPrev').addEventListener('click', () => {
+  const i = EVENTS.findIndex(e => e.no === evState.no);
+  goToEvent(EVENTS[(i-1+EVENTS.length)%EVENTS.length].no);
+});
+$('#evNext').addEventListener('click', () => {
+  const i = EVENTS.findIndex(e => e.no === evState.no);
+  goToEvent(EVENTS[(i+1)%EVENTS.length].no);
+});
+$('#onlyMine').addEventListener('change', e => { evState.onlyMine = e.target.checked; renderLookup(); });
+
+function lookupRows(){
+  const all = ROWS.filter(r => r.no === evState.no).sort((a,b) => a.heat - b.heat || a.lane - b.lane);
+  const rows = evState.onlyMine ? all.filter(r => inScope(r, state.team)) : all;
+  return { all, rows };
+}
+const selfCls = r => isMine(r) ? 'self-' + TEAM_CLS[r.team] : '';
+function renderLookup(){
+  const meta = evByNo(evState.no); if(!meta) return;
+  $('#evNum').value = evState.no;
+  $('#evSelect').value = String(evState.no);
+  renderTeamSeg();
+  const { all, rows } = lookupRows();
+  const day = dayOf(meta.no);
+  const mineCount = all.filter(isMine).length;
+  const take = meta.take ? `・取 ${meta.take} 名` : '';
+  const k = strokeKey(meta.item);
+  $('#evSummary').innerHTML = `
+    <span class="ico k-${k}">${ICON(k)}</span>
+    <span class="tag">場次${meta.no}</span>
+    <span class="tag">${ICON('cal')}${esc(day.md)} 週${weekday(day.date)}</span>
+    <span class="tag">${esc(meta.age)}<span class="sx ${meta.sex==='男子組'?'m':'f'}">${esc(meta.sex)}</span></span>
+    <span class="tag strong">${esc(meta.item)}</span>
+    ${meta.cancel ? '<span class="badge">取消比賽</span>' : ''}${meta.remark && meta.remark!=='*' ? `<span class="badge merge">${esc(meta.remark)}</span>` : ''}
+    <span class="tot">共 ${meta.n} ${/接力/.test(meta.item)?'隊':'人'}・分 ${meta.g} 組${take}${mineCount?`・裕德兩隊 ${mineCount} 筆`:''}</span>`;
+  if(!rows.length){
+    $('#lookupList').innerHTML = `<div class="empty">${ICON('search')}<b>${all.length ? '目前顯示範圍內沒有資料' : '這個場次沒有選手資料'}</b>${all.length ? '可以取消「只看選取的隊伍」再試一次。' : ''}</div>`;
+    return;
+  }
+  // 以全場最快的有效秒數當基準，畫出相對實力條
+  const valid = all.map(r => validSecs(r.time)).filter(v => v && v > 0);
+  const best = valid.length ? Math.min.apply(null, valid) : null;
+  const heats = [...new Set(rows.map(r => r.heat))];
+  let html = '';
+  heats.forEach(h => {
+    const g = rows.filter(r => r.heat === h);
+    html += `<section class="pool"><h3>${ICON(k)}<span>${esc(heatText(g[0]))}</span><small>${g.length} ${/接力/.test(meta.item)?'隊':'人'}</small></h3>`;
+    g.forEach(r => {
+      const relay = r.name === RELAY;
+      const v = validSecs(r.time);
+      const pct = (best && v && v > 0) ? Math.max(8, Math.round(best / v * 100)) : 0;
+      html += `<div class="lane-row ${selfCls(r)}${r.cancel?' cancel':''}">
+        <span class="lnum">${laneSvg(r.lane)}</span>
+        <div class="who"><b>${esc(relay ? r.team : r.name)}</b>${r.bib?`<span class="bib">#${r.bib}</span>`:''}${relay ? '' : tmChip(r.team)}${relay && TEAM_CLS[r.team] ? `<span class="tmchip ${TEAM_CLS[r.team]}">★ 裕德</span>` : ''}</div>
+        <div class="meter" aria-hidden="true">${pct ? `<i style="width:${pct}%"></i>` : ''}</div>
+        <div class="t${isOdd(r.time)?' odd':''}">${esc(timeText(r.time))}</div>
+      </div>`;
+    });
+    html += `</section>`;
+  });
+  $('#lookupList').innerHTML = html;
+}
+
+(function fromURL(){
+  const p = new URLSearchParams(location.search);
+  const t = p.get('t'); if(t==='高') state.team='裕德高中'; if(t==='泳') state.team='裕德泳隊';
+  if(p.get('tab') === 'lookup'){
+    const ev = parseInt(p.get('ev'), 10);
+    evState.no = evByNo(ev) ? ev : EVENTS[0].no;
+    setTab('lookup', false);
+    return;
+  }
+  const d = p.get('d'); if(d && dates.includes(d)) state.date = d;
+  const s = p.get('s'); if(s==='男') state.sex='男子組'; if(s==='女') state.sex='女子組';
+  const q = p.get('q'); if(q){ state.q = q.trim(); $('#q').value = state.q; }
+})();
+refreshNames();
+updateTeam();
+if(activeTab() === 'lookup') renderLookup();
+
+/* ═════════ 下載 PDF / 圖片（兩個分頁共用） ═════════ */
+const EXW = 1000;
+function activeTab(){ return $('#tabLookup').getAttribute('aria-selected') === 'true' ? 'lookup' : 'team'; }
+
+function filterSummaryTeam(){
+  const d = state.date==='all' ? '全部日期' : `${state.date}（週${weekday(dayByMd(state.date).date)}）`;
+  const s = state.sex==='all' ? '全部性別' : state.sex;
+  const q = state.q ? `姓名／號碼：${state.q}` : '全部選手';
+  return `${teamLabel(state.team)}　${d}　${s}　${q}`;
+}
+function fileBaseTeam(){
+  const parts = ['分齡賽賽程', state.team==='both' ? '裕德兩隊' : state.team];
+  if(state.date!=='all') parts.push(state.date.replace('/','-'));
+  if(state.sex!=='all') parts.push(state.sex);
+  if(state.q) parts.push(state.q);
+  return parts.join('_');
+}
+function buildExportTeam(rows){
+  let body = '', z = 0;
+  dates.forEach(md => {
+    const g = rows.filter(r => r.md === md);
+    if(!g.length) return;
+    const day = dayByMd(md);
+    body += `<tr class="day"><td colspan="9">${md}（週${weekday(day.date)}）<span>${esc(day.note)}　${g.length} 筆</span></td></tr>`;
+    z = 0;
+    g.forEach(r => {
+      const relay = r.name === RELAY;
+      const bd = (r.cancel ? '<span class="bd">取消</span>' : '') + (r.remark && r.remark!=='*' ? `<span class="bd">${esc(r.remark)}</span>` : '');
+      body += `<tr class="${(z++%2)?'z':''}${r.cancel?' cancel':''}">
+        <td class="c-no">${r.no}</td><td>${esc(r.age)}</td>
+        <td class="${r.sex==='男子組'?'m':'f'}">${esc(r.sex)}</td>
+        <td class="c-it">${esc(r.item)}${bd}</td>
+        <td>${esc(heatText(r))}</td>
+        <td class="c-ln">${r.lane}</td><td class="c-nm">${esc(relay?'接力隊':r.name)}${r.bib?`<span>#${r.bib}</span>`:''}</td>
+        <td>${esc(r.team)}</td>
+        <td class="c-tm${isOdd(r.time)?' odd':''}">${esc(timeText(r.time))}</td></tr>`;
+    });
+  });
+  return `<div class="ex">
+    <div class="ex-head"><div class="ex-t">裕德游泳隊 賽程表</div>
+      <div class="ex-s">新北市115年度游泳基層人才培訓分齡賽（12/19 至 12/20）</div>
+      <div class="ex-f">篩選：${esc(filterSummaryTeam())}　共 ${rows.length} 筆</div></div>
+    <div class="ex-rope"></div>
+    <table class="ex-tb"><colgroup><col style="width:6%"><col style="width:11%"><col style="width:8%"><col style="width:17%"><col style="width:10%"><col style="width:6%"><col style="width:15%"><col style="width:13%"><col style="width:14%"></colgroup>
+      <thead><tr><th>場次</th><th>歲級</th><th>性別</th><th>項目</th><th>組別</th><th>水道</th><th>姓名</th><th>隊伍</th><th style="text-align:right;padding-right:16px">報名成績</th></tr></thead>
+      <tbody>${body}</tbody></table>
+    <div class="ex-note">報名時的編排資料，實際出賽組別與水道以大會現場公告為準。資料來源：新北市115年度游泳基層人才培訓分齡賽秩序冊。</div>
+  </div>`;
+}
+
+function fileBaseLookup(){
+  const m = evByNo(evState.no);
+  return `對手成績_場次${m.no}_${m.item}${evState.onlyMine ? '_' + (state.team==='both' ? '裕德兩隊' : state.team) : ''}`;
+}
+function buildExportLookup(){
+  const meta = evByNo(evState.no), day = dayOf(meta.no);
+  const { all, rows } = lookupRows();
+  const mineCount = all.filter(isMine).length;
+  let body = '', cur = null;
+  rows.forEach(r => {
+    if(r.heat !== cur){ cur = r.heat; body += `<tr class="hd"><td colspan="5">${esc(heatText(r))}</td></tr>`; }
+    const relay = r.name === RELAY;
+    body += `<tr class="${selfCls(r)}${r.cancel?' cancel':''}">
+      <td class="c-ln">${r.lane}</td>
+      <td>${r.bib || ''}</td>
+      <td class="c-nm">${esc(relay?'接力隊':r.name)}</td>
+      <td>${esc(r.team)}${TEAM_CLS[r.team]?' <span style="color:#b08900">★</span>':''}</td>
+      <td class="c-tm${isOdd(r.time)?' odd':''}">${esc(timeText(r.time))}</td></tr>`;
+  });
+  const flags = (meta.cancel ? '　取消比賽' : '') + (meta.remark && meta.remark!=='*' ? `　${meta.remark}` : '');
+  return `<div class="ex">
+    <div class="ex-head"><div class="ex-t">場次${meta.no}・${esc(meta.item)} 對手成績</div>
+      <div class="ex-s">${esc(day.md)} 週${weekday(day.date)}　${esc(meta.age)}　${esc(meta.sex)}${esc(flags)}</div>
+      <div class="ex-f">共 ${meta.n} ${/接力/.test(meta.item)?'隊':'人'}、分 ${meta.g} 組${mineCount?`　裕德兩隊 ${mineCount} 筆（★）`:''}${evState.onlyMine?'　（僅列選取的隊伍）':''}</div></div>
+    <div class="ex-rope"></div>
+    <table class="ex-tb"><colgroup><col style="width:9%"><col style="width:13%"><col style="width:28%"><col style="width:30%"><col style="width:20%"></colgroup>
+      <thead><tr><th>水道</th><th>號碼</th><th>姓名</th><th>隊伍</th><th style="text-align:right;padding-right:16px">報名成績</th></tr></thead>
+      <tbody>${body}</tbody></table>
+    <div class="ex-note">此表列出該場次全部隊伍報名時的組別、水道與秒數，供賽前比較對手實力參考。實際出賽組別與水道以大會現場公告為準。資料來源：新北市115年度游泳基層人才培訓分齡賽秩序冊。</div>
+  </div>`;
+}
+
+function setBusy(on, msg){
+  $('#busy').hidden = !on;
+  if(msg) $('#busyMsg').textContent = msg;
+  ['#btnPdf','#btnPng','#btnPrint','#btnPdf2','#btnPng2','#btnPrint2'].forEach(s => $(s).disabled = on);
+}
+
+async function renderExportDom(html, width, maxScale){
+  width = width || EXW; maxScale = maxScale || 2;
+  const stage = $('#stage');
+  stage.style.width = width + 'px';
+  stage.innerHTML = html;
+  if(document.fonts && document.fonts.ready) await document.fonts.ready;
+  await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+  const H = stage.offsetHeight;
+  const s = Math.max(0.8, Math.min(maxScale, Math.sqrt(14e6 / (width*H)), 15000 / H));
+  const canvas = await html2canvas(stage, {
+    scale:s, backgroundColor:'#ffffff', useCORS:true, logging:false,
+    windowWidth:width, windowHeight:H, scrollX:0, scrollY:0
+  });
+  return { stage, canvas, s, H };
+}
+
+function pageBreaks(stage){
+  const base = stage.getBoundingClientRect().top;
+  const thead = stage.querySelector('thead');
+  const headTop = thead.getBoundingClientRect().top - base;
+  const headH = thead.offsetHeight;
+  const trs = [...stage.querySelectorAll('tbody tr')].map(tr => ({
+    top: tr.getBoundingClientRect().top - base,
+    strongBreak: tr.classList.contains('day')
+  }));
+  const total = stage.offsetHeight;
+  const pageH = EXW * 277 / 194;
+  const pages = [];
+  let start = 0;
+  while(start < total - 1){
+    const avail = pages.length ? pageH - headH : pageH;
+    const limit = start + avail;
+    let end;
+    if(limit >= total){ end = total; }
+    else{
+      let c = -1;
+      for(let i=0;i<trs.length;i++){ if(trs[i].top > start+1 && trs[i].top <= limit+0.5) c = i; }
+      if(c > 0 && trs[c-1].strongBreak && trs[c-1].top > start+1) c--;
+      end = c >= 0 ? trs[c].top : limit;
+    }
+    pages.push([start, end]);
+    start = end;
+  }
+  return { pages, headTop, headH };
+}
+
+function savePdf({stage, canvas, s}, name){
+  const jsPDF = window.jspdf && window.jspdf.jsPDF;
+  if(!jsPDF) throw new Error('PDF 元件尚未載入');
+  const { pages, headTop, headH } = pageBreaks(stage);
+  const pdf = new jsPDF({unit:'mm', format:'a4', orientation:'portrait'});
+  pages.forEach(([a,b], i) => {
+    const first = i === 0;
+    const hCss = (b - a) + (first ? 0 : headH);
+    const pc = document.createElement('canvas');
+    pc.width = canvas.width; pc.height = Math.max(1, Math.round(hCss * s));
+    const ctx = pc.getContext('2d');
+    ctx.fillStyle = '#fff'; ctx.fillRect(0,0,pc.width,pc.height);
+    let dy = 0;
+    if(!first){
+      const hy = Math.round(headTop*s), hh = Math.min(Math.round(headH*s), canvas.height-hy);
+      ctx.drawImage(canvas, 0, hy, canvas.width, hh, 0, 0, canvas.width, hh);
+      dy = Math.round(headH*s);
+    }
+    const sy = Math.round(a*s), sh = Math.min(Math.round((b-a)*s), canvas.height - sy);
+    ctx.drawImage(canvas, 0, sy, canvas.width, sh, 0, dy, canvas.width, sh);
+    if(i) pdf.addPage();
+    pdf.addImage(pc.toDataURL('image/jpeg', 0.92), 'JPEG', 8, 8, 194, hCss * 194 / EXW);
+    pdf.setFontSize(8); pdf.setTextColor(120);
+    pdf.text(`${i+1} / ${pages.length}`, 105, 291, {align:'center'});
+  });
+  pdf.save(name + '.pdf');
+}
+function savePng({canvas}, name){
+  return new Promise((resolve, reject) => {
+    canvas.toBlob(blob => {
+      if(!blob){ reject(new Error('圖片產生失敗，請縮小篩選範圍後再試')); return; }
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = name + '.png';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+      resolve();
+    }, 'image/png');
+  });
+}
+/* ═════════ 圖片專用：手機直式版面（寬 430px，輸出約 1290px 寬）═════════ */
+const MXW = 430;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const MX_NOTE = '報名時的編排資料，實際出賽組別與水道以大會現場公告為準。資料來源：新北市115年度游泳基層人才培訓分齡賽秩序冊。';
+const mxSub = r => `${esc(r.age)}　${esc(r.sex)}　${esc(heatText(r))}`;
+function mxBadges(r){
+  return (r.cancel ? '<span class="mx-bd">取消</span>' : '') +
+         (r.remark && r.remark !== '*' ? `<span class="mx-bd">${esc(r.remark)}</span>` : '');
+}
+function mxHead(title, sub, foot){
+  return `<div class="mx-head"><div class="mx-t">${title}</div><div class="mx-s">${sub}</div><div class="mx-f">${foot}</div></div><div class="mx-bar"></div>`;
+}
+function buildMobileTeam(part, i, n, total){
+  let body = '', curDay = null;
+  part.forEach(r => {
+    if(r.md !== curDay){
+      curDay = r.md; const day = dayByMd(r.md);
+      body += `<div class="mx-day">${r.md}<span>週${weekday(day.date)}</span><small>${esc(day.note)}</small></div>`;
+    }
+    const relay = r.name === RELAY;
+    body += `<div class="mx-card ${TEAM_CLS[r.team]||''}${r.cancel?' cancel':''}">
+      <div class="mx-r1"><span class="mx-item">${esc(r.item)}${mxBadges(r)}</span><span class="mx-lane">水道 ${r.lane}</span></div>
+      <div class="mx-r2">場次 ${r.no}　${mxSub(r)}</div>
+      <div class="mx-r3"><span class="mx-nm">${esc(relay?'接力隊':r.name)}${r.bib?`<small>#${r.bib}</small>`:''}<span class="mx-team">${esc(r.team)}</span></span><span class="mx-time${isOdd(r.time)?' odd':''}">${esc(timeText(r.time))}</span></div>
+    </div>`;
+  });
+  return `<div class="mx">${mxHead('裕德游泳隊 賽程表','新北市115年度游泳基層人才培訓分齡賽（12/19 至 12/20）',
+    `${esc(filterSummaryTeam())}　共 ${total} 筆${n>1?`　第 ${i+1}/${n} 張`:''}`)}${body}<div class="mx-note">${MX_NOTE}</div></div>`;
+}
+function buildMobileLookup(part, i, n){
+  const meta = evByNo(evState.no), day = dayOf(meta.no);
+  const { all } = lookupRows();
+  const mine = all.filter(isMine).length;
+  const unit = /接力/.test(meta.item) ? '隊' : '人';
+  const flags = (meta.cancel ? '　取消比賽' : '') + (meta.remark && meta.remark !== '*' ? `　${meta.remark}` : '');
+  let body = '', curHeat = null;
+  part.forEach(r => {
+    if(r.heat !== curHeat){ curHeat = r.heat; body += `<div class="mx-heat">${esc(heatText(r))}</div>`; }
+    const relay = r.name === RELAY;
+    body += `<div class="mx-lr ${selfCls(r)}${r.cancel?' cancel':''}">
+      <span class="mx-ln">${r.lane}</span>
+      <div class="mx-who"><b>${esc(relay ? r.team : r.name)}</b>${r.bib?`<small> #${r.bib}</small>`:''}${relay ? '' : `<div class="mx-r2">${esc(r.team)}${TEAM_CLS[r.team]?' ★':''}</div>`}</div>
+      <span class="mx-time${isOdd(r.time)?' odd':''}">${esc(timeText(r.time))}</span>
+    </div>`;
+  });
+  return `<div class="mx">${mxHead(`場次${meta.no}　${esc(meta.item)}`,
+    `${esc(day.md)} 週${weekday(day.date)}　${esc(meta.age)}　${esc(meta.sex)}${esc(flags)}`,
+    `共 ${meta.n} ${unit}、分 ${meta.g} 組${mine?`　裕德兩隊 ${mine} 筆（★）`:''}${n>1?`　第 ${i+1}/${n} 張`:''}`)}${body}<div class="mx-note">${MX_NOTE}　對手成績供賽前比較參考。</div></div>`;
+}
+
+async function exportAs(kind){
+  const tab = activeTab();
+  const rows = tab === 'team' ? currentTeam() : lookupRows().rows;
+  if(!rows.length){
+    alert(tab === 'team' ? '目前沒有符合的項目可以下載，請先調整篩選條件。' : '目前沒有符合的項目可以下載，可以取消「只看選取的隊伍」再試一次。');
+    return;
+  }
+  if(!window.html2canvas){ alert('下載元件沒有載入成功，請確認網路連線後重新整理，或改用「列印」另存成 PDF。'); return; }
+  const name = tab === 'team' ? fileBaseTeam() : fileBaseLookup();
+  const y = window.scrollY;
+  window.scrollTo(0,0);
+  setBusy(true, kind==='pdf' ? '正在產生 PDF…' : '正在產生圖片…');
+  try{
+    await sleep(60);
+    if(kind === 'pdf'){
+      const html = tab === 'team' ? buildExportTeam(rows) : buildExportLookup();
+      savePdf(await renderExportDom(html), name);
+    }else{
+      const size = tab === 'team' ? 40 : 55;           // 每張圖最多的列數，避免圖太長、手機放不下
+      const n = Math.ceil(rows.length / size);
+      for(let i=0; i<n; i++){
+        const part = rows.slice(i*size, (i+1)*size);
+        const html = tab === 'team' ? buildMobileTeam(part, i, n, rows.length) : buildMobileLookup(part, i, n);
+        $('#busyMsg').textContent = n > 1 ? `正在產生圖片 ${i+1}/${n}…` : '正在產生圖片…';
+        const res = await renderExportDom(html, MXW, 3);
+        await savePng(res, name + (n > 1 ? `_${i+1}` : ''));
+        if(i < n-1) await sleep(500);
+      }
+      if(n > 1) alert(`已產生 ${n} 張圖片。如果瀏覽器只存了第一張，請允許「下載多個檔案」後再按一次。\n也可以先用日期或隊名縮小範圍，就只會產生一張。`);
+    }
+  }catch(err){
+    console.error(err);
+    alert('下載失敗：' + err.message + '\n可以縮小篩選範圍再試，或改用「列印」另存成 PDF。');
+  }finally{
+    $('#stage').innerHTML = '';
+    $('#stage').style.width = '';
+    setBusy(false);
+    window.scrollTo(0,y);
+  }
+}
+$('#btnPdf').addEventListener('click', () => exportAs('pdf'));
+$('#btnPng').addEventListener('click', () => exportAs('png'));
+$('#btnPdf2').addEventListener('click', () => exportAs('pdf'));
+$('#btnPng2').addEventListener('click', () => exportAs('png'));
+
+
+</script>
+</body>
+</html>
